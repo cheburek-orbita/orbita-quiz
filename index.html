@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ОРБИТА: РЕАКТОР — Космическая викторина</title>
+<title>ОРБИТА — Космическая мультиплеер-викторина</title>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
   :root {
     --bg-void: #05070e;
-    --panel-bg: rgba(13, 18, 34, 0.84);
+    --panel-bg: rgba(13, 18, 34, 0.85);
     --panel-solid: #10162b;
     --input-bg: #0a0f20;
     --cyan: #00f0ff;
@@ -100,19 +101,49 @@
   }
   .visor-crack.show { opacity: 0.78; }
 
+  /* Тост-уведомления */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(16, 22, 43, 0.96);
+    border: 1px solid var(--cyan);
+    color: var(--text);
+    padding: 10px 18px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+    z-index: 300;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s, transform 0.22s;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
   /* Основной терминал */
   .terminal {
     position: relative;
     z-index: 10;
     width: 100%;
-    max-width: 910px;
+    max-width: 980px;
     background: var(--panel-bg);
     backdrop-filter: blur(18px);
     border: 1px solid var(--border);
     border-radius: 26px;
-    padding: 26px 30px;
+    padding: 22px 26px;
     box-shadow: 0 30px 85px rgba(0, 0, 0, 0.78), 0 0 40px rgba(0, 240, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     animation: terminalBoot 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: visible;
+  }
+  .terminal.game-active {
+    background: rgba(9, 13, 26, 0.72);
+    border-color: rgba(0, 240, 255, 0.14);
+    padding: 18px 24px 20px;
   }
   @keyframes terminalBoot {
     from { opacity: 0; transform: translateY(20px) scale(0.97); }
@@ -228,10 +259,10 @@
   /* Lobby Layout */
   .lobby-grid {
     display: grid;
-    grid-template-columns: 300px 1fr;
-    gap: 24px;
+    grid-template-columns: 295px 1fr;
+    gap: 22px;
   }
-  @media (max-width: 740px) {
+  @media (max-width: 760px) {
     .lobby-grid { grid-template-columns: 1fr; }
   }
 
@@ -332,6 +363,10 @@
     border-color: var(--cyan);
     box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.15), 0 0 18px rgba(0, 240, 255, 0.12);
   }
+  input[type="text"]:disabled {
+    opacity: 0.52;
+    cursor: not-allowed;
+  }
   input[type="text"].input-error {
     border-color: var(--danger);
     animation: inputShake 0.32s ease;
@@ -344,18 +379,21 @@
     80% { transform: translateX(4px); }
   }
 
-  /* Mode Tabs */
+  /* Mode Tabs (2 режима: Онлайн и Локальный) */
   .mode-tabs {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
     gap: 10px;
     margin-bottom: 16px;
+  }
+  @media (max-width: 560px) {
+    .mode-tabs { grid-template-columns: 1fr; }
   }
   .tab-btn {
     background: var(--input-bg);
     border: 1px solid var(--border-soft);
     border-radius: 14px;
-    padding: 12px;
+    padding: 11px 12px;
     color: var(--muted);
     cursor: pointer;
     text-align: left;
@@ -363,13 +401,119 @@
   }
   .tab-btn:hover { transform: translateY(-2px); border-color: rgba(0, 240, 255, 0.35); }
   .tab-btn.active {
-    background: linear-gradient(135deg, rgba(0, 240, 255, 0.14), rgba(168, 85, 247, 0.18));
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.15), rgba(168, 85, 247, 0.2));
     border-color: var(--cyan);
     color: var(--text);
-    box-shadow: 0 6px 20px rgba(0, 240, 255, 0.12);
+    box-shadow: 0 6px 20px rgba(0, 240, 255, 0.13);
   }
-  .tab-title { font-weight: 800; font-size: 14px; margin-bottom: 2px; }
-  .tab-sub { font-size: 11.5px; opacity: 0.78; }
+  .tab-title { font-weight: 800; font-size: 13.5px; margin-bottom: 3px; }
+  .tab-sub { font-size: 11px; opacity: 0.78; line-height: 1.3; }
+
+  /* Панель онлайн-подключения P2P */
+  .p2p-box {
+    background: linear-gradient(145deg, rgba(0, 240, 255, 0.06), rgba(168, 85, 247, 0.08));
+    border: 1px solid rgba(0, 240, 255, 0.24);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .p2p-actions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 10px;
+  }
+  @media (max-width: 560px) {
+    .p2p-actions-grid { grid-template-columns: 1fr; }
+  }
+  .p2p-card {
+    background: rgba(8, 12, 26, 0.78);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .p2p-card h4 { font-size: 14px; color: var(--text); margin-bottom: 3px; }
+  .p2p-card p { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+  .code-input {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 800;
+    text-align: center;
+    font-family: monospace;
+  }
+  .secondary-btn {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--violet);
+    background: rgba(168, 85, 247, 0.2);
+    color: #f3e8ff;
+    font-weight: 800;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .secondary-btn:hover:not(:disabled) {
+    background: rgba(168, 85, 247, 0.34);
+    transform: translateY(-1px);
+  }
+  .secondary-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Экран комнаты ожидания P2P */
+  .room-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: rgba(0, 240, 255, 0.07);
+    border: 1px solid rgba(0, 240, 255, 0.28);
+    border-radius: 18px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+  }
+  .room-code-display {
+    font-family: monospace;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--cyan);
+    text-shadow: 0 0 18px rgba(0, 240, 255, 0.4);
+  }
+  .status-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 8px var(--success);
+    margin-right: 6px;
+  }
+  .online-crew-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .online-pilot-card {
+    background: var(--input-bg);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    animation: chipPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .online-pilot-card.is-me { border-color: rgba(0, 240, 255, 0.45); }
+  .pilot-meta { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .pilot-name-wrap { font-size: 13.5px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pilot-role-tag { font-size: 10.5px; color: var(--gold); font-weight: 700; }
 
   /* Crew List (Hotseat) */
   .crew-list {
@@ -405,7 +549,10 @@
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 8px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 520px) {
+    .pack-grid { grid-template-columns: 1fr; }
   }
   .pack-btn {
     background: var(--input-bg);
@@ -429,27 +576,28 @@
     font-weight: 600;
     white-space: nowrap;
   }
-  .pack-btn:hover { transform: translateY(-1px); border-color: rgba(0, 240, 255, 0.35); color: var(--text); }
+  .pack-btn:hover:not(:disabled) { transform: translateY(-1px); border-color: rgba(0, 240, 255, 0.35); color: var(--text); }
   .pack-btn.active {
     background: rgba(0, 240, 255, 0.13);
     border-color: var(--cyan);
     color: var(--cyan);
     box-shadow: 0 0 16px rgba(0, 240, 255, 0.12);
   }
+  .pack-btn:disabled { cursor: default; opacity: 0.78; }
 
   /* Кнопка "Начать приключение!" с переливом */
   .launch-btn {
     position: relative;
     overflow: hidden;
     width: 100%;
-    padding: 16px;
+    padding: 15px;
     border: none;
     border-radius: 14px;
     background: linear-gradient(135deg, #00f0ff, #38bdf8 55%, #a855f7);
     background-size: 200% auto;
     color: #030712;
     font-weight: 900;
-    font-size: 16.5px;
+    font-size: 16px;
     letter-spacing: 0.4px;
     cursor: pointer;
     transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s, background-position 0.4s;
@@ -469,54 +617,129 @@
     0%, 55% { left: -120%; }
     100% { left: 160%; }
   }
-  .launch-btn:hover {
+  .launch-btn:hover:not(:disabled) {
     transform: translateY(-2px) scale(1.015);
     background-position: right center;
     box-shadow: 0 14px 36px rgba(0, 240, 255, 0.46);
   }
-  .launch-btn:active { transform: translateY(0) scale(0.985); }
+  .launch-btn:active:not(:disabled) { transform: translateY(0) scale(0.985); }
+  .launch-btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 
-  .server-ready-note {
-    margin-top: 12px;
-    font-size: 11.5px;
-    color: var(--muted);
+
+
+  /* ================= ОРБИТАЛЬНАЯ АРЕНА ================= */
+  .arena-hud-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 8px 12px;
-    border-radius: 10px;
-    background: rgba(255,255,255,0.03);
-    border: 1px dashed rgba(255,255,255,0.1);
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+    padding: 8px 14px;
+    border-radius: 14px;
+    background: rgba(8, 12, 26, 0.78);
+    border: 1px solid var(--border-soft);
   }
-
-  /* ================= GAME ARENA ================= */
-  .arena-top {
-    display: grid;
-    grid-template-columns: 164px 1fr;
-    gap: 20px;
+  .quasar-terminal-line {
+    font-size: 12.5px;
+    color: var(--cyan);
+    font-weight: 700;
+    display: flex;
     align-items: center;
-    margin-bottom: 18px;
+    gap: 7px;
+    flex: 1;
+    min-width: 200px;
   }
-  @media (max-width: 640px) {
-    .arena-top { grid-template-columns: 1fr; text-align: center; }
+  .quasar-terminal-line.danger { color: var(--danger); }
+  .quasar-terminal-line.gold { color: var(--gold); }
+  .hud-right-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
   }
 
-  /* Главный компьютер КВАЗАР с кольцевым таймером и ударными волнами */
+  /* Сцена орбиты: Квазар строго в центре, космонавты вокруг */
+  .orbit-arena {
+    position: relative;
+    width: 100%;
+    height: clamp(325px, 44vh, 405px);
+    margin: 4px 0 12px;
+    border-radius: 22px;
+    background:
+      radial-gradient(ellipse 42% 46% at 50% 50%, rgba(0, 240, 255, 0.12), rgba(168, 85, 247, 0.06) 45%, transparent 74%),
+      rgba(4, 7, 16, 0.48);
+    border: 1px solid rgba(0, 240, 255, 0.12);
+    overflow: visible;
+    user-select: none;
+  }
+  .orbit-rings-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .orbit-track-main {
+    fill: none;
+    stroke: rgba(0, 240, 255, 0.15);
+    stroke-width: 1.3;
+    stroke-dasharray: 6 7;
+  }
+  .orbit-track-inner {
+    fill: none;
+    stroke: rgba(168, 85, 247, 0.14);
+    stroke-width: 1;
+    stroke-dasharray: 3 8;
+  }
+  .orbit-tether-line {
+    stroke: rgba(0, 240, 255, 0.45);
+    stroke-width: 2;
+    stroke-dasharray: 6 6;
+    stroke-linecap: round;
+    animation: tetherFlow 1.1s linear infinite;
+    transition: stroke 0.25s;
+  }
+  .orbit-tether-line.danger {
+    stroke: rgba(255, 42, 85, 0.85);
+    stroke-width: 2.6;
+  }
+  @keyframes tetherFlow {
+    from { stroke-dashoffset: 24; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  /* Якорь центра для Квазара */
+  .quasar-center-anchor {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 6;
+  }
   .quasar-reactor {
     position: relative;
-    width: 154px;
-    height: 154px;
-    margin: 0 auto;
+    width: 146px;
+    height: 146px;
     display: flex;
     align-items: center;
     justify-content: center;
   }
   .quasar-reactor.danger-pulse {
-    animation: dangerHeartbeat 0.65s ease-in-out infinite;
+    animation: dangerHeartbeat 0.62s ease-in-out infinite;
+  }
+  .quasar-reactor.firing {
+    animation: quasarFireRecoil 0.35s ease;
+  }
+  @keyframes quasarFireRecoil {
+    0% { transform: scale(1); }
+    35% { transform: scale(1.16); filter: brightness(1.6) drop-shadow(0 0 28px rgba(255, 42, 85, 0.9)); }
+    100% { transform: scale(1); }
   }
   @keyframes dangerHeartbeat {
-    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(255, 42, 85, 0.35)); }
-    50% { transform: scale(1.06); filter: drop-shadow(0 0 22px rgba(255, 42, 85, 0.85)); }
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(255, 42, 85, 0.4)); }
+    50% { transform: scale(1.07); filter: drop-shadow(0 0 26px rgba(255, 42, 85, 0.92)); }
   }
   .shockwave {
     position: absolute;
@@ -529,7 +752,7 @@
   }
   @keyframes waveExpand {
     0% { transform: scale(0.7); opacity: 0.95; }
-    100% { transform: scale(2.15); opacity: 0; }
+    100% { transform: scale(2.35); opacity: 0; }
   }
 
   .timer-ring-svg {
@@ -537,50 +760,29 @@
     inset: 0;
     transform: rotate(-90deg);
   }
-  .ring-bg {
-    fill: none;
-    stroke: rgba(255, 255, 255, 0.08);
-    stroke-width: 6;
-  }
+  .ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 5.5; }
   .ring-progress {
     fill: none;
     stroke: var(--cyan);
-    stroke-width: 6;
+    stroke-width: 5.5;
     stroke-linecap: round;
     transition: stroke-dashoffset 0.1s linear, stroke 0.25s;
-    filter: drop-shadow(0 0 6px currentColor);
+    filter: drop-shadow(0 0 7px currentColor);
   }
   .quasar-core-wrap {
-    width: 98px;
-    height: 98px;
+    width: 94px;
+    height: 94px;
     display: flex;
     align-items: center;
     justify-content: center;
     animation: pulseCore 3.2s ease-in-out infinite;
   }
-  .quasar-core-wrap.glitch {
-    animation: glitchCore 0.2s steps(2) infinite;
-  }
-  .quasar-ring-cw {
-    transform-origin: 48px 48px;
-    animation: spinCW 8s linear infinite;
-  }
-  .quasar-ring-ccw {
-    transform-origin: 48px 48px;
-    animation: spinCCW 5.8s linear infinite;
-  }
-  @keyframes spinCW {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-  @keyframes spinCCW {
-    from { transform: rotate(360deg); }
-    to { transform: rotate(0deg); }
-  }
-  @keyframes pulseCore {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.06); }
-  }
+  .quasar-core-wrap.glitch { animation: glitchCore 0.2s steps(2) infinite; }
+  .quasar-ring-cw { transform-origin: 48px 48px; animation: spinCW 8s linear infinite; }
+  .quasar-ring-ccw { transform-origin: 48px 48px; animation: spinCCW 5.8s linear infinite; }
+  @keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+  @keyframes pulseCore { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
   @keyframes glitchCore {
     0% { transform: translate(-2px, 1px) scale(1.04); filter: hue-rotate(35deg); }
     50% { transform: translate(3px, -2px) scale(0.96); filter: brightness(1.5); }
@@ -588,25 +790,283 @@
   }
   .timer-digits {
     position: absolute;
-    bottom: 8px;
-    font-size: 13px;
+    bottom: 5px;
+    font-size: 12.5px;
     font-weight: 900;
     background: var(--bg-void);
     padding: 2px 10px;
     border-radius: 10px;
     border: 1px solid var(--border);
     color: var(--cyan);
-    transition: color 0.2s, transform 0.15s;
   }
 
-  /* Речевой модуль Квазара и карточка вопроса */
+  /* Слой космонавтов вокруг Квазара */
+  .orbit-players-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    pointer-events: none;
+  }
+  .orbit-player {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    z-index: 8;
+  }
+  .orbit-player.is-active-slot { z-index: 15; }
+  .orbit-player.is-drifting { z-index: 30; pointer-events: none; }
+
+  /* Обёртка медленного улёта за экран при выбывании */
+  .orbit-drifter {
+    will-change: transform, opacity;
+  }
+  .orbit-drifter.drifting-out {
+    animation: driftOffScreen 4.6s cubic-bezier(0.22, 0.55, 0.35, 1) forwards;
+  }
+  .orbit-drifter.drifted-gone {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  @keyframes driftOffScreen {
+    0% {
+      transform: translate(0px, 0px) rotate(0deg) scale(1);
+      opacity: 1;
+      filter: brightness(1.3) saturate(1.2);
+    }
+    14% {
+      transform: translate(calc(var(--drift-x) * 0.08), calc(var(--drift-y) * 0.08)) rotate(calc(var(--drift-rot) * 0.14)) scale(0.96);
+      opacity: 0.95;
+      filter: grayscale(0.45);
+    }
+    75% {
+      opacity: 0.55;
+      filter: grayscale(0.9);
+    }
+    100% {
+      transform: translate(var(--drift-x), var(--drift-y)) rotate(var(--drift-rot)) scale(0.42);
+      opacity: 0;
+      filter: grayscale(1);
+    }
+  }
+
+  /* Локальное плавное кружение космонавта в одной точке в невесомости */
+  .orbit-hover {
+    animation: localZeroGLoop var(--hover-dur, 5.4s) ease-in-out var(--hover-delay, 0s) infinite;
+    will-change: transform;
+  }
+  .orbit-drifter.drifting-out .orbit-hover {
+    animation-play-state: paused;
+  }
+  @keyframes localZeroGLoop {
+    0%   { transform: translate(0px, -6px) rotate(-3deg); }
+    25%  { transform: translate(6px, 0px) rotate(2.5deg); }
+    50%  { transform: translate(0px, 6px) rotate(3.5deg); }
+    75%  { transform: translate(-6px, 0px) rotate(-2deg); }
+    100% { transform: translate(0px, -6px) rotate(-3deg); }
+  }
+
+  /* Карточка-фигурка космонавта на орбите */
+  .astro-unit {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 4px 6px;
+    border-radius: 16px;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s;
+  }
+  .astro-svg-wrap {
+    position: relative;
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .astro-target-ring {
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 240, 255, 0);
+    transition: border-color 0.25s, box-shadow 0.25s;
+    pointer-events: none;
+  }
+  .astro-unit.active .astro-target-ring {
+    border-color: var(--cyan);
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.45), inset 0 0 14px rgba(0, 240, 255, 0.18);
+    animation: spinCW 7s linear infinite;
+  }
+  .astro-unit.active {
+    transform: scale(1.08);
+  }
+  .astro-turn-badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--cyan);
+    color: #030712;
+    font-size: 9.5px;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    padding: 2px 7px;
+    border-radius: 8px;
+    white-space: nowrap;
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.7);
+    display: none;
+  }
+  .astro-unit.active .astro-turn-badge {
+    display: block;
+    animation: badgePulse 1.3s ease-in-out infinite;
+  }
+  @keyframes badgePulse {
+    0%, 100% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.08); }
+  }
+
+  .astro-plate {
+    background: rgba(9, 14, 30, 0.88);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 11px;
+    padding: 3px 9px 4px;
+    text-align: center;
+    min-width: 86px;
+    max-width: 122px;
+    backdrop-filter: blur(8px);
+    transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+  }
+  .astro-unit.active .astro-plate {
+    border-color: var(--cyan);
+    box-shadow: 0 4px 16px rgba(0, 240, 255, 0.26);
+    background: rgba(11, 22, 46, 0.94);
+  }
+  .astro-name {
+    font-weight: 800;
+    font-size: 11.5px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .astro-score-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .astro-score {
+    font-size: 10.5px;
+    color: var(--cyan);
+    font-weight: 800;
+  }
+  .o2-cells { display: flex; gap: 3px; align-items: center; }
+  .o2-cell {
+    width: 9px;
+    height: 5px;
+    border-radius: 2.5px;
+    background: var(--cyan);
+    box-shadow: 0 0 6px rgba(0, 240, 255, 0.55);
+    transition: all 0.35s ease;
+  }
+  .o2-cell.lost { background: rgba(255, 255, 255, 0.14); box-shadow: none; transform: scaleX(0.65); }
+
+  /* Пузырь живой печати прямо над космонавтом в онлайне */
+  .astro-typing-bubble {
+    position: absolute;
+    top: -36px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(8, 16, 36, 0.95);
+    border: 1px solid var(--cyan);
+    color: #cffafe;
+    padding: 3px 9px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    max-width: 170px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65);
+    display: none;
+    z-index: 25;
+  }
+  .astro-typing-bubble.show { display: block; animation: chipPop 0.2s ease; }
+
+  /* Реакции космонавта на события */
+  .astro-unit.score-pop { animation: astroCelebrate 0.44s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes astroCelebrate {
+    0% { transform: scale(1.08); }
+    45% { transform: scale(1.24) translateY(-6px); }
+    100% { transform: scale(1.08); }
+  }
+  .astro-unit.zap-hit {
+    animation: astroZapJolt 0.46s ease;
+  }
+  .astro-unit.zap-hit .astro-plate {
+    border-color: var(--violet) !important;
+    background: rgba(168, 85, 247, 0.32) !important;
+    box-shadow: 0 0 22px rgba(168, 85, 247, 0.8) !important;
+  }
+  @keyframes astroZapJolt {
+    0% { transform: translate(0, 0) scale(1.08); filter: brightness(2) drop-shadow(0 0 18px #00f0ff); }
+    20% { transform: translate(-7px, 4px) rotate(-10deg) scale(0.95); }
+    40% { transform: translate(7px, -4px) rotate(10deg) scale(1.12); filter: brightness(1.8) drop-shadow(0 0 18px #a855f7); }
+    65% { transform: translate(-5px, -2px) rotate(-6deg); }
+    100% { transform: translate(0, 0) rotate(0deg) scale(1.08); filter: none; }
+  }
+  .astro-unit.hit-anim {
+    animation: astroLaserBlast 0.55s ease;
+  }
+  .astro-unit.hit-anim .astro-plate {
+    border-color: var(--danger) !important;
+    background: rgba(255, 42, 85, 0.36) !important;
+    box-shadow: 0 0 26px rgba(255, 42, 85, 0.85) !important;
+  }
+  @keyframes astroLaserBlast {
+    0% { transform: scale(1.08); filter: brightness(2.2) drop-shadow(0 0 22px #ff2a55); }
+    25% { transform: scale(0.84) rotate(-14deg); }
+    55% { transform: scale(1.12) rotate(10deg); filter: brightness(1.6) drop-shadow(0 0 18px #ff2a55); }
+    100% { transform: scale(1) rotate(0deg); filter: none; }
+  }
+
+  .dmg-pop, .pts-pop, .zap-pop {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: 900;
+    font-size: 13.5px;
+    white-space: nowrap;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.95);
+    animation: floatPopCenter 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    pointer-events: none;
+    z-index: 30;
+  }
+  .dmg-pop { color: var(--danger); font-size: 15px; }
+  .zap-pop { color: #e9d5ff; }
+  .pts-pop { color: var(--success); }
+  .pts-pop.rare { color: #d8b4fe; }
+  .pts-pop.legend { color: var(--gold); font-size: 16px; }
+  @keyframes floatPopCenter {
+    0% { opacity: 1; transform: translate(-50%, 0) scale(0.85); }
+    30% { transform: translate(-50%, -14px) scale(1.2); }
+    100% { opacity: 0; transform: translate(-50%, -38px) scale(1.05); }
+  }
+
+  /* Панель вопроса прямо под Квазаром */
   .question-panel {
     position: relative;
     overflow: hidden;
-    background: rgba(8, 12, 26, 0.86);
+    background: rgba(8, 12, 26, 0.88);
     border: 1px solid var(--border);
     border-radius: 20px;
-    padding: 18px 22px;
+    padding: 15px 20px 16px;
+    text-align: center;
+    margin-bottom: 12px;
     transition: border-color 0.25s, box-shadow 0.25s;
   }
   .question-panel.scan-beam::after {
@@ -620,39 +1080,31 @@
     animation: scanSweep 0.65s ease-out;
     pointer-events: none;
   }
-  @keyframes scanSweep {
-    0% { left: -60%; }
-    100% { left: 120%; }
-  }
+  @keyframes scanSweep { 0% { left: -60%; } 100% { left: 120%; } }
   .question-panel.flash-ok { border-color: var(--success); box-shadow: 0 0 26px rgba(16, 185, 129, 0.34); }
   .question-panel.flash-rare { border-color: var(--violet); box-shadow: 0 0 28px rgba(168, 85, 247, 0.45); }
   .question-panel.flash-legend { border-color: var(--gold); box-shadow: 0 0 34px rgba(251, 191, 36, 0.5); }
   .question-panel.flash-danger { border-color: var(--danger); box-shadow: 0 0 30px rgba(255, 42, 85, 0.5); }
 
-  .quasar-terminal-line {
-    font-size: 12px;
-    color: var(--cyan);
-    font-weight: 700;
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .quasar-terminal-line.danger { color: var(--danger); }
-  .quasar-terminal-line.gold { color: var(--gold); }
-
   .q-meta {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     margin-bottom: 6px;
+    flex-wrap: wrap;
   }
   .q-cat {
     font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 1.4px;
-    color: var(--muted);
+    letter-spacing: 1.5px;
+    color: var(--cyan);
     font-weight: 800;
+  }
+  .q-stats-mini {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
   }
   .combo-pill {
     font-size: 11.5px;
@@ -662,14 +1114,9 @@
     background: rgba(168, 85, 247, 0.2);
     border: 1px solid var(--violet);
     color: #e9d5ff;
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   .combo-pill.bump { animation: comboBump 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
-  @keyframes comboBump {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.24); }
-    100% { transform: scale(1); }
-  }
+  @keyframes comboBump { 0% { transform: scale(1); } 50% { transform: scale(1.24); } 100% { transform: scale(1); } }
   .combo-pill.hot {
     background: rgba(251, 191, 36, 0.22);
     border-color: var(--gold);
@@ -677,19 +1124,9 @@
     box-shadow: 0 0 14px rgba(251, 191, 36, 0.32);
   }
 
-  .q-title {
-    font-size: 21px;
-    font-weight: 800;
-    line-height: 1.3;
-    margin-bottom: 6px;
-  }
-  .q-title.swap-in {
-    animation: titleSwap 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  @keyframes titleSwap {
-    from { opacity: 0; transform: translateY(10px) scale(0.97); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
+  .q-title { font-size: 22px; font-weight: 900; line-height: 1.28; margin-bottom: 4px; color: #fff; }
+  .q-title.swap-in { animation: titleSwap 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes titleSwap { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
   .hint-banner {
     font-size: 13px;
@@ -697,7 +1134,7 @@
     background: rgba(251, 191, 36, 0.11);
     border: 1px dashed rgba(251, 191, 36, 0.45);
     border-radius: 10px;
-    padding: 7px 12px;
+    padding: 6px 12px;
     margin-top: 8px;
     display: none;
     font-family: monospace;
@@ -705,121 +1142,52 @@
     animation: chipPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  /* Игроки */
-  .players-strip {
-    display: flex;
-    gap: 11px;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-bottom: 16px;
-  }
-  .player-card {
-    background: var(--input-bg);
-    border: 2px solid var(--border-soft);
-    border-radius: 16px;
-    padding: 9px 13px;
-    min-width: 128px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    position: relative;
-    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .player-card.active {
-    border-color: var(--cyan);
-    box-shadow: 0 0 24px rgba(0, 240, 255, 0.32);
-    transform: translateY(-4px);
-    animation: activeCardGlow 2s ease-in-out infinite;
-  }
-  @keyframes activeCardGlow {
-    0%, 100% { box-shadow: 0 0 18px rgba(0, 240, 255, 0.25); }
-    50% { box-shadow: 0 0 28px rgba(0, 240, 255, 0.5); }
-  }
-  .player-card.score-pop {
-    animation: cardCelebrate 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  @keyframes cardCelebrate {
-    0% { transform: translateY(-4px) scale(1); }
-    45% { transform: translateY(-9px) scale(1.08); }
-    100% { transform: translateY(-4px) scale(1); }
-  }
-  .player-card.dead {
-    opacity: 0.35;
-    filter: grayscale(1);
-  }
-  .player-card.hit-anim {
-    border-color: var(--danger) !important;
-    background: rgba(255, 42, 85, 0.26) !important;
-    animation: cardRecoil 0.45s ease;
-  }
-  @keyframes cardRecoil {
-    0% { transform: scale(1); }
-    30% { transform: scale(0.9) rotate(-4deg); }
-    65% { transform: scale(1.06) rotate(3deg); }
-    100% { transform: scale(1); }
-  }
-
-  .dmg-pop, .pts-pop {
-    position: absolute;
-    top: -14px;
-    right: 6px;
+  /* Форма ответа внутри командной деки */
+  .input-row { display: flex; gap: 10px; margin-top: 12px; }
+  .send-btn {
+    background: linear-gradient(135deg, var(--cyan), #38bdf8);
+    color: #030712;
+    border: none;
+    border-radius: 12px;
+    padding: 0 26px;
     font-weight: 900;
-    font-size: 14px;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.9);
-    animation: floatPop 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    pointer-events: none;
-    z-index: 20;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+    box-shadow: 0 4px 16px rgba(0, 240, 255, 0.24);
+    white-space: nowrap;
   }
-  .dmg-pop { color: var(--danger); }
-  .pts-pop { color: var(--success); }
-  .pts-pop.rare { color: #d8b4fe; }
-  .pts-pop.legend { color: var(--gold); font-size: 16px; }
-  @keyframes floatPop {
-    0% { opacity: 1; transform: translateY(0) scale(0.9); }
-    30% { transform: translateY(-12px) scale(1.18); }
-    100% { opacity: 0; transform: translateY(-34px) scale(1.05); }
+  .send-btn:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 6px 22px rgba(0, 240, 255, 0.38); }
+  .send-btn:active:not(:disabled) { transform: scale(0.96); }
+  .send-btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+
+  .feedback-line {
+    min-height: 20px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 8px;
   }
 
-  .o2-cells {
-    display: flex;
-    gap: 4px;
-    margin-top: 4px;
-  }
-  .o2-cell {
-    width: 14px;
-    height: 6px;
-    border-radius: 3px;
-    background: var(--cyan);
-    box-shadow: 0 0 7px rgba(0, 240, 255, 0.55);
-    transition: all 0.35s ease;
-  }
-  .o2-cell.lost {
-    background: rgba(255, 255, 255, 0.12);
-    box-shadow: none;
-    transform: scaleX(0.7);
-  }
-
-  /* Бортовые модули (Перки) */
+  /* Бортовые модули */
   .modules-bar {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 9px;
+    margin-bottom: 10px;
   }
-  @media (max-width: 560px) {
-    .modules-bar { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 560px) { .modules-bar { grid-template-columns: 1fr; } }
   .mod-btn {
-    background: rgba(16, 22, 43, 0.9);
+    background: rgba(16, 22, 43, 0.88);
     border: 1px solid var(--border-soft);
     border-radius: 12px;
-    padding: 9px 12px;
+    padding: 8px 12px;
     color: var(--text);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
     transition: transform 0.16s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
   }
@@ -839,85 +1207,39 @@
     font-size: 11px;
   }
 
-  /* Форма ответа */
-  .input-row {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 10px;
-  }
-  .send-btn {
-    background: linear-gradient(135deg, var(--cyan), #38bdf8);
-    color: #030712;
-    border: none;
-    border-radius: 12px;
-    padding: 0 26px;
-    font-weight: 900;
-    font-size: 15px;
-    cursor: pointer;
-    transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
-    box-shadow: 0 4px 16px rgba(0, 240, 255, 0.24);
-  }
-  .send-btn:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 6px 22px rgba(0, 240, 255, 0.38); }
-  .send-btn:active { transform: scale(0.96); }
-
-  .feedback-line {
-    min-height: 22px;
-    text-align: center;
-    font-size: 13.5px;
-    font-weight: 700;
-    margin-bottom: 12px;
-    transition: opacity 0.2s;
-  }
-
-  /* Реестр ответов */
   .log-box {
-    background: rgba(5, 8, 18, 0.65);
+    background: rgba(5, 8, 18, 0.62);
     border: 1px solid var(--border-soft);
     border-radius: 14px;
-    padding: 12px;
+    padding: 10px 12px;
   }
-  .log-header {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11.5px;
-    color: var(--muted);
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-  .chips-wrap {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    max-height: 125px;
-    overflow-y: auto;
-  }
+  .chips-wrap { display: flex; flex-wrap: wrap; gap: 6px; max-height: 82px; overflow-y: auto; }
+  .chips-empty { font-size: 12px; color: var(--muted); opacity: 0.7; }
   .ans-chip {
     background: var(--panel-solid);
     border: 1px solid var(--border-soft);
-    padding: 4px 11px;
-    border-radius: 18px;
-    font-size: 12.5px;
+    padding: 4px 10px;
+    border-radius: 16px;
+    font-size: 12px;
     display: flex;
     align-items: center;
     gap: 5px;
     animation: chipPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  @keyframes chipPop {
-    0% { opacity: 0; transform: scale(0.65) translateY(8px); }
-    100% { opacity: 1; transform: scale(1) translateY(0); }
-  }
-  .ans-chip.rare {
-    border-color: var(--violet);
-    color: #e9d5ff;
-    box-shadow: 0 0 12px rgba(168, 85, 247, 0.22);
-  }
-  .ans-chip.legend {
-    border-color: var(--gold);
-    color: var(--gold);
-    box-shadow: 0 0 14px rgba(251, 191, 36, 0.28);
+  @keyframes chipPop { 0% { opacity: 0; transform: scale(0.65) translateY(8px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+  .ans-chip.rare { border-color: var(--violet); color: #e9d5ff; box-shadow: 0 0 12px rgba(168, 85, 247, 0.22); }
+  .ans-chip.legend { border-color: var(--gold); color: var(--gold); box-shadow: 0 0 14px rgba(251, 191, 36, 0.28); }
+
+  @media (max-width: 640px) {
+    .orbit-arena { height: 300px; }
+    .quasar-reactor { width: 118px; height: 118px; }
+    .quasar-core-wrap { width: 76px; height: 76px; }
+    .astro-unit { transform: scale(0.84); }
+    .astro-unit.active { transform: scale(0.92); }
+    .q-title { font-size: 18px; }
   }
 
-  /* Экран итогов */
+  /* Итоги */
   .rank-badge {
     display: inline-block;
     padding: 7px 18px;
@@ -941,12 +1263,9 @@
     opacity: 0;
     animation: rowSlideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
-  @keyframes rowSlideIn {
-    from { opacity: 0; transform: translateX(-16px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
+  @keyframes rowSlideIn { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
 
-  /* ================= ОКНО "КАК ИГРАТЬ" ================= */
+  /* Модальное окно "Как играть" */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -960,13 +1279,10 @@
     opacity: 0;
     transition: opacity 0.22s ease;
   }
-  .modal-backdrop.open {
-    display: flex;
-    opacity: 1;
-  }
+  .modal-backdrop.open { display: flex; opacity: 1; }
   .help-modal {
     width: 100%;
-    max-width: 480px;
+    max-width: 500px;
     background: linear-gradient(160deg, #121a35, #0a0f22);
     border: 1px solid rgba(0, 240, 255, 0.3);
     border-radius: 22px;
@@ -975,9 +1291,7 @@
     transform: scale(0.92) translateY(12px);
     transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  .modal-backdrop.open .help-modal {
-    transform: scale(1) translateY(0);
-  }
+  .modal-backdrop.open .help-modal { transform: scale(1) translateY(0); }
   .modal-head {
     display: flex;
     justify-content: space-between;
@@ -986,14 +1300,7 @@
     padding-bottom: 10px;
     border-bottom: 1px solid var(--border-soft);
   }
-  .modal-title {
-    font-size: 17px;
-    font-weight: 900;
-    color: var(--cyan);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+  .modal-title { font-size: 17px; font-weight: 900; color: var(--cyan); display: flex; align-items: center; gap: 8px; }
   .modal-close {
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid var(--border-soft);
@@ -1010,12 +1317,7 @@
   }
   .modal-close:hover { background: rgba(255, 42, 85, 0.2); border-color: var(--danger); color: var(--danger); }
 
-  .rule-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 18px;
-  }
+  .rule-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
   .rule-item {
     display: flex;
     gap: 11px;
@@ -1028,11 +1330,7 @@
     line-height: 1.42;
     color: #dbe4ff;
   }
-  .rule-ico {
-    font-size: 17px;
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
+  .rule-ico { font-size: 17px; flex-shrink: 0; margin-top: 1px; }
   .rule-item strong { color: #fff; }
 </style>
 </head>
@@ -1043,8 +1341,9 @@
 <canvas id="fxCanvas"></canvas>
 <div class="damage-vignette" id="damageVignette"></div>
 <div class="frost-vignette" id="frostVignette"></div>
+<div class="toast" id="toastBox">Скопировано!</div>
 
-<!-- SVG-трещина на визоре при получении урона -->
+<!-- SVG-трещина на визоре -->
 <div class="visor-crack" id="visorCrack">
   <svg width="100%" height="100%" viewBox="0 0 1000 600" preserveAspectRatio="none">
     <path d="M 880 80 L 790 155 L 740 130 L 660 210 M 790 155 L 820 250 L 760 310 M 790 155 L 930 190 M 140 500 L 230 430 L 310 470"
@@ -1053,7 +1352,7 @@
   </svg>
 </div>
 
-<!-- Небольшое модальное окно "Как играть" -->
+<!-- Модальное окно "Как играть" -->
 <div class="modal-backdrop" id="helpBackdrop" onclick="handleBackdropClick(event)">
   <div class="help-modal" role="dialog" aria-labelledby="helpModalTitle">
     <div class="modal-head">
@@ -1063,7 +1362,7 @@
     <div class="rule-list">
       <div class="rule-item">
         <span class="rule-ico">⚡</span>
-        <div><strong>Сбрасывай заряд:</strong> ИИ «Квазар» задаёт тему — введи подходящий ответ до конца таймера. Повторяться нельзя, а с каждым кругом время сжимается!</div>
+        <div><strong>Сбрасывай заряд:</strong> ИИ «Квазар» задаёт тему — введи подходящий ответ до конца таймера. Повторяться нельзя, а время с каждым кругом сжимается!</div>
       </div>
       <div class="rule-item">
         <span class="rule-ico">💎</span>
@@ -1071,11 +1370,15 @@
       </div>
       <div class="rule-item">
         <span class="rule-ico">🫧</span>
-        <div><strong>Кислород (O₂):</strong> У каждого пилота 3 баллона. Не успел до нуля — получаешь пробоину и теряешь 1 баллон. Опечатки в 1–2 буквы прощаются.</div>
+        <div><strong>Кислород (O₂):</strong> У каждого пилота 3 баллона. Не успел — пробоина (-1 O₂). Опечатки в 1–2 буквы прощаются.</div>
       </div>
       <div class="rule-item">
         <span class="rule-ico">🛠️</span>
-        <div><strong>Модули корабля (по 1 разу):</strong> ❄️ Криостаз (+6с), 📡 Дешифратор (шифр ответа), 🔀 Гиперпрыжок (смена темы без урона).</div>
+        <div><strong>Модули (по 1 разу):</strong> ❄️ Криостаз (+6с), 📡 Дешифратор (шифр ответа), 🔀 Гиперпрыжок (смена темы).</div>
+      </div>
+      <div class="rule-item">
+        <span class="rule-ico">🌐</span>
+        <div><strong>Онлайн P2P (без сервера):</strong> Выбери вкладку «Онлайн», создай станцию и отправь друзьям код или ссылку — твой браузер сам станет хостом, а ответы защищены от подглядывания!</div>
       </div>
     </div>
     <button class="launch-btn" style="padding: 12px; font-size: 14.5px;" onclick="closeHelp()">Понятно, погнали! 🚀</button>
@@ -1086,17 +1389,18 @@
   <header>
     <div class="brand">
       <span class="brand-planet">🪐</span>
-      <span class="brand-title">ОРБИТА: РЕАКТОР</span>
+      <span class="brand-title">ОРБИТА</span>
       <span class="brand-tag" id="dbStatsBadge">ЗАГРУЗКА БАЗЫ...</span>
     </div>
     <div class="header-actions">
       <button class="hud-btn help-btn" onclick="openHelp()">❓ Как играть</button>
+      <button class="hud-btn active" id="musicToggle" onclick="toggleMusic()">🎵 Музыка: ВКЛ</button>
       <button class="hud-btn active" id="soundToggle" onclick="toggleSound()">🔊 Звук: ВКЛ</button>
       <button class="hud-btn" id="bestScorePill">🏆 Рекорд: <span id="bestScoreVal">0</span></button>
     </div>
   </header>
 
-  <!-- ==================== ЛОББИ ==================== -->
+  <!-- ==================== ЭКРАН 1: ГЛАВНОЕ ЛОББИ ==================== -->
   <div id="lobbyScreen" class="screen active">
     <div class="lobby-grid">
       <!-- Кастомизация скафандра -->
@@ -1125,216 +1429,335 @@
       <div class="card-box">
         <div class="section-label">Режим миссии</div>
         <div class="mode-tabs">
-          <button class="tab-btn active" id="tabSolo" onclick="selectMode('solo')">
-            <div class="tab-title">☄️ Соло-реактор</div>
-            <div class="tab-sub">Выживание, комбо-варп и рекорды против ИИ «Квазар»</div>
+          <button class="tab-btn active" id="tabOnline" onclick="selectMode('online')">
+            <div class="tab-title">🌐 Онлайн</div>
+            <div class="tab-sub">С друзьями по сети (2–8 чел.) прямо в браузере!</div>
           </button>
           <button class="tab-btn" id="tabHotseat" onclick="selectMode('hotseat')">
-            <div class="tab-title">👥 Экипаж (2–8 чел.)</div>
-            <div class="tab-sub">Живая игра на одном экране: передавайте ход по кругу!</div>
+            <div class="tab-title">👥 Локальный</div>
+            <div class="tab-sub">На одном экране для компании (2–8 чел.)</div>
           </button>
         </div>
 
-        <!-- Список живых игроков для Hotseat -->
+        <div id="corsAlert" style="display:none; background:rgba(255,42,85,0.14); border:1px solid var(--danger); border-radius:12px; padding:12px; margin-bottom:14px; font-size:12.5px; line-height:1.45;">
+          ⚠️ <strong>Не удалось загрузить JSON-паки:</strong> браузер блокирует <code>fetch()</code> при открытии через <code>file://</code>.<br>
+          Запустите <strong>start_local.bat</strong> (или <code>python start_local.py</code>) либо загрузите папку на GitHub Pages.
+        </div>
+
+        <!-- ПАНЕЛЬ ОНЛАЙН P2P -->
+        <div id="onlineSetupPanel" class="p2p-box">
+          <div class="section-label" style="color:var(--cyan); margin-bottom:4px;">⚡ Браузерный P2P-мультиплеер (WebRTC)</div>
+          <div style="font-size:12px; color:var(--muted);">Без выделенного сервера — создатель комнаты сам становится хостом.</div>
+
+          <div class="p2p-actions-grid">
+            <div class="p2p-card">
+              <div>
+                <h4>🚀 Создать станцию</h4>
+                <p>Твой браузер станет сервером, проверит ответы и раздаст код друзьям.</p>
+              </div>
+              <button class="launch-btn" id="createRoomBtn" style="padding:11px; font-size:13.5px;" onclick="createP2PRoom()">Создать комнату</button>
+            </div>
+
+            <div class="p2p-card">
+              <div>
+                <h4>📡 Войти по коду</h4>
+                <p>Введи код от друга (например, <code>ORB-4821</code>) и жми «Войти».</p>
+              </div>
+              <input type="text" id="joinCodeInput" class="code-input" maxlength="10" placeholder="ORB-0000">
+              <button class="secondary-btn" id="joinRoomBtn" onclick="joinP2PRoom()">Подключиться →</button>
+            </div>
+          </div>
+
+          <div id="p2pStatusMsg" style="margin-top:10px; font-size:12px; color:var(--gold); min-height:16px; text-align:center;"></div>
+        </div>
+
+        <!-- СПИСОК ЭКИПАЖА ДЛЯ HOTSEAT -->
         <div id="crewPanel" style="display: none; margin-bottom: 14px;">
           <div class="section-label">Состав экипажа (<span id="crewCount">0</span>/8)</div>
           <div class="crew-list" id="crewList"></div>
           <div style="font-size: 11.5px; color: var(--muted);">Настрой скафандр слева и нажми «+ Добавить пилота», чтобы собрать команду.</div>
         </div>
 
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <div class="section-label" style="margin-bottom:0;">Сектора (паки тем)</div>
-          <button type="button" class="hud-btn active" id="toggleAllPacksBtn" style="padding:4px 10px; font-size:11px;" onclick="toggleAllPacks()">🌌 Выбрать все</button>
+        <!-- ВЫБОР ПАКОВ ДЛЯ ЛОКАЛЬНОГО РЕЖИМА -->
+        <div id="localPacksSection" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <div class="section-label" style="margin-bottom:0;">Сектора (паки тем)</div>
+            <button type="button" class="hud-btn active" id="toggleAllPacksBtn" style="padding:4px 10px; font-size:11px;" onclick="toggleAllPacks()">🌌 Снять выбор</button>
+          </div>
+          <div class="pack-grid" id="packGrid"></div>
+          <div id="selectedSummary" style="font-size:12px; color:var(--muted); text-align:center; margin-bottom:10px; font-weight:600;"></div>
+          <button class="launch-btn" id="launchBtn" onclick="launchLocalMission()">Начать приключение! 🚀</button>
         </div>
 
-        <div id="corsAlert" style="display:none; background:rgba(255,42,85,0.14); border:1px solid var(--danger); border-radius:12px; padding:12px; margin-bottom:14px; font-size:12.5px; line-height:1.45;">
-          ⚠️ <strong>Не удалось загрузить JSON-паки:</strong> браузер блокирует <code>fetch()</code> при открытии через <code>file://</code>.<br>
-          Запустите файл <strong>start_local.py</strong> (или <strong>start_local.bat</strong> на Windows) в папке проекта — игра откроется автоматически!
-        </div>
 
-        <div class="pack-grid" id="packGrid">
-          <div style="grid-column:1/-1; color:var(--muted); font-size:12.5px; padding:10px;">⏳ Сканирование модулей базы данных...</div>
-        </div>
-
-        <div id="selectedSummary" style="font-size:12px; color:var(--muted); text-align:center; margin-bottom:10px; font-weight:600;"></div>
-        <button class="launch-btn" id="launchBtn" onclick="launchMission()">Начать приключение! 🚀</button>
-
-        <div class="server-ready-note">
-          <span>📦 <strong>Модульная база + CLI-инструменты:</strong> <code>/data/packs/</code> и <code>/tools/</code></span>
-          <span style="color: var(--cyan);">Этап 2 • v6.0</span>
-        </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== АРЕНА ==================== -->
-  <div id="gameScreen" class="screen">
-    <!-- Верхняя зона: Реактор КВАЗАР + Вопрос -->
-    <div class="arena-top">
-      <div class="quasar-reactor" id="quasarReactor">
-        <svg class="timer-ring-svg" width="154" height="154" viewBox="0 0 154 154">
-          <circle class="ring-bg" cx="77" cy="77" r="68"></circle>
-          <circle class="ring-progress" id="timerRing" cx="77" cy="77" r="68"
-                  stroke-dasharray="427.256" stroke-dashoffset="0"></circle>
-        </svg>
-        <div class="quasar-core-wrap" id="quasarCore"></div>
-        <div class="timer-digits" id="timerDigits">15.0с</div>
+  <!-- ==================== ЭКРАН 2: КОМНАТА ОЖИДАНИЯ ОНЛАЙН P2P ==================== -->
+  <div id="onlineRoomScreen" class="screen">
+    <div class="room-header-bar">
+      <div>
+        <div style="font-size:11px; color:var(--muted); font-weight:800; letter-spacing:1.2px; margin-bottom:2px;">
+          <span class="status-dot"></span><span id="roomRoleBadge">ШЛЮЗ СТАНЦИИ • P2P ОНЛАЙН</span>
+        </div>
+        <div class="room-code-display" id="displayRoomCode">ORB-0000</div>
       </div>
-
-      <div class="question-panel" id="questionPanel">
-        <div class="quasar-terminal-line" id="quasarLine">
-          <span>[ИИ КВАЗАР]:</span>
-          <span id="quasarSpeech">Ядро Квазар активно. Начинаем проверку знаний экипажа.</span>
-        </div>
-        <div class="q-meta">
-          <span class="q-cat" id="qCategory">КАТЕГОРИЯ</span>
-          <span class="combo-pill" id="comboPill">ВАРП x1.0</span>
-        </div>
-        <div class="q-title" id="qTitle">Загрузка...</div>
-        <div class="hint-banner" id="hintBanner"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="hud-btn active" onclick="copyRoomCode()">📋 Код</button>
+        <button class="hud-btn active" onclick="copyInviteLink()">🔗 Ссылка-приглашение</button>
+        <button class="hud-btn" style="border-color:rgba(255,42,85,0.4); color:#fda4af;" onclick="leaveP2PRoom()">🚪 Выйти</button>
       </div>
     </div>
 
-    <!-- Карточки живых игроков -->
-    <div class="players-strip" id="playersStrip"></div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <div class="section-label" style="margin-bottom:0;">Экипаж на орбите (<span id="onlineCrewCount">1</span>/8)</div>
+      <span id="onlineHintNote" style="font-size:11.5px; color:var(--muted);">Для теста в одиночку открой игру во второй вкладке и введи код!</span>
+    </div>
 
-    <!-- Тактические модули корабля (по 1 разу на игру) -->
+    <div class="online-crew-grid" id="onlineCrewGrid"></div>
+
+    <!-- Паки тем в комнате ожидания (хост выбирает, клиенты видят синхронизированно) -->
+    <div class="card-box" style="margin-bottom:16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <div class="section-label" style="margin-bottom:0;" id="roomPacksTitle">Сектора полёта (выбирает хост)</div>
+        <button type="button" class="hud-btn active" id="roomToggleAllBtn" style="padding:4px 10px; font-size:11px;" onclick="toggleAllPacks()">🌌 Снять выбор</button>
+      </div>
+      <div class="pack-grid" id="onlinePackGrid"></div>
+      <div id="onlineSelectedSummary" style="font-size:12px; color:var(--muted); text-align:center; font-weight:600;"></div>
+    </div>
+
+    <div id="hostStartControls">
+      <button class="launch-btn" id="hostLaunchBtn" onclick="hostStartOnlineGame()">Начать приключение! 🚀</button>
+      <div id="hostMinNote" style="text-align:center; font-size:12px; color:var(--muted); margin-top:8px;">
+        Нужно минимум 2 пилота (или можно нажать «Тест-старт» ниже, если хочешь проверить один)
+      </div>
+    </div>
+
+    <div id="clientWaitControls" style="display:none; text-align:center; padding:14px; background:rgba(0,240,255,0.06); border:1px dashed var(--border); border-radius:14px;">
+      <div style="font-size:14px; font-weight:700; color:var(--cyan);">⏳ Ждём, пока капитан (хост) запустит приключение...</div>
+      <div style="font-size:12px; color:var(--muted); margin-top:4px;">Связь P2P установлена напрямую с браузером хоста.</div>
+    </div>
+  </div>
+
+  <!-- ==================== ЭКРАН 3: ИГРОВАЯ АРЕНА ==================== -->
+  <div id="gameScreen" class="screen">
+    <!-- Верхняя мини-строка: ИИ Квазар + Комбо + Выход -->
+    <div class="arena-hud-bar">
+      <div class="quasar-terminal-line" id="quasarLine">
+        <span>[ИИ КВАЗАР]:</span>
+        <span id="quasarSpeech">Ядро Квазар активно. Начинаем проверку знаний экипажа.</span>
+      </div>
+      <div class="hud-right-group">
+        <span class="combo-pill" id="comboPill">ВАРП x1.0</span>
+        <button class="hud-btn" style="padding: 5px 10px; font-size: 11.5px;" onclick="abortGame()">← Выйти</button>
+      </div>
+    </div>
+
+    <!-- ОРБИТАЛЬНАЯ СЦЕНА: Квазар в центре, космонавты кружат вокруг -->
+    <div class="orbit-arena" id="orbitArena">
+      <svg class="orbit-rings-svg" id="orbitRingsSvg" viewBox="0 0 1000 400" preserveAspectRatio="none">
+        <ellipse class="orbit-track-main" cx="500" cy="200" rx="400" ry="148"></ellipse>
+        <ellipse class="orbit-track-inner" cx="500" cy="200" rx="220" ry="96"></ellipse>
+        <line class="orbit-tether-line" id="orbitTetherLine" x1="500" y1="200" x2="500" y2="200" style="opacity:0;"></line>
+      </svg>
+
+      <!-- Квазар строго по центру -->
+      <div class="quasar-center-anchor">
+        <div class="quasar-reactor" id="quasarReactor">
+          <svg class="timer-ring-svg" width="146" height="146" viewBox="0 0 154 154">
+            <circle class="ring-bg" cx="77" cy="77" r="68"></circle>
+            <circle class="ring-progress" id="timerRing" cx="77" cy="77" r="68"
+                    stroke-dasharray="427.256" stroke-dashoffset="0"></circle>
+          </svg>
+          <div class="quasar-core-wrap" id="quasarCore"></div>
+          <div class="timer-digits" id="timerDigits">15.0с</div>
+        </div>
+      </div>
+
+      <!-- Слой космонавтов вокруг Квазара -->
+      <div class="orbit-players-layer" id="playersStrip"></div>
+    </div>
+
+    <!-- ВОПРОС И ПОЛЕ ВВОДА ПРЯМО ПОД КВАЗАРОМ -->
+    <div class="question-panel" id="questionPanel">
+      <div class="q-meta">
+        <span class="q-cat" id="qCategory">КАТЕГОРИЯ</span>
+        <span class="q-stats-mini">
+          НАЗВАНО: <strong id="usedCount" style="color:var(--text);">0</strong>/<span id="totalCount">0</span>
+          &nbsp;•&nbsp; СЕРИЯ: <strong id="streakCount" style="color:var(--cyan);">0</strong>
+        </span>
+      </div>
+      <div class="q-title" id="qTitle">Загрузка...</div>
+      <div class="hint-banner" id="hintBanner"></div>
+
+      <form class="input-row" onsubmit="handleAnswerSubmit(event)">
+        <input type="text" id="answerInput" placeholder="Введи ответ (опечатки в 1–2 буквы прощаются)..." autocomplete="off">
+        <button type="submit" class="send-btn" id="sendBtn">СБРОС ⚡</button>
+      </form>
+      <div class="feedback-line" id="feedbackLine"></div>
+    </div>
+
+    <!-- Тактические модули (1 заряд каждого) -->
     <div class="modules-bar">
-      <button class="mod-btn" id="modCryo" onclick="useModule('cryo')">
+      <button class="mod-btn" id="modCryo" onclick="requestUseModule('cryo')">
         <span>❄️ Криостаз (+6с)</span>
         <span class="mod-charges" id="chgCryo">1</span>
       </button>
-      <button class="mod-btn" id="modScan" onclick="useModule('scan')">
+      <button class="mod-btn" id="modScan" onclick="requestUseModule('scan')">
         <span>📡 Дешифратор (Подсказка)</span>
         <span class="mod-charges" id="chgScan">1</span>
       </button>
-      <button class="mod-btn" id="modJump" onclick="useModule('jump')">
+      <button class="mod-btn" id="modJump" onclick="requestUseModule('jump')">
         <span>🔀 Гиперпрыжок (Смена темы)</span>
         <span class="mod-charges" id="chgJump">1</span>
       </button>
     </div>
 
-    <!-- Поле ввода -->
-    <form class="input-row" onsubmit="handleAnswerSubmit(event)">
-      <input type="text" id="answerInput" placeholder="Введи ответ (опечатки в 1–2 буквы прощаются)..." autocomplete="off">
-      <button type="submit" class="send-btn">СБРОС ⚡</button>
-    </form>
-
-    <div class="feedback-line" id="feedbackLine"></div>
-
     <!-- Реестр названных вариантов -->
     <div class="log-box">
-      <div class="log-header">
-        <span>НАЗВАННЫЕ ВАРИАНТЫ: <strong id="usedCount" style="color:var(--text);">0</strong> / <span id="totalCount">0</span></span>
-        <span>СЕРИЯ ОТВЕТОВ: <strong id="streakCount" style="color:var(--cyan);">0</strong></span>
+      <div class="chips-wrap" id="chipsWrap">
+        <span class="chips-empty">Названные варианты появятся здесь...</span>
       </div>
-      <div class="chips-wrap" id="chipsWrap"></div>
-    </div>
-
-    <div style="text-align: center; margin-top: 14px;">
-      <button class="hud-btn" style="margin: 0 auto;" onclick="abortToLobby()">← Прервать полёт</button>
     </div>
   </div>
 
-  <!-- ==================== ИТОГИ ==================== -->
+  <!-- ==================== ЭКРАН 4: ИТОГИ ==================== -->
   <div id="resultScreen" class="screen" style="text-align: center; padding: 12px 0;">
     <div class="rank-badge" id="rankBadge">РАНГ: ПИЛОТ</div>
     <h2 id="resultHeading" style="font-size: 28px; font-weight: 900; margin-bottom: 8px;">Миссия завершена!</h2>
     <p id="resultSub" style="color: var(--muted); margin-bottom: 22px;"></p>
 
-    <div id="resultBoard" style="max-width: 440px; margin: 0 auto 24px; display: flex; flex-direction: column; gap: 8px;"></div>
+    <div id="resultBoard" style="max-width: 460px; margin: 0 auto 24px; display: flex; flex-direction: column; gap: 8px;"></div>
 
-    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-      <button class="launch-btn" style="width: auto; padding: 14px 30px;" onclick="launchMission()">Новое приключение! 🚀</button>
-      <button class="hud-btn" style="padding: 14px 22px;" onclick="abortToLobby()">В главное меню</button>
+    <div id="resultActionsLocal" style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+      <button class="launch-btn" style="width: auto; padding: 14px 30px;" onclick="launchLocalMission()">Новое приключение! 🚀</button>
+      <button class="hud-btn" style="padding: 14px 22px;" onclick="abortGame()">В главное меню</button>
+    </div>
+
+    <div id="resultActionsOnline" style="display: none; gap: 12px; justify-content: center; flex-wrap: wrap;">
+      <button class="launch-btn" id="onlinePlayAgainBtn" style="width: auto; padding: 14px 30px;" onclick="hostReturnToRoom()">🔄 Вернуться в комнату</button>
+      <div id="clientResultWait" style="display:none; color:var(--cyan); font-size:13.5px; font-weight:700; width:100%; margin-bottom:6px;">
+        ⏳ Ожидаем, пока хост вернёт экипаж в комнату...
+      </div>
+      <button class="hud-btn" style="padding: 14px 22px;" onclick="leaveP2PRoom()">🚪 Покинуть станцию</button>
     </div>
   </div>
 </div>
 
 <script>
-// === МОДУЛЬНЫЙ ЗАГРУЗЧИК БАЗЫ ВОПРОСОВ (/data/packs/*.json) ===
-const PACKS_BASE_URL = './data/packs/';
+// === УТИЛИТА УВЕДОМЛЕНИЙ ===
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toastBox');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+// === МОДУЛЬНЫЙ ЗАГРУЗЧИК БАЗЫ ВОПРОСОВ (АВТОПОИСК ./data/packs/ И ./) ===
+let PACKS_BASE_URL = './data/packs/';
 let PACK_MANIFEST = null;
-const PACK_CACHE = new Map(); // packId -> Array<Question>
+const PACK_CACHE = new Map();
 let selectedPackIds = new Set();
 
 async function loadManifest() {
-  try {
-    const res = await fetch(`${PACKS_BASE_URL}manifest.json`, { cache: 'no-store' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    PACK_MANIFEST = await res.json();
+  const candidates = ['./data/packs/', './'];
+  let loaded = null;
 
+  for (const base of candidates) {
+    try {
+      const res = await fetch(`${base}manifest.json`, { cache: 'no-store' });
+      if (res.ok) {
+        loaded = await res.json();
+        PACKS_BASE_URL = base;
+        break;
+      }
+    } catch (e) {
+      // пробуем следующий путь
+    }
+  }
+
+  if (loaded) {
+    PACK_MANIFEST = loaded;
     document.getElementById('dbStatsBadge').textContent =
-      `${PACK_MANIFEST.totalTopics} ТЕМ • ${PACK_MANIFEST.totalAnswers} ОТВЕТОВ`;
-
-    // По умолчанию выбираем все 8 паков
+      `${PACK_MANIFEST.totalTopics} ТЕМ • ${PACK_MANIFEST.totalAnswers.toLocaleString('ru-RU')} ОТВЕТОВ`;
     selectedPackIds = new Set(PACK_MANIFEST.packs.map(p => p.id));
-    renderPackSelector();
-  } catch (err) {
-    console.error('Manifest load error:', err);
+    renderPackSelectors();
+  } else {
+    console.error('Manifest load error: not found in ./data/packs/ or ./');
     document.getElementById('dbStatsBadge').textContent = 'ОШИБКА ЗАГРУЗКИ БАЗЫ';
     document.getElementById('corsAlert').style.display = 'block';
-    document.getElementById('packGrid').innerHTML = '';
   }
 }
 
-function renderPackSelector() {
+function renderPackSelectors() {
   if (!PACK_MANIFEST) return;
-  const grid = document.getElementById('packGrid');
-  let selTopics = 0;
-  let selAnswers = 0;
+  let selTopics = 0, selAnswers = 0;
 
-  grid.innerHTML = PACK_MANIFEST.packs.map(p => {
+  const isClientInRoom = net.active && net.role === 'client';
+  const cardsHtml = PACK_MANIFEST.packs.map(p => {
     const isAct = selectedPackIds.has(p.id);
     if (isAct) {
       selTopics += p.topicsCount;
       selAnswers += p.answersCount;
     }
+    const clickAttr = isClientInRoom ? 'disabled' : `onclick="togglePack('${p.id}')"`;
     return `
-      <button type="button" class="pack-btn ${isAct ? 'active' : ''}" onclick="togglePack('${p.id}')" title="${p.topicsCount} тем • ${p.answersCount} ответов">
+      <button type="button" class="pack-btn ${isAct ? 'active' : ''}" ${clickAttr} title="${p.topicsCount} тем • ${p.answersCount} ответов">
         <span>${p.icon} ${p.title}</span>
         <span class="pack-count">${p.topicsCount} тем</span>
       </button>
     `;
   }).join('');
 
-  const summaryEl = document.getElementById('selectedSummary');
-  if (summaryEl) {
-    summaryEl.innerHTML = selTopics > 0
-      ? `В пуле полёта: <strong style="color:var(--cyan);">${selTopics} тем</strong> • <strong style="color:var(--text);">${selAnswers.toLocaleString('ru-RU')} ответов</strong>`
-      : `<span style="color:var(--danger);">Выберите хотя бы один пакет тем!</span>`;
-  }
+  const summaryHtml = selTopics > 0
+    ? `В пуле полёта: <strong style="color:var(--cyan);">${selTopics} тем</strong> • <strong style="color:var(--text);">${selAnswers.toLocaleString('ru-RU')} ответов</strong>`
+    : `<span style="color:var(--danger);">Выберите хотя бы один пакет тем!</span>`;
 
   const allSelected = selectedPackIds.size === PACK_MANIFEST.packs.length;
-  const allBtn = document.getElementById('toggleAllPacksBtn');
-  allBtn.classList.toggle('active', allSelected);
-  allBtn.textContent = allSelected ? '🌌 Снять выбор' : '🌌 Выбрать все';
+  const toggleText = allSelected ? '🌌 Снять выбор' : '🌌 Выбрать все';
+
+  const localGrid = document.getElementById('packGrid');
+  if (localGrid) localGrid.innerHTML = cardsHtml;
+  const localSum = document.getElementById('selectedSummary');
+  if (localSum) localSum.innerHTML = summaryHtml;
+  const localAll = document.getElementById('toggleAllPacksBtn');
+  if (localAll) { localAll.classList.toggle('active', allSelected); localAll.textContent = toggleText; }
+
+  const onlineGrid = document.getElementById('onlinePackGrid');
+  if (onlineGrid) onlineGrid.innerHTML = cardsHtml;
+  const onlineSum = document.getElementById('onlineSelectedSummary');
+  if (onlineSum) onlineSum.innerHTML = summaryHtml;
+  const onlineAll = document.getElementById('roomToggleAllBtn');
+  if (onlineAll) {
+    onlineAll.style.display = isClientInRoom ? 'none' : 'flex';
+    onlineAll.classList.toggle('active', allSelected);
+    onlineAll.textContent = toggleText;
+  }
 }
 
 function togglePack(packId) {
-  if (selectedPackIds.has(packId)) {
-    selectedPackIds.delete(packId);
-  } else {
-    selectedPackIds.add(packId);
-  }
-  renderPackSelector();
+  if (net.active && net.role === 'client') return;
+  if (selectedPackIds.has(packId)) selectedPackIds.delete(packId);
+  else selectedPackIds.add(packId);
+  renderPackSelectors();
+  if (net.active && net.role === 'host') broadcastLobbyState();
 }
 
 function toggleAllPacks() {
-  if (!PACK_MANIFEST) return;
-  if (selectedPackIds.size === PACK_MANIFEST.packs.length) {
-    selectedPackIds.clear();
-  } else {
-    selectedPackIds = new Set(PACK_MANIFEST.packs.map(p => p.id));
-  }
-  renderPackSelector();
+  if (!PACK_MANIFEST || (net.active && net.role === 'client')) return;
+  if (selectedPackIds.size === PACK_MANIFEST.packs.length) selectedPackIds.clear();
+  else selectedPackIds = new Set(PACK_MANIFEST.packs.map(p => p.id));
+  renderPackSelectors();
+  if (net.active && net.role === 'host') broadcastLobbyState();
 }
 
 async function fetchSelectedPacks() {
   if (!PACK_MANIFEST) throw new Error('База вопросов не загружена.');
   const ids = [...selectedPackIds];
   const metas = PACK_MANIFEST.packs.filter(p => ids.includes(p.id));
-
   const arrays = await Promise.all(metas.map(async (meta) => {
     if (PACK_CACHE.has(meta.id)) return PACK_CACHE.get(meta.id);
     const res = await fetch(`${PACKS_BASE_URL}${meta.file}`);
@@ -1343,22 +1766,30 @@ async function fetchSelectedPacks() {
     PACK_CACHE.set(meta.id, data);
     return data;
   }));
-
   return arrays.flat();
 }
 
-// === ЗВУКОВОЙ СИНТЕЗАТОР (WEB AUDIO API) ===
+// === ЗВУКОВОЙ СИНТЕЗАТОР И КОСМИЧЕСКИЙ ЭМБИЕНТ (WEB AUDIO API) ===
 let soundEnabled = true;
+let musicEnabled = true;
 let audioCtx = null;
 
-function ensureAudio() {
-  if (!soundEnabled) return null;
+function getAudioContext() {
   if (!audioCtx) {
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (Ctx) audioCtx = new Ctx();
   }
-  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(() => {});
+  }
   return audioCtx;
+}
+
+function ensureAudio() {
+  const ctx = getAudioContext();
+  if (musicEnabled && ctx) SpaceAmbient.start();
+  if (!soundEnabled) return null;
+  return ctx;
 }
 
 function playTone(freq, duration, type = 'sine', gainVal = 0.08, endFreq = null) {
@@ -1381,15 +1812,218 @@ const SFX = {
   ok: () => { playTone(520, 0.12, 'triangle', 0.09, 780); },
   rare: () => { playTone(580, 0.14, 'triangle', 0.1, 880); setTimeout(() => playTone(880, 0.18, 'sine', 0.09, 1170), 90); },
   legend: () => { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.22, 'triangle', 0.09), i * 70)); },
-  err: () => { playTone(210, 0.18, 'sawtooth', 0.07, 130); },
+  err: () => {
+    // Разряд молнии Квазара при ошибке
+    playTone(980, 0.07, 'sawtooth', 0.08, 260);
+    setTimeout(() => playTone(640, 0.11, 'square', 0.06, 140), 55);
+    setTimeout(() => playTone(320, 0.14, 'sawtooth', 0.05, 90), 120);
+  },
   tick: () => { playTone(880, 0.04, 'square', 0.03); },
   module: () => { playTone(320, 0.22, 'sine', 0.09, 960); },
   warp: () => { playTone(220, 0.35, 'sine', 0.08, 880); },
+  join: () => { playTone(440, 0.1, 'sine', 0.07, 660); },
   damage: () => {
-    playTone(140, 0.45, 'sawtooth', 0.16, 40);
-    setTimeout(() => playTone(95, 0.35, 'square', 0.12, 35), 80);
+    // Мощный плазменный лазер Квазара + удар
+    playTone(760, 0.26, 'sawtooth', 0.13, 75);
+    setTimeout(() => playTone(180, 0.42, 'sawtooth', 0.16, 38), 70);
+    setTimeout(() => playTone(110, 0.38, 'square', 0.11, 32), 140);
+  },
+  drift: () => {
+    // Затухающий сигнал улетающего космонавта
+    playTone(420, 0.75, 'sine', 0.06, 150);
   }
 };
+
+// Генеративный космический эмбиент (глубокие пэды + орбитальное эхо + звёздные переливы)
+const SpaceAmbient = (() => {
+  let running = false;
+  let masterGain = null;
+  let padBus = null;
+  let echoBus = null;
+  let chordIdx = 0;
+  let chordTimer = null;
+  let shimmerTimer = null;
+
+  // Гармоническая прогрессия в стиле космического эмбиента (Am9 -> Fmaj7 -> Cmaj9 -> Em7)
+  const CHORDS = [
+    { sub: 55.00, notes: [110.00, 164.81, 220.00, 261.63, 329.63] }, // Am9
+    { sub: 43.65, notes: [87.31,  130.81, 174.61, 220.00, 261.63] }, // Fmaj7
+    { sub: 65.41, notes: [130.81, 196.00, 246.94, 293.66, 329.63] }, // Cmaj9
+    { sub: 41.20, notes: [82.41,  123.47, 164.81, 196.00, 246.94] }  // Em7
+  ];
+  // Ноты для мягких звёздных колокольчиков (A минорная пентатоника)
+  const STARS = [440.00, 523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
+
+  function setupBus(ctx) {
+    if (masterGain) return;
+    masterGain = ctx.createGain();
+    masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+    masterGain.connect(ctx.destination);
+
+    // Тёплый фильтр для пэдов с медленным «дыханием»
+    const padFilter = ctx.createBiquadFilter();
+    padFilter.type = 'lowpass';
+    padFilter.frequency.setValueAtTime(620, ctx.currentTime);
+    padFilter.Q.setValueAtTime(0.8, ctx.currentTime);
+
+    const lfo = ctx.createOscillator();
+    const lfoGain = ctx.createGain();
+    lfo.type = 'sine';
+    lfo.frequency.setValueAtTime(0.07, ctx.currentTime);
+    lfoGain.gain.setValueAtTime(260, ctx.currentTime);
+    lfo.connect(lfoGain);
+    lfoGain.connect(padFilter.frequency);
+    lfo.start();
+
+    padBus = ctx.createGain();
+    padBus.gain.setValueAtTime(0.75, ctx.currentTime);
+    padBus.connect(padFilter);
+    padFilter.connect(masterGain);
+
+    // Космическое эхо (двойная линия задержки с мягким спадом высоких)
+    echoBus = ctx.createGain();
+    echoBus.gain.setValueAtTime(0.55, ctx.currentTime);
+    echoBus.connect(masterGain);
+
+    const d1 = ctx.createDelay(1.5);
+    d1.delayTime.setValueAtTime(0.46, ctx.currentTime);
+    const fb1 = ctx.createGain();
+    fb1.gain.setValueAtTime(0.44, ctx.currentTime);
+    const echoLP = ctx.createBiquadFilter();
+    echoLP.type = 'lowpass';
+    echoLP.frequency.setValueAtTime(1400, ctx.currentTime);
+
+    echoBus.connect(d1);
+    d1.connect(echoLP);
+    echoLP.connect(fb1);
+    fb1.connect(d1);
+    echoLP.connect(masterGain);
+
+    const d2 = ctx.createDelay(1.5);
+    d2.delayTime.setValueAtTime(0.73, ctx.currentTime);
+    const fb2 = ctx.createGain();
+    fb2.gain.setValueAtTime(0.32, ctx.currentTime);
+    echoBus.connect(d2);
+    d2.connect(fb2);
+    fb2.connect(d2);
+    d2.connect(masterGain);
+  }
+
+  function playPadChord() {
+    if (!running || !musicEnabled) return;
+    const ctx = getAudioContext();
+    if (!ctx || !padBus) return;
+    const now = ctx.currentTime;
+    const chord = CHORDS[chordIdx % CHORDS.length];
+    chordIdx++;
+
+    const duration = 11.5;
+
+    // Мягкий суб-бас
+    const subOsc = ctx.createOscillator();
+    const subGain = ctx.createGain();
+    subOsc.type = 'sine';
+    subOsc.frequency.setValueAtTime(chord.sub, now);
+    subGain.gain.setValueAtTime(0.0001, now);
+    subGain.gain.linearRampToValueAtTime(0.14, now + 3.0);
+    subGain.gain.linearRampToValueAtTime(0.11, now + duration - 3.5);
+    subGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    subOsc.connect(subGain);
+    subGain.connect(padBus);
+    subOsc.start(now);
+    subOsc.stop(now + duration + 0.2);
+
+    // Пэдовые голоса с лёгкой расстройкой (эффект бескрайнего космоса)
+    chord.notes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+      const detune = (idx - 2) * 4.5 + (Math.random() - 0.5) * 3;
+      osc.frequency.setValueAtTime(freq, now);
+      osc.detune.setValueAtTime(detune, now);
+
+      const peak = idx === 0 ? 0.075 : 0.048;
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(peak, now + 3.4 + idx * 0.25);
+      gain.gain.linearRampToValueAtTime(peak * 0.78, now + duration - 3.2);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(padBus);
+      osc.start(now);
+      osc.stop(now + duration + 0.2);
+    });
+  }
+
+  function scheduleStarShimmer() {
+    if (!running) return;
+    const delayMs = 2600 + Math.random() * 3400;
+    shimmerTimer = setTimeout(() => {
+      if (running && musicEnabled) {
+        const ctx = getAudioContext();
+        if (ctx && echoBus && ctx.state === 'running') {
+          const now = ctx.currentTime;
+          const freq = STARS[Math.floor(Math.random() * STARS.length)];
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.036, now + 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+          osc.connect(gain);
+          gain.connect(echoBus);
+          osc.start(now);
+          osc.stop(now + 2.9);
+        }
+      }
+      scheduleStarShimmer();
+    }, delayMs);
+  }
+
+  return {
+    start() {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      setupBus(ctx);
+      if (!running) {
+        running = true;
+        playPadChord();
+        chordTimer = setInterval(playPadChord, 8500);
+        scheduleStarShimmer();
+      }
+      if (masterGain && musicEnabled) {
+        masterGain.gain.cancelScheduledValues(ctx.currentTime);
+        masterGain.gain.setTargetAtTime(0.32, ctx.currentTime, 0.8);
+      }
+    },
+    setEnabled(flag) {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      if (flag) {
+        this.start();
+      } else if (masterGain) {
+        masterGain.gain.cancelScheduledValues(ctx.currentTime);
+        masterGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.25);
+      }
+    }
+  };
+})();
+
+// Автостарт космического эмбиента при первом клике/нажатии клавиши (требование браузеров)
+function bootAmbientOnGesture() {
+  if (musicEnabled) SpaceAmbient.start();
+}
+document.addEventListener('pointerdown', bootAmbientOnGesture, { once: true });
+document.addEventListener('keydown', bootAmbientOnGesture, { once: true });
+
+function toggleMusic() {
+  musicEnabled = !musicEnabled;
+  const btn = document.getElementById('musicToggle');
+  btn.textContent = musicEnabled ? '🎵 Музыка: ВКЛ' : '🔇 Музыка: ВЫКЛ';
+  btn.classList.toggle('active', musicEnabled);
+  SpaceAmbient.setEnabled(musicEnabled);
+}
 
 function toggleSound() {
   soundEnabled = !soundEnabled;
@@ -1398,7 +2032,7 @@ function toggleSound() {
   btn.classList.toggle('active', soundEnabled);
 }
 
-// === CANVAS ЗВЁЗДНОЕ ПОЛЕ С ВАРП-ЛУЧАМИ И ПАДАЮЩИМИ ЗВЁЗДАМИ ===
+// === CANVAS ЗВЁЗДНОЕ ПОЛЕ И ЧАСТИЦЫ ===
 let warpSpeed = 1.0;
 let warpBoost = 0;
 let starDangerFlash = 0;
@@ -1408,20 +2042,12 @@ let starDangerFlash = 0;
   const ctx = canvas.getContext('2d');
   let w, h, stars = [], meteors = [];
 
-  function resize() {
-    w = canvas.width = window.innerWidth;
-    h = canvas.height = window.innerHeight;
-  }
+  function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
   window.addEventListener('resize', resize);
   resize();
 
   for (let i = 0; i < 160; i++) {
-    stars.push({
-      x: (Math.random() - 0.5) * w,
-      y: (Math.random() - 0.5) * h,
-      z: Math.random() * w,
-      pz: w
-    });
+    stars.push({ x: (Math.random() - 0.5) * w, y: (Math.random() - 0.5) * h, z: Math.random() * w, pz: w });
   }
 
   function frame() {
@@ -1436,104 +2062,253 @@ let starDangerFlash = 0;
     for (const s of stars) {
       s.pz = s.z;
       s.z -= speed;
-      if (s.z <= 1) {
-        s.x = (Math.random() - 0.5) * w;
-        s.y = (Math.random() - 0.5) * h;
-        s.z = w;
-        s.pz = w;
-      }
-      const k = 260 / s.z;
-      const pk = 260 / s.pz;
-      const px = s.x * k + cx;
-      const py = s.y * k + cy;
-      const ox = s.x * pk + cx;
-      const oy = s.y * pk + cy;
-
+      if (s.z <= 1) { s.x = (Math.random() - 0.5) * w; s.y = (Math.random() - 0.5) * h; s.z = w; s.pz = w; }
+      const k = 260 / s.z, pk = 260 / s.pz;
+      const px = s.x * k + cx, py = s.y * k + cy;
+      const ox = s.x * pk + cx, oy = s.y * pk + cy;
       if (px < 0 || px > w || py < 0 || py > h) continue;
       const alpha = Math.min(1, (1 - s.z / w) * 1.25);
       const color = starDangerFlash > 0
         ? `rgba(255, 110, 140, ${alpha})`
-        : warpBoost > 4
-          ? `rgba(0, 240, 255, ${alpha})`
-          : `rgba(190, 238, 255, ${alpha})`;
+        : warpBoost > 4 ? `rgba(0, 240, 255, ${alpha})` : `rgba(190, 238, 255, ${alpha})`;
 
       if (speed > 4.2) {
         ctx.strokeStyle = color;
         ctx.lineWidth = Math.max(0.8, (1 - s.z / w) * 2.4);
-        ctx.beginPath();
-        ctx.moveTo(ox, oy);
-        ctx.lineTo(px, py);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(px, py); ctx.stroke();
       } else {
         const size = Math.max(0.7, (1 - s.z / w) * 2.5);
         ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.arc(px, py, size, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(px, py, size, 0, Math.PI * 2); ctx.fill();
       }
     }
 
-    // Редкие падающие звёзды
     if (Math.random() < 0.008 && meteors.length < 2) {
-      meteors.push({
-        x: Math.random() * w * 0.8 + w * 0.1,
-        y: Math.random() * h * 0.35,
-        vx: 7 + Math.random() * 5,
-        vy: 3 + Math.random() * 3,
-        life: 1
-      });
+      meteors.push({ x: Math.random() * w * 0.8 + w * 0.1, y: Math.random() * h * 0.35, vx: 7 + Math.random() * 5, vy: 3 + Math.random() * 3, life: 1 });
     }
     for (let i = meteors.length - 1; i >= 0; i--) {
       const m = meteors[i];
       ctx.strokeStyle = `rgba(180, 248, 255, ${m.life * 0.75})`;
       ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(m.x, m.y);
-      ctx.lineTo(m.x - m.vx * 5, m.y - m.vy * 5);
-      ctx.stroke();
-      m.x += m.vx;
-      m.y += m.vy;
-      m.life -= 0.032;
+      ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 5, m.y - m.vy * 5); ctx.stroke();
+      m.x += m.vx; m.y += m.vy; m.life -= 0.032;
       if (m.life <= 0) meteors.splice(i, 1);
     }
-
     requestAnimationFrame(frame);
   }
   frame();
 })();
 
-// === ДВИЖОК ЧАСТИЦ (ИСКРЫ ПРИ ОТВЕТАХ, МОДУЛЯХ И ПОБЕДЕ) ===
 const particles = [];
+const beams = [];
+
+function buildLightningPath(x1, y1, x2, y2, segments = 12, jitter = 22) {
+  const pts = [{ x: x1, y: y1 }];
+  const dx = x2 - x1, dy = y2 - y1;
+  const dist = Math.hypot(dx, dy) || 1;
+  const nx = -dy / dist, ny = dx / dist;
+  for (let s = 1; s < segments; s++) {
+    const t = s / segments;
+    const spread = Math.sin(t * Math.PI) * jitter;
+    const offset = (Math.random() - 0.5) * 2 * spread;
+    pts.push({ x: x1 + dx * t + nx * offset, y: y1 + dy * t + ny * offset });
+  }
+  pts.push({ x: x2, y: y2 });
+  return pts;
+}
+
+function drawPolyline(ctx, pts) {
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+  ctx.stroke();
+}
+
+function fireQuasarBeam(targetPlayerId, beamType = 'lightning', customColor = null) {
+  const qEl = document.getElementById('quasarCore');
+  const pEl = document.querySelector(`#pcard-${targetPlayerId} .astro-svg-wrap`) || document.getElementById(`pcard-${targetPlayerId}`);
+  if (!qEl || !pEl) return;
+
+  const qr = qEl.getBoundingClientRect();
+  const pr = pEl.getBoundingClientRect();
+  const fx = qr.left + qr.width / 2;
+  const fy = qr.top + qr.height / 2;
+  const tx = pr.left + pr.width / 2;
+  const ty = pr.top + pr.height / 2;
+
+  const reactor = document.getElementById('quasarReactor');
+  if (reactor && (beamType === 'laser' || beamType === 'lightning')) {
+    reactor.classList.remove('firing');
+    void reactor.offsetWidth;
+    reactor.classList.add('firing');
+    setTimeout(() => reactor.classList.remove('firing'), 380);
+  }
+
+  if (beamType === 'laser') {
+    beams.push({
+      kind: 'laser',
+      x1: fx, y1: fy, x2: tx, y2: ty,
+      color: customColor || '#ff2a55',
+      life: 1.0,
+      decay: 0.022,
+      tick: 0,
+      arcA: buildLightningPath(fx, fy, tx, ty, 12, 18),
+      arcB: buildLightningPath(fx, fy, tx, ty, 10, 24)
+    });
+    spawnBurst(tx, ty, ['#ff2a55', '#ff8fa3', '#fbbf24', '#ffffff'], 34, 8.5, 0.06);
+    spawnBurst(fx, fy, ['#ff2a55', '#ffffff'], 14, 5, 0.02);
+  } else if (beamType === 'lightning') {
+    const col = customColor || '#a855f7';
+    const mainPts = buildLightningPath(fx, fy, tx, ty, 13, 24);
+    const branches = [];
+    for (let b = 0; b < 3; b++) {
+      const idx = Math.floor(3 + Math.random() * 7);
+      const origin = mainPts[idx];
+      const ang = Math.atan2(ty - fy, tx - fx) + (Math.random() - 0.5) * 1.4;
+      const len = 34 + Math.random() * 44;
+      branches.push(buildLightningPath(origin.x, origin.y, origin.x + Math.cos(ang) * len, origin.y + Math.sin(ang) * len, 4, 10));
+    }
+    beams.push({
+      kind: 'lightning',
+      x1: fx, y1: fy, x2: tx, y2: ty,
+      color: col,
+      life: 1.0,
+      decay: 0.032,
+      tick: 0,
+      pts: mainPts,
+      branches
+    });
+    spawnBurst(tx, ty, [col, '#00f0ff', '#ffffff'], 22, 7, 0.05);
+  } else if (beamType === 'charge') {
+    // Импульс энергии от космонавта в Квазар при правильном ответе
+    const col = customColor || '#00f0ff';
+    beams.push({
+      kind: 'charge',
+      x1: tx, y1: ty, x2: fx, y2: fy,
+      color: col,
+      life: 1.0,
+      decay: 0.045,
+      tick: 0,
+      pts: buildLightningPath(tx, ty, fx, fy, 9, 10)
+    });
+  }
+}
+
 (function initFxCanvas() {
   const canvas = document.getElementById('fxCanvas');
   const ctx = canvas.getContext('2d');
   let w, h;
-
-  function resize() {
-    w = canvas.width = window.innerWidth;
-    h = canvas.height = window.innerHeight;
-  }
+  function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
   window.addEventListener('resize', resize);
   resize();
 
   function loop() {
     ctx.clearRect(0, 0, w, h);
+
+    // 1. Рендер лазеров и молний Квазара
+    for (let i = beams.length - 1; i >= 0; i--) {
+      const b = beams[i];
+      b.life -= b.decay;
+      b.tick++;
+      if (b.life <= 0) { beams.splice(i, 1); continue; }
+
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (b.kind === 'laser') {
+        const a = Math.min(1, b.life * 1.3);
+        const pulse = 1 + Math.sin(b.tick * 0.9) * 0.16;
+
+        // Внешний плазменный ореол лазера
+        ctx.globalAlpha = a * 0.45;
+        ctx.strokeStyle = b.color;
+        ctx.shadowColor = b.color;
+        ctx.shadowBlur = 28;
+        ctx.lineWidth = (18 * b.life + 4) * pulse;
+        ctx.beginPath(); ctx.moveTo(b.x1, b.y1); ctx.lineTo(b.x2, b.y2); ctx.stroke();
+
+        // Средний слой
+        ctx.globalAlpha = a * 0.85;
+        ctx.strokeStyle = '#ff8fa3';
+        ctx.lineWidth = (9 * b.life + 2) * pulse;
+        ctx.beginPath(); ctx.moveTo(b.x1, b.y1); ctx.lineTo(b.x2, b.y2); ctx.stroke();
+
+        // Раскалённое белое ядро луча
+        ctx.globalAlpha = a;
+        ctx.strokeStyle = '#ffffff';
+        ctx.shadowBlur = 12;
+        ctx.lineWidth = Math.max(1.8, 4.2 * b.life);
+        ctx.beginPath(); ctx.moveTo(b.x1, b.y1); ctx.lineTo(b.x2, b.y2); ctx.stroke();
+
+        // Трещащие молнии вокруг лазера
+        if (b.tick % 2 === 0) {
+          b.arcA = buildLightningPath(b.x1, b.y1, b.x2, b.y2, 11, 20 * b.life + 5);
+        }
+        ctx.globalAlpha = a * 0.85;
+        ctx.strokeStyle = '#ffd1dc';
+        ctx.lineWidth = 1.8;
+        drawPolyline(ctx, b.arcA);
+
+        // Вспышка попадания на космонавте и дульный блеск у Квазара
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowColor = b.color;
+        ctx.shadowBlur = 24;
+        ctx.beginPath(); ctx.arc(b.x2, b.y2, 14 * b.life + 4, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(b.x1, b.y1, 9 * b.life + 3, 0, Math.PI * 2); ctx.fill();
+
+      } else if (b.kind === 'lightning') {
+        if (b.tick % 2 === 0) {
+          b.pts = buildLightningPath(b.x1, b.y1, b.x2, b.y2, 13, 24);
+        }
+        const a = Math.min(1, b.life * 1.4);
+        ctx.globalAlpha = a * 0.6;
+        ctx.strokeStyle = b.color;
+        ctx.shadowColor = b.color;
+        ctx.shadowBlur = 22;
+        ctx.lineWidth = 7 * b.life + 2;
+        drawPolyline(ctx, b.pts);
+
+        ctx.globalAlpha = a;
+        ctx.strokeStyle = '#ffffff';
+        ctx.shadowBlur = 10;
+        ctx.lineWidth = 2.4 * b.life + 0.8;
+        drawPolyline(ctx, b.pts);
+
+        // Ветви молнии
+        ctx.globalAlpha = a * 0.72;
+        ctx.strokeStyle = '#e0f2fe';
+        ctx.lineWidth = 1.4;
+        for (const br of b.branches) drawPolyline(ctx, br);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(b.x2, b.y2, 10 * b.life + 2, 0, Math.PI * 2); ctx.fill();
+
+      } else if (b.kind === 'charge') {
+        const a = Math.min(1, b.life);
+        ctx.globalAlpha = a * 0.65;
+        ctx.strokeStyle = b.color;
+        ctx.shadowColor = b.color;
+        ctx.shadowBlur = 16;
+        ctx.lineWidth = 4 * b.life + 1;
+        drawPolyline(ctx, b.pts);
+
+        ctx.globalAlpha = a * 0.9;
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.4;
+        drawPolyline(ctx, b.pts);
+      }
+      ctx.restore();
+    }
+
+    // 2. Рендер частиц
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vx *= 0.96;
-      p.vy = p.vy * 0.96 + p.gravity;
-      p.life -= p.decay;
-      if (p.life <= 0) {
-        particles.splice(i, 1);
-        continue;
-      }
+      p.x += p.vx; p.y += p.vy; p.vx *= 0.96; p.vy = p.vy * 0.96 + p.gravity; p.life -= p.decay;
+      if (p.life <= 0) { particles.splice(i, 1); continue; }
       ctx.globalAlpha = Math.max(0, p.life);
       ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2); ctx.fill();
     }
     ctx.globalAlpha = 1;
     requestAnimationFrame(loop);
@@ -1546,14 +2321,10 @@ function spawnBurst(x, y, colors, count = 24, speed = 6.5, gravity = 0.08) {
     const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
     const vel = speed * (0.45 + Math.random() * 0.85);
     particles.push({
-      x, y,
-      vx: Math.cos(angle) * vel,
-      vy: Math.sin(angle) * vel,
+      x, y, vx: Math.cos(angle) * vel, vy: Math.sin(angle) * vel,
       size: 2.2 + Math.random() * 3.4,
       color: colors[Math.floor(Math.random() * colors.length)],
-      life: 1,
-      decay: 0.018 + Math.random() * 0.018,
-      gravity
+      life: 1, decay: 0.018 + Math.random() * 0.018, gravity
     });
   }
 }
@@ -1574,35 +2345,29 @@ function triggerShockwave(color) {
   setTimeout(() => wave.remove(), 680);
 }
 
-// === ОКНО "КАК ИГРАТЬ" (С ПАУЗОЙ ТАЙМЕРА ВО ВРЕМЯ ИГРЫ) ===
+// === ОКНО "КАК ИГРАТЬ" ===
 let isHelpOpen = false;
-
-function openHelp() {
-  isHelpOpen = true;
-  document.getElementById('helpBackdrop').classList.add('open');
-}
-
+function openHelp() { isHelpOpen = true; document.getElementById('helpBackdrop').classList.add('open'); }
 function closeHelp() {
   isHelpOpen = false;
   document.getElementById('helpBackdrop').classList.remove('open');
   if (document.getElementById('gameScreen').classList.contains('active')) {
-    document.getElementById('answerInput').focus();
+    const inp = document.getElementById('answerInput');
+    if (!inp.disabled) inp.focus();
   }
 }
+function handleBackdropClick(e) { if (e.target.id === 'helpBackdrop') closeHelp(); }
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isHelpOpen) closeHelp(); });
 
-function handleBackdropClick(e) {
-  if (e.target.id === 'helpBackdrop') closeHelp();
-}
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && isHelpOpen) closeHelp();
-});
-
-// === SVG-ГРАФИКА: КОСМОНАВТ И ГЛАВНЫЙ КОМПЬЮТЕР «КВАЗАР» ===
+// === SVG-ГРАФИКА ===
 const SUIT_COLORS = ['#e2e8f0', '#ff4d6d', '#10b981', '#f59e0b', '#a855f7', '#38bdf8', '#fb7185', '#a3e635'];
 const VISOR_COLORS = ['#00f0ff', '#fbbf24', '#ff2a55', '#4ade80', '#e879f9', '#fb923c', '#ffffff', '#818cf8'];
 
 let customizer = { suit: SUIT_COLORS[0], visor: VISOR_COLORS[0] };
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+}
 
 function renderAstronaut(suit, visor, size = 86) {
   return `
@@ -1651,8 +2416,8 @@ function renderQuasar(state = 'normal') {
   `;
 }
 
-// === ЛОББИ И СОСТАВ ЭКИПАЖА ===
-let selectedMode = 'solo';
+// === ЛОББИ И ВЫБОР РЕЖИМА ===
+let selectedMode = 'online';
 let crewDraft = [];
 
 function initLobby() {
@@ -1679,6 +2444,33 @@ function initLobby() {
   document.getElementById('bestScoreVal').textContent = best;
   updateAstroPreview(false);
   loadManifest();
+
+  // Автоподстановка кода комнаты из URL (?room=ORB-1234)
+  const params = new URLSearchParams(window.location.search);
+  const roomParam = params.get('room');
+  if (roomParam) {
+    selectMode('online');
+    document.getElementById('joinCodeInput').value = roomParam.trim().toUpperCase();
+    setP2PStatus(`🔗 Код станции ${roomParam.toUpperCase()} подставлен! Настрой скафандр и нажми «Подключиться».`, 'var(--cyan)');
+  } else {
+    selectMode('online');
+  }
+
+  // Слушатель живой печати для P2P
+  const ansInput = document.getElementById('answerInput');
+  let lastTypingSent = 0;
+  ansInput.addEventListener('input', () => {
+    if (!net.active || !isMyTurnNow()) return;
+    const now = Date.now();
+    if (now - lastTypingSent < 110) return;
+    lastTypingSent = now;
+    const txt = ansInput.value.slice(0, 32);
+    if (net.role === 'host') {
+      broadcastToClients({ type: 'typing_update', playerId: net.myId, text: txt });
+    } else if (net.hostConn && net.hostConn.open) {
+      net.hostConn.send({ type: 'typing', text: txt });
+    }
+  });
 }
 
 function updateAstroPreview(animatePop = false) {
@@ -1689,11 +2481,14 @@ function updateAstroPreview(animatePop = false) {
 }
 
 function selectMode(mode) {
-  selectedMode = mode;
-  document.getElementById('tabSolo').classList.toggle('active', mode === 'solo');
-  document.getElementById('tabHotseat').classList.toggle('active', mode === 'hotseat');
-  document.getElementById('crewPanel').style.display = mode === 'hotseat' ? 'block' : 'none';
-  document.getElementById('hotseatAddWrap').style.display = mode === 'hotseat' ? 'block' : 'none';
+  selectedMode = mode === 'hotseat' ? 'hotseat' : 'online';
+  document.getElementById('tabOnline').classList.toggle('active', selectedMode === 'online');
+  document.getElementById('tabHotseat').classList.toggle('active', selectedMode === 'hotseat');
+
+  document.getElementById('onlineSetupPanel').style.display = selectedMode === 'online' ? 'block' : 'none';
+  document.getElementById('localPacksSection').style.display = selectedMode === 'hotseat' ? 'block' : 'none';
+  document.getElementById('crewPanel').style.display = selectedMode === 'hotseat' ? 'block' : 'none';
+  document.getElementById('hotseatAddWrap').style.display = selectedMode === 'hotseat' ? 'block' : 'none';
 
   if (mode === 'hotseat' && crewDraft.length === 0) {
     crewDraft = [
@@ -1715,26 +2510,20 @@ function addCrewMember() {
   renderCrewDraft();
 }
 
-function removeCrewMember(idx) {
-  crewDraft.splice(idx, 1);
-  renderCrewDraft();
-}
+function removeCrewMember(idx) { crewDraft.splice(idx, 1); renderCrewDraft(); }
 
 function renderCrewDraft() {
   document.getElementById('crewCount').textContent = crewDraft.length;
-  const list = document.getElementById('crewList');
-  list.innerHTML = crewDraft.map((p, i) => `
+  document.getElementById('crewList').innerHTML = crewDraft.map((p, i) => `
     <div class="crew-chip">
       ${renderAstronaut(p.suit, p.visor, 24)}
-      <strong>${p.name}</strong>
+      <strong>${escapeHtml(p.name)}</strong>
       <button class="crew-remove" onclick="removeCrewMember(${i})" title="Удалить">×</button>
     </div>
   `).join('');
 }
 
-
-
-// === НЕЧЁТКИЙ ПОИСК (РАССТОЯНИЕ ЛЕВЕНШТЕЙНА) ===
+// === НЕЧЁТКИЙ ПОИСК (ЛЕВЕНШТЕЙН — ВЫПОЛНЯЕТСЯ ТОЛЬКО У ХОСТА / ЛОКАЛЬНО) ===
 function normalize(s) {
   return s.toLowerCase().replace(/ё/g, 'е').replace(/[^а-яa-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
 }
@@ -1764,8 +2553,7 @@ function findAnswerMatch(rawInput, answersObj) {
     }
   }
 
-  let best = null;
-  let bestDist = 99;
+  let best = null, bestDist = 99;
   for (const [canonical, data] of Object.entries(answersObj)) {
     const candidates = [canonical, ...(data.aliases || [])];
     for (const c of candidates) {
@@ -1782,7 +2570,477 @@ function findAnswerMatch(rawInput, answersObj) {
   return best;
 }
 
-// === ИГРОВОЙ ДВИЖОК ===
+// =========================================================================
+// === СЕТЕВОЙ СЛОЙ P2P (WebRTC / PeerJS — БРАУЗЕР ХОСТА КАК СЕРВЕР) ===
+// =========================================================================
+const PEER_PREFIX = 'orbita-reactor-v7-';
+const PEER_CONFIG = {
+  config: {
+    iceServers: [
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:stun1.l.google.com:19302' },
+      { urls: 'stun:stun.cloudflare.com:3478' }
+    ]
+  }
+};
+
+const net = {
+  active: false,
+  role: null,        // 'host' | 'client'
+  peer: null,
+  roomCode: null,
+  myId: null,
+  hostConn: null,
+  clients: new Map(), // host: peerId -> DataConnection
+  lobbyPlayers: [],   // [{ id, name, suit, visor, isHost }]
+  inGame: false,
+  clientTimerId: null
+};
+
+function setP2PStatus(msg, color = 'var(--gold)') {
+  const el = document.getElementById('p2pStatusMsg');
+  if (el) { el.textContent = msg; el.style.color = color; }
+}
+
+function generateRoomCode() {
+  const num = Math.floor(1000 + Math.random() * 9000);
+  return `ORB-${num}`;
+}
+
+function codeToPeerId(code) {
+  return PEER_PREFIX + code.toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+function destroyPeer() {
+  clearInterval(state.timerId);
+  clearInterval(net.clientTimerId);
+  if (net.hostConn) { try { net.hostConn.close(); } catch (e) {} }
+  net.clients.forEach(c => { try { c.close(); } catch (e) {} });
+  net.clients.clear();
+  if (net.peer) { try { net.peer.destroy(); } catch (e) {} }
+  net.active = false;
+  net.role = null;
+  net.peer = null;
+  net.roomCode = null;
+  net.myId = null;
+  net.hostConn = null;
+  net.lobbyPlayers = [];
+  net.inGame = false;
+}
+
+function createP2PRoom() {
+  if (!PACK_MANIFEST) {
+    document.getElementById('corsAlert').style.display = 'block';
+    return;
+  }
+  if (typeof Peer === 'undefined') {
+    return setP2PStatus('❌ Библиотека PeerJS не загрузилась (проверь подключение к интернету).', 'var(--danger)');
+  }
+
+  ensureAudio();
+  const btn = document.getElementById('createRoomBtn');
+  btn.disabled = true;
+  setP2PStatus('⏳ Подключаемся к орбитальному шлюзу PeerJS...', 'var(--cyan)');
+
+  destroyPeer();
+  const code = generateRoomCode();
+  const peerId = codeToPeerId(code);
+  const myName = document.getElementById('pilotNameInput').value.trim() || 'Капитан';
+
+  const peer = new Peer(peerId, PEER_CONFIG);
+  net.peer = peer;
+
+  peer.on('open', (id) => {
+    btn.disabled = false;
+    net.active = true;
+    net.role = 'host';
+    net.roomCode = code;
+    net.myId = id;
+    net.inGame = false;
+    net.lobbyPlayers = [{
+      id, name: myName, suit: customizer.suit, visor: customizer.visor, isHost: true
+    }];
+
+    setP2PStatus('');
+    SFX.join();
+    enterOnlineRoomScreen();
+  });
+
+  peer.on('connection', (conn) => {
+    handleIncomingClient(conn);
+  });
+
+  peer.on('error', (err) => {
+    btn.disabled = false;
+    console.error('PeerJS host error:', err);
+    if (err.type === 'unavailable-id') {
+      setP2PStatus('⚠️ Код совпал, пробуем другой...', 'var(--gold)');
+      setTimeout(createP2PRoom, 300);
+    } else {
+      setP2PStatus(`❌ Ошибка P2P: ${err.message || err.type}`, 'var(--danger)');
+    }
+  });
+}
+
+function handleIncomingClient(conn) {
+  conn.on('open', () => {
+    // Ждём пакет 'join' от клиента
+  });
+
+  conn.on('data', (msg) => {
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'join') {
+      if (net.inGame) {
+        conn.send({ type: 'rejected', reason: 'Полёт уже начался! Подождите окончания раунда.' });
+        setTimeout(() => conn.close(), 400);
+        return;
+      }
+      if (net.lobbyPlayers.length >= 8) {
+        conn.send({ type: 'rejected', reason: 'Станция переполнена (максимум 8 пилотов).' });
+        setTimeout(() => conn.close(), 400);
+        return;
+      }
+
+      const cleanName = String(msg.name || 'Пилот').trim().slice(0, 16) || 'Пилот';
+      net.clients.set(conn.peer, conn);
+      net.lobbyPlayers = net.lobbyPlayers.filter(p => p.id !== conn.peer);
+      net.lobbyPlayers.push({
+        id: conn.peer,
+        name: cleanName,
+        suit: msg.suit || SUIT_COLORS[net.lobbyPlayers.length % SUIT_COLORS.length],
+        visor: msg.visor || VISOR_COLORS[net.lobbyPlayers.length % VISOR_COLORS.length],
+        isHost: false
+      });
+
+      SFX.join();
+      showToast(`🚀 ${cleanName} подключился к станции!`);
+      broadcastLobbyState();
+      renderOnlineRoomUI();
+    } else if (msg.type === 'submit_answer' && net.inGame) {
+      hostProcessAnswer(conn.peer, String(msg.text || ''));
+    } else if (msg.type === 'use_module' && net.inGame) {
+      hostProcessModule(conn.peer, msg.module);
+    } else if (msg.type === 'typing' && net.inGame) {
+      const cur = state.players[state.activeIdx];
+      if (cur && cur.id === conn.peer) {
+        const txt = String(msg.text || '').slice(0, 32);
+        updateLiveTypingUI(cur.name, txt, false, conn.peer);
+        broadcastToClients({ type: 'typing_update', playerId: conn.peer, text: txt }, conn.peer);
+      }
+    }
+  });
+
+  conn.on('close', () => {
+    handleClientDisconnect(conn.peer);
+  });
+  conn.on('error', () => {
+    handleClientDisconnect(conn.peer);
+  });
+}
+
+function handleClientDisconnect(peerId) {
+  if (!net.active || net.role !== 'host') return;
+  const leavingLobby = net.lobbyPlayers.find(p => p.id === peerId);
+  net.clients.delete(peerId);
+  net.lobbyPlayers = net.lobbyPlayers.filter(p => p.id !== peerId);
+
+  if (leavingLobby) showToast(`📡 ${leavingLobby.name} отключился`);
+
+  if (!net.inGame) {
+    renderOnlineRoomUI();
+    broadcastLobbyState();
+    return;
+  }
+
+  // Если игрок вышел посреди матча — исключаем его без поломки хода
+  const idx = state.players.findIndex(p => p.id === peerId);
+  if (idx !== -1 && state.players[idx].o2 > 0) {
+    state.players[idx].o2 = 0;
+    const wasActive = idx === state.activeIdx;
+    const alive = state.players.filter(p => p.o2 > 0);
+    if (alive.length <= 1) {
+      hostFinishOnlineGame();
+    } else if (wasActive) {
+      clearInterval(state.timerId);
+      advanceTurnAuthoritative();
+    } else {
+      broadcastGameState();
+      renderPlayers();
+    }
+  }
+}
+
+function kickPlayer(peerId) {
+  if (net.role !== 'host' || peerId === net.myId) return;
+  const conn = net.clients.get(peerId);
+  if (conn) {
+    try { conn.send({ type: 'rejected', reason: 'Капитан исключил вас из комнаты.' }); } catch (e) {}
+    setTimeout(() => { try { conn.close(); } catch (e) {} }, 200);
+  }
+  net.clients.delete(peerId);
+  net.lobbyPlayers = net.lobbyPlayers.filter(p => p.id !== peerId);
+  renderOnlineRoomUI();
+  broadcastLobbyState();
+}
+
+function joinP2PRoom() {
+  if (typeof Peer === 'undefined') {
+    return setP2PStatus('❌ Библиотека PeerJS не загрузилась (проверь интернет).', 'var(--danger)');
+  }
+  const rawCode = document.getElementById('joinCodeInput').value.trim().toUpperCase();
+  if (!rawCode || rawCode.length < 4) {
+    return setP2PStatus('⚠️ Введите код станции (например, ORB-4821).', 'var(--danger)');
+  }
+
+  ensureAudio();
+  const btn = document.getElementById('joinRoomBtn');
+  btn.disabled = true;
+  setP2PStatus(`⏳ Подключаемся к станции ${rawCode}...`, 'var(--cyan)');
+
+  destroyPeer();
+  const myName = document.getElementById('pilotNameInput').value.trim() || 'Пилот';
+  const hostPeerId = codeToPeerId(rawCode);
+  const peer = new Peer(PEER_CONFIG);
+  net.peer = peer;
+
+  let connectedFlag = false;
+  const connTimeout = setTimeout(() => {
+    if (!connectedFlag) {
+      btn.disabled = false;
+      destroyPeer();
+      setP2PStatus('❌ Станция не найдена или хост закрыл вкладку. Проверь код!', 'var(--danger)');
+    }
+  }, 11000);
+
+  peer.on('open', (id) => {
+    net.myId = id;
+    const conn = peer.connect(hostPeerId, { reliable: true });
+    net.hostConn = conn;
+
+    conn.on('open', () => {
+      connectedFlag = true;
+      clearTimeout(connTimeout);
+      btn.disabled = false;
+      net.active = true;
+      net.role = 'client';
+      net.roomCode = rawCode;
+
+      conn.send({
+        type: 'join',
+        name: myName,
+        suit: customizer.suit,
+        visor: customizer.visor
+      });
+      setP2PStatus('');
+      SFX.join();
+      enterOnlineRoomScreen();
+    });
+
+    conn.on('data', (msg) => {
+      handleHostMessage(msg);
+    });
+
+    conn.on('close', () => {
+      if (net.active) {
+        showToast('📡 Связь с хостом потеряна');
+        leaveP2PRoom(true);
+      }
+    });
+
+    conn.on('error', (err) => {
+      console.error('Client conn error:', err);
+    });
+  });
+
+  peer.on('error', (err) => {
+    clearTimeout(connTimeout);
+    btn.disabled = false;
+    console.error('PeerJS client error:', err);
+    setP2PStatus(`❌ Не удалось подключиться: ${err.type === 'peer-unavailable' ? 'комната не найдена' : err.type}`, 'var(--danger)');
+    destroyPeer();
+  });
+}
+
+function broadcastToClients(payload, excludePeerId = null) {
+  net.clients.forEach((conn, pid) => {
+    if (pid === excludePeerId) return;
+    if (conn && conn.open) {
+      try { conn.send(payload); } catch (e) {}
+    }
+  });
+}
+
+function broadcastLobbyState() {
+  if (net.role !== 'host') return;
+  broadcastToClients({
+    type: 'lobby_state',
+    roomCode: net.roomCode,
+    players: net.lobbyPlayers,
+    selectedPacks: [...selectedPackIds],
+    manifest: PACK_MANIFEST
+  });
+}
+
+function enterOnlineRoomScreen() {
+  document.getElementById('displayRoomCode').textContent = net.roomCode;
+  document.getElementById('roomRoleBadge').textContent =
+    net.role === 'host' ? 'ТЫ ХОСТ (СЕРВЕР) • P2P ОНЛАЙН' : 'ПОДКЛЮЧЕНО К ХОСТУ • P2P ОНЛАЙН';
+  document.getElementById('hostStartControls').style.display = net.role === 'host' ? 'block' : 'none';
+  document.getElementById('clientWaitControls').style.display = net.role === 'client' ? 'block' : 'none';
+  document.getElementById('roomPacksTitle').textContent =
+    net.role === 'host' ? 'Выбери сектора (паки тем) для партии' : 'Сектора, выбранные капитаном';
+
+  switchScreen('onlineRoomScreen');
+  renderOnlineRoomUI();
+  renderPackSelectors();
+}
+
+function renderOnlineRoomUI() {
+  document.getElementById('onlineCrewCount').textContent = net.lobbyPlayers.length;
+  const grid = document.getElementById('onlineCrewGrid');
+  grid.innerHTML = net.lobbyPlayers.map(p => `
+    <div class="online-pilot-card ${p.id === net.myId ? 'is-me' : ''}">
+      <div class="pilot-meta">
+        ${renderAstronaut(p.suit, p.visor, 38)}
+        <div style="min-width:0;">
+          <div class="pilot-name-wrap">${escapeHtml(p.name)} ${p.id === net.myId ? '<small style="color:var(--cyan);">(Ты)</small>' : ''}</div>
+          <div class="pilot-role-tag">${p.isHost ? '👑 Капитан (Хост)' : '🧑‍🚀 Пилот'}</div>
+        </div>
+      </div>
+      ${(net.role === 'host' && !p.isHost) ? `<button class="crew-remove" onclick="kickPlayer('${p.id}')" title="Исключить">×</button>` : ''}
+    </div>
+  `).join('');
+
+  if (net.role === 'host') {
+    const startBtn = document.getElementById('hostLaunchBtn');
+    const note = document.getElementById('hostMinNote');
+    const count = net.lobbyPlayers.length;
+    startBtn.disabled = count < 1;
+    if (count < 2) {
+      startBtn.textContent = 'Начать приключение! (Тест 1 пилот) 🚀';
+      note.textContent = 'Ждём друзей по коду (можно уже стартовать одному для теста или открыть вторую вкладку).';
+    } else {
+      startBtn.textContent = `Начать приключение! (${count} пил.) 🚀`;
+      note.textContent = 'Все готовы — твой браузер проверит ответы и синхронизирует таймер!';
+    }
+  }
+}
+
+function copyTextSafe(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  ta.remove();
+}
+
+function copyRoomCode() {
+  if (!net.roomCode) return;
+  copyTextSafe(net.roomCode);
+  showToast(`📋 Код ${net.roomCode} скопирован!`);
+}
+
+function copyInviteLink() {
+  if (!net.roomCode) return;
+  const url = `${window.location.origin}${window.location.pathname}?room=${net.roomCode}`;
+  copyTextSafe(url);
+  if (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') {
+    showToast(`🔗 Ссылка скопирована (для друзей в сети нужен GitHub Pages или просто код ${net.roomCode})`);
+  } else {
+    showToast(`🔗 Ссылка-приглашение скопирована! Отправь её друзьям.`);
+  }
+}
+
+function leaveP2PRoom(silent = false) {
+  destroyPeer();
+  warpSpeed = 1.0;
+  updateLiveTypingUI('', '', true);
+  switchScreen('lobbyScreen');
+  renderPackSelectors();
+  if (!silent) showToast('Вы покинули станцию');
+}
+
+// === ОБРАБОТЧИК СООБЩЕНИЙ ОТ ХОСТА (НА СТОРОНЕ КЛИЕНТА) ===
+function handleHostMessage(msg) {
+  if (!msg || typeof msg !== 'object') return;
+
+  if (msg.type === 'rejected') {
+    alert(msg.reason || 'Не удалось войти в комнату.');
+    leaveP2PRoom(true);
+    return;
+  }
+
+  if (msg.type === 'lobby_state') {
+    net.lobbyPlayers = msg.players || [];
+    if (msg.manifest && !PACK_MANIFEST) {
+      PACK_MANIFEST = msg.manifest;
+      document.getElementById('dbStatsBadge').textContent =
+        `${PACK_MANIFEST.totalTopics} ТЕМ • ${PACK_MANIFEST.totalAnswers.toLocaleString('ru-RU')} ОТВЕТОВ`;
+    }
+    selectedPackIds = new Set(msg.selectedPacks || []);
+    renderOnlineRoomUI();
+    renderPackSelectors();
+    return;
+  }
+
+  if (msg.type === 'back_to_room') {
+    clearInterval(net.clientTimerId);
+    net.inGame = false;
+    warpSpeed = 1.0;
+    updateLiveTypingUI('', '', true);
+    enterOnlineRoomScreen();
+    return;
+  }
+
+  if (msg.type === 'game_state') {
+    net.inGame = true;
+    applyRemoteGameState(msg);
+    return;
+  }
+
+  if (msg.type === 'timer_sync') {
+    state.timeLeftMs = msg.timeLeftMs;
+    state.turnMaxMs = msg.turnMaxMs;
+    updateRingVisual();
+    return;
+  }
+
+  if (msg.type === 'typing_update') {
+    const p = state.players.find(pl => pl.id === msg.playerId);
+    if (p && msg.playerId !== net.myId) {
+      updateLiveTypingUI(p.name, msg.text || '', false, msg.playerId);
+    }
+    return;
+  }
+
+  if (msg.type === 'fx_event') {
+    playFxEvent(msg);
+    return;
+  }
+
+  if (msg.type === 'game_over') {
+    clearInterval(net.clientTimerId);
+    net.inGame = false;
+    state.players = msg.players;
+    renderFinalResults();
+    return;
+  }
+}
+
+// =========================================================================
+// === ИГРОВОЙ ДВИЖОК (ЕДИНЫЙ ДЛЯ ЛОКАЛЬНОГО И ОНЛАЙН P2P РЕЖИМОВ) ===
+// =========================================================================
 const RING_CIRCUMFERENCE = 2 * Math.PI * 68;
 
 let state = {
@@ -1792,20 +3050,41 @@ let state = {
   qIdx: 0,
   currentQ: null,
   used: new Set(),
+  usedList: [], // [{ canonical, rarity, byName }]
   streak: 0,
   turnMaxMs: 15000,
   timeLeftMs: 15000,
   timerId: null,
   lastTickSec: -1,
-  dangerMode: false
+  dangerMode: false,
+  currentHint: '',
+  quasarMood: 'normal',
+  quasarSpeech: '',
+  feedbackMsg: '',
+  feedbackColor: 'var(--cyan)',
+  lastQuestionTitle: '',
+  orbitRosterKey: '',
+  orbitAngles: {},
+  driftedPlayers: new Set()
 };
 
 function switchScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
+  const term = document.getElementById('terminal');
+  if (term) term.classList.toggle('game-active', id === 'gameScreen');
 }
 
-function setQuasar(mood, speech) {
+function isMyTurnNow() {
+  const cur = state.players[state.activeIdx];
+  if (!cur || cur.o2 <= 0) return false;
+  if (!net.active) return true; // Локальный режим управляется на одном экране
+  return cur.id === net.myId;
+}
+
+function setQuasarUI(mood, speech) {
+  state.quasarMood = mood;
+  state.quasarSpeech = speech;
   const core = document.getElementById('quasarCore');
   const line = document.getElementById('quasarLine');
   const text = document.getElementById('quasarSpeech');
@@ -1816,25 +3095,29 @@ function setQuasar(mood, speech) {
   reactor.classList.toggle('danger-pulse', mood === 'danger');
   line.className = 'quasar-terminal-line' + (mood === 'danger' ? ' danger' : mood === 'gold' ? ' gold' : '');
   text.textContent = speech;
+  updateOrbitTether();
 }
 
-async function launchMission() {
-  if (!PACK_MANIFEST) {
-    document.getElementById('corsAlert').style.display = 'block';
-    return;
+function updateLiveTypingUI(name, text, hide, playerId = null) {
+  document.querySelectorAll('.astro-typing-bubble').forEach(el => el.classList.remove('show'));
+  if (hide || !net.active || isMyTurnNow() || !text) return;
+  const targetId = playerId || state.players[state.activeIdx]?.id;
+  if (!targetId) return;
+  const bubble = document.getElementById(`ptyping-${targetId}`);
+  if (bubble) {
+    bubble.textContent = `⌨️ «${text}»`;
+    bubble.classList.add('show');
   }
-  if (selectedPackIds.size === 0) {
-    return alert('Выберите хотя бы один пакет тем для запуска!');
-  }
-  if (selectedMode === 'hotseat' && crewDraft.length < 2) {
-    return alert('Для режима «Экипаж» нужно минимум 2 живых игрока!');
-  }
+}
+
+// --- ЗАПУСК ЛОКАЛЬНОЙ ИГРЫ ---
+async function launchLocalMission() {
+  if (!PACK_MANIFEST) { document.getElementById('corsAlert').style.display = 'block'; return; }
+  if (selectedPackIds.size === 0) return alert('Выберите хотя бы один пакет тем для запуска!');
+  if (crewDraft.length < 2) return alert('Для локального режима нужно минимум 2 игрока!');
 
   const launchBtn = document.getElementById('launchBtn');
-  if (launchBtn) {
-    launchBtn.disabled = true;
-    launchBtn.textContent = '⏳ Загрузка секторов...';
-  }
+  if (launchBtn) { launchBtn.disabled = true; launchBtn.textContent = '⏳ Загрузка секторов...'; }
 
   let basePool = [];
   try {
@@ -1843,12 +3126,10 @@ async function launchMission() {
     alert('Ошибка загрузки тем: ' + err.message);
     return;
   } finally {
-    if (launchBtn) {
-      launchBtn.disabled = false;
-      launchBtn.textContent = 'Начать приключение! 🚀';
-    }
+    if (launchBtn) { launchBtn.disabled = false; launchBtn.textContent = 'Начать приключение! 🚀'; }
   }
 
+  destroyPeer();
   ensureAudio();
   SFX.warp();
   warpBoost = 16;
@@ -1858,49 +3139,121 @@ async function launchMission() {
   state.streak = 0;
   state.activeIdx = 0;
 
-  if (selectedMode === 'solo') {
-    const name = document.getElementById('pilotNameInput').value.trim() || 'Командор';
-    state.players = [{
-      id: 0, name, suit: customizer.suit, visor: customizer.visor,
-      o2: 3, score: 0, modules: { cryo: 1, scan: 1, jump: 1 }
-    }];
-  } else {
-    if (crewDraft.length < 2) return alert('Для режима «Экипаж» нужно минимум 2 живых игрока!');
-    state.players = crewDraft.map((p, idx) => ({
-      id: idx, name: p.name, suit: p.suit, visor: p.visor,
-      o2: 3, score: 0, modules: { cryo: 1, scan: 1, jump: 1 }
-    }));
-  }
+  state.players = crewDraft.map((p, idx) => ({
+    id: `local-${idx}`, name: p.name, suit: p.suit, visor: p.visor,
+    o2: 3, score: 0, modules: { cryo: 1, scan: 1, jump: 1 }
+  }));
 
   state.turnMaxMs = 15000;
+  state.orbitRosterKey = '';
+  state.driftedPlayers.clear();
   warpSpeed = 1.4;
   switchScreen('gameScreen');
-  loadQuestion();
-  renderPlayers();
-  startTurn();
+  loadQuestionAuthoritative();
+  startTurnAuthoritative();
 }
 
-function loadQuestion() {
+// --- ЗАПУСК ОНЛАЙН P2P ИГРЫ (ХОСТ) ---
+async function hostStartOnlineGame() {
+  if (net.role !== 'host') return;
+  if (selectedPackIds.size === 0) return alert('Выберите хотя бы один пакет тем!');
+
+  const btn = document.getElementById('hostLaunchBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Загрузка базы секторов...';
+
+  let basePool = [];
+  try {
+    basePool = await fetchSelectedPacks();
+  } catch (err) {
+    alert('Ошибка загрузки тем: ' + err.message);
+    btn.disabled = false;
+    return;
+  }
+
+  ensureAudio();
+  SFX.warp();
+  warpBoost = 16;
+  net.inGame = true;
+
+  state.pool = [...basePool].sort(() => Math.random() - 0.5);
+  state.qIdx = 0;
+  state.streak = 0;
+  state.activeIdx = 0;
+  state.players = net.lobbyPlayers.map(p => ({
+    id: p.id, name: p.name, suit: p.suit, visor: p.visor,
+    o2: 3, score: 0, modules: { cryo: 1, scan: 1, jump: 1 }
+  }));
+  state.turnMaxMs = 15000;
+  warpSpeed = 1.4;
+
+  switchScreen('gameScreen');
+  loadQuestionAuthoritative();
+  startTurnAuthoritative();
+}
+
+function hostReturnToRoom() {
+  if (net.role !== 'host') return;
+  clearInterval(state.timerId);
+  net.inGame = false;
+  warpSpeed = 1.0;
+  broadcastToClients({ type: 'back_to_room' });
+  broadcastLobbyState();
+  enterOnlineRoomScreen();
+}
+
+function loadQuestionAuthoritative() {
   const q = state.pool[state.qIdx % state.pool.length];
   state.currentQ = q;
   state.used.clear();
-  document.getElementById('qCategory').textContent = q.category;
+  state.usedList = [];
+  state.currentHint = '';
+  renderQuestionUI(q.category, q.question, Object.keys(q.answers).length, true);
+  renderUsedChipsUI();
+  renderHintUI('');
+}
+
+function renderQuestionUI(category, questionText, totalCount, animateSwap = false) {
+  document.getElementById('qCategory').textContent = category;
+  document.getElementById('totalCount').textContent = totalCount;
 
   const titleEl = document.getElementById('qTitle');
-  titleEl.textContent = q.question;
-  titleEl.classList.remove('swap-in');
-  void titleEl.offsetWidth;
-  titleEl.classList.add('swap-in');
+  if (animateSwap || state.lastQuestionTitle !== questionText) {
+    state.lastQuestionTitle = questionText;
+    titleEl.textContent = questionText;
+    titleEl.classList.remove('swap-in');
+    void titleEl.offsetWidth;
+    titleEl.classList.add('swap-in');
 
-  const panel = document.getElementById('questionPanel');
-  panel.classList.remove('scan-beam');
-  void panel.offsetWidth;
-  panel.classList.add('scan-beam');
+    const panel = document.getElementById('questionPanel');
+    panel.classList.remove('scan-beam');
+    void panel.offsetWidth;
+    panel.classList.add('scan-beam');
+  }
+}
 
-  document.getElementById('chipsWrap').innerHTML = '';
-  document.getElementById('usedCount').textContent = '0';
-  document.getElementById('totalCount').textContent = Object.keys(q.answers).length;
-  document.getElementById('hintBanner').style.display = 'none';
+function renderHintUI(hintText) {
+  const banner = document.getElementById('hintBanner');
+  if (hintText) {
+    banner.textContent = hintText;
+    banner.style.display = 'block';
+  } else {
+    banner.style.display = 'none';
+  }
+}
+
+function renderUsedChipsUI() {
+  const wrap = document.getElementById('chipsWrap');
+  if (state.usedList.length === 0) {
+    wrap.innerHTML = '<span class="chips-empty">Названные варианты появятся здесь...</span>';
+  } else {
+    wrap.innerHTML = state.usedList.map(item => {
+      const cls = item.rarity === 3 ? 'legend' : item.rarity === 2 ? 'rare' : '';
+      const icon = item.rarity === 3 ? '👑' : item.rarity === 2 ? '💎' : '⚡';
+      return `<div class="ans-chip ${cls}">${icon} <strong>${escapeHtml(item.canonical)}</strong> <span style="opacity:0.6">(${escapeHtml(item.byName)})</span></div>`;
+    }).join('');
+  }
+  document.getElementById('usedCount').textContent = state.usedList.length;
 }
 
 function getComboMultiplier() {
@@ -1924,78 +3277,299 @@ function updateComboUI(bump = false) {
   warpSpeed = 1.2 + mult * 1.6;
 }
 
-function renderPlayers() {
-  const strip = document.getElementById('playersStrip');
-  strip.innerHTML = state.players.map((p, i) => {
-    const isAct = i === state.activeIdx && p.o2 > 0;
-    let cells = '';
-    for (let c = 0; c < 3; c++) {
-      cells += `<div class="o2-cell ${c < p.o2 ? '' : 'lost'}"></div>`;
+function getOrbitAngles(count) {
+  if (count === 1) return [Math.PI];
+  if (count === 2) return [Math.PI, 0];
+  if (count === 3) return [-Math.PI / 2, Math.PI / 6, (5 * Math.PI) / 6];
+  if (count === 4) return [Math.PI, -Math.PI / 2, 0, Math.PI / 2];
+  const res = [];
+  for (let i = 0; i < count; i++) {
+    res.push(-Math.PI / 2 + (2 * Math.PI * i) / count);
+  }
+  return res;
+}
+
+function triggerAstronautDrift(playerId) {
+  if (state.driftedPlayers.has(playerId)) return;
+  state.driftedPlayers.add(playerId);
+
+  const slot = document.getElementById(`pslot-${playerId}`);
+  const drifter = document.getElementById(`pdrift-${playerId}`);
+  if (!slot || !drifter) return;
+
+  const angle = state.orbitAngles[playerId] ?? 0;
+  const dist = Math.max(window.innerWidth, window.innerHeight) * 0.78 + 180;
+  const dx = Math.round(Math.cos(angle) * dist);
+  const dy = Math.round(Math.sin(angle) * dist);
+  const rot = (Math.cos(angle) >= 0 ? 1 : -1) * (280 + Math.floor(Math.random() * 140));
+
+  drifter.style.setProperty('--drift-x', `${dx}px`);
+  drifter.style.setProperty('--drift-y', `${dy}px`);
+  drifter.style.setProperty('--drift-rot', `${rot}deg`);
+
+  slot.classList.add('is-drifting');
+  drifter.classList.add('drifting-out');
+  SFX.drift();
+
+  // Лёгкий след утечки кислорода, пока космонавт медленно улетает в космос
+  let puffTicks = 0;
+  const puffTimer = setInterval(() => {
+    puffTicks++;
+    const unit = document.getElementById(`pcard-${playerId}`);
+    if (!unit || puffTicks > 18 || !document.getElementById('gameScreen').classList.contains('active')) {
+      clearInterval(puffTimer);
+      return;
     }
+    const r = unit.getBoundingClientRect();
+    spawnBurst(r.left + r.width / 2, r.top + r.height / 2, ['#e0f2fe', '#38bdf8', '#94a3b8'], 3, 1.8, 0.01);
+  }, 180);
+
+  setTimeout(() => {
+    if (drifter) drifter.classList.add('drifted-gone');
+  }, 4700);
+}
+
+function updateOrbitTether() {
+  const line = document.getElementById('orbitTetherLine');
+  if (!line) return;
+  const cur = state.players[state.activeIdx];
+  if (!cur || cur.o2 <= 0) {
+    line.style.opacity = '0';
+    return;
+  }
+  const ang = state.orbitAngles[cur.id];
+  if (ang === undefined) {
+    line.style.opacity = '0';
+    return;
+  }
+  const x2 = 500 + Math.cos(ang) * 400;
+  const y2 = 200 + Math.sin(ang) * 148;
+  line.setAttribute('x2', x2.toFixed(1));
+  line.setAttribute('y2', y2.toFixed(1));
+  line.style.opacity = '1';
+  line.classList.toggle('danger', state.quasarMood === 'danger');
+}
+
+function buildOrbitNodes() {
+  const layer = document.getElementById('playersStrip');
+  const count = state.players.length;
+  const angles = getOrbitAngles(count);
+  state.orbitAngles = {};
+  state.orbitRosterKey = state.players.map(p => p.id).join('|');
+
+  layer.innerHTML = state.players.map((p, i) => {
+    const ang = angles[i];
+    state.orbitAngles[p.id] = ang;
+    const leftPct = (50 + Math.cos(ang) * 40).toFixed(2);
+    const topPct = (50 + Math.sin(ang) * 37).toFixed(2);
+    const hoverDur = (4.8 + (i % 4) * 0.65).toFixed(2);
+    const hoverDelay = (-i * 0.9).toFixed(2);
+    const isMe = net.active && p.id === net.myId;
+
     return `
-      <div class="player-card ${isAct ? 'active' : ''} ${p.o2 <= 0 ? 'dead' : ''}" id="pcard-${p.id}">
-        ${renderAstronaut(p.suit, p.visor, 42)}
-        <div style="text-align:left;">
-          <div style="font-weight:800; font-size:13.5px;">${p.name}</div>
-          <div style="font-size:12px; color:var(--cyan); font-weight:700;" id="pscore-${p.id}">${p.score} очк.</div>
-          <div class="o2-cells">${cells}</div>
+      <div class="orbit-player" id="pslot-${p.id}" style="left:${leftPct}%; top:${topPct}%;">
+        <div class="orbit-drifter" id="pdrift-${p.id}">
+          <div class="orbit-hover" style="--hover-dur:${hoverDur}s; --hover-delay:${hoverDelay}s;">
+            <div class="astro-unit" id="pcard-${p.id}">
+              <div class="astro-typing-bubble" id="ptyping-${p.id}"></div>
+              <div class="astro-turn-badge">⚡ ХОД</div>
+              <div class="astro-svg-wrap">
+                <div class="astro-target-ring"></div>
+                ${renderAstronaut(p.suit, p.visor, 54)}
+              </div>
+              <div class="astro-plate">
+                <div class="astro-name">${escapeHtml(p.name)}${isMe ? ' <span style="color:var(--cyan);">(Ты)</span>' : ''}</div>
+                <div class="astro-score-row">
+                  <span class="astro-score" id="pscore-${p.id}">${p.score}</span>
+                  <div class="o2-cells" id="po2-${p.id}">
+                    <div class="o2-cell"></div>
+                    <div class="o2-cell"></div>
+                    <div class="o2-cell"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     `;
   }).join('');
+}
 
-  const cur = state.players[state.activeIdx];
-  if (cur) {
-    document.getElementById('chgCryo').textContent = cur.modules.cryo;
-    document.getElementById('chgScan').textContent = cur.modules.scan;
-    document.getElementById('chgJump').textContent = cur.modules.jump;
-    document.getElementById('modCryo').disabled = cur.modules.cryo <= 0;
-    document.getElementById('modScan').disabled = cur.modules.scan <= 0;
-    document.getElementById('modJump').disabled = cur.modules.jump <= 0;
+function renderPlayers() {
+  const rosterKey = state.players.map(p => p.id).join('|');
+  const layer = document.getElementById('playersStrip');
+  const allFullFresh = state.players.length > 0 && state.players.every(p => p.o2 === 3 && p.score === 0) && state.driftedPlayers.size > 0;
+
+  if (state.orbitRosterKey !== rosterKey || layer.children.length !== state.players.length || allFullFresh) {
+    if (allFullFresh) state.driftedPlayers.clear();
+    buildOrbitNodes();
+  }
+
+  state.players.forEach((p, i) => {
+    const isAct = i === state.activeIdx && p.o2 > 0;
+    const slot = document.getElementById(`pslot-${p.id}`);
+    const card = document.getElementById(`pcard-${p.id}`);
+    const scoreEl = document.getElementById(`pscore-${p.id}`);
+    const o2El = document.getElementById(`po2-${p.id}`);
+    if (!slot || !card) return;
+
+    slot.classList.toggle('is-active-slot', isAct);
+    card.classList.toggle('active', isAct);
+    if (scoreEl) scoreEl.textContent = p.score;
+
+    if (o2El) {
+      const dots = o2El.querySelectorAll('.o2-cell');
+      dots.forEach((dot, idx) => dot.classList.toggle('lost', idx >= p.o2));
+    }
+
+    // Если игрок выбыл (0 O2) и ещё не улетел — запускаем медленный дрейф за экран!
+    if (p.o2 <= 0 && !state.driftedPlayers.has(p.id)) {
+      setTimeout(() => triggerAstronautDrift(p.id), 300);
+    }
+  });
+
+  updateOrbitTether();
+
+  // Модули и поле ввода доступны только тому, чей сейчас ход
+  const myTurn = isMyTurnNow();
+  const owner = net.active ? state.players.find(p => p.id === net.myId) : state.players[state.activeIdx];
+
+  if (owner) {
+    document.getElementById('chgCryo').textContent = owner.modules.cryo;
+    document.getElementById('chgScan').textContent = owner.modules.scan;
+    document.getElementById('chgJump').textContent = owner.modules.jump;
+    document.getElementById('modCryo').disabled = !myTurn || owner.modules.cryo <= 0;
+    document.getElementById('modScan').disabled = !myTurn || owner.modules.scan <= 0;
+    document.getElementById('modJump').disabled = !myTurn || owner.modules.jump <= 0;
+  }
+
+  const input = document.getElementById('answerInput');
+  const sendBtn = document.getElementById('sendBtn');
+  const activePlayer = state.players[state.activeIdx];
+
+  if (myTurn) {
+    input.disabled = false;
+    sendBtn.disabled = false;
+    input.placeholder = 'ТВОЙ ХОД! Введи ответ и жми Enter...';
+    updateLiveTypingUI('', '', true);
+  } else {
+    input.disabled = true;
+    sendBtn.disabled = true;
+    input.value = '';
+    input.placeholder = activePlayer ? `⏳ Сейчас отвечает ${activePlayer.name}...` : 'Ожидание...';
   }
 }
 
-function animateScoreFloat(playerId, earned, rarity) {
-  const card = document.getElementById(`pcard-${playerId}`);
-  if (!card) return;
-  card.classList.remove('score-pop');
-  void card.offsetWidth;
-  card.classList.add('score-pop');
-
-  const pop = document.createElement('div');
-  pop.className = 'pts-pop' + (rarity === 3 ? ' legend' : rarity === 2 ? ' rare' : '');
-  pop.textContent = (rarity === 3 ? '👑 ' : rarity === 2 ? '💎 ' : '+') + earned;
-  card.appendChild(pop);
-  setTimeout(() => pop.remove(), 1080);
+function broadcastGameState() {
+  if (!net.active || net.role !== 'host' || !state.currentQ) return;
+  broadcastToClients({
+    type: 'game_state',
+    players: state.players,
+    activeIdx: state.activeIdx,
+    question: {
+      category: state.currentQ.category,
+      question: state.currentQ.question,
+      totalAnswers: Object.keys(state.currentQ.answers).length
+    },
+    usedList: state.usedList,
+    streak: state.streak,
+    turnMaxMs: state.turnMaxMs,
+    timeLeftMs: state.timeLeftMs,
+    hintText: state.currentHint,
+    quasar: { mood: state.quasarMood, speech: state.quasarSpeech },
+    feedback: { msg: state.feedbackMsg, color: state.feedbackColor }
+  });
 }
 
-function startTurn() {
+function applyRemoteGameState(msg) {
+  const prevActiveId = state.players[state.activeIdx]?.id;
+  state.players = msg.players;
+  state.activeIdx = msg.activeIdx;
+  state.usedList = msg.usedList || [];
+  state.streak = msg.streak || 0;
+  state.turnMaxMs = msg.turnMaxMs || 15000;
+  state.timeLeftMs = msg.timeLeftMs || 15000;
+  state.currentHint = msg.hintText || '';
+
+  if (!document.getElementById('gameScreen').classList.contains('active')) {
+    switchScreen('gameScreen');
+  }
+
+  renderQuestionUI(msg.question.category, msg.question.question, msg.question.totalAnswers, false);
+  renderHintUI(state.currentHint);
+  renderUsedChipsUI();
+  updateComboUI(false);
+  renderPlayers();
+  updateRingVisual();
+  if (msg.quasar) setQuasarUI(msg.quasar.mood, msg.quasar.speech);
+  if (msg.feedback) setFeedbackUI(msg.feedback.msg, msg.feedback.color);
+
+  const cur = state.players[state.activeIdx];
+  if (cur && cur.id === net.myId && prevActiveId !== net.myId) {
+    const inp = document.getElementById('answerInput');
+    inp.value = '';
+    inp.focus();
+  }
+  if (!cur || cur.id !== prevActiveId) {
+    updateLiveTypingUI('', '', true);
+  }
+
+  // Плавная локальная интерполяция таймера у клиента между синками хоста
+  clearInterval(net.clientTimerId);
+  let lastTick = -1;
+  net.clientTimerId = setInterval(() => {
+    state.timeLeftMs = Math.max(0, state.timeLeftMs - 100);
+    updateRingVisual();
+    const pct = state.timeLeftMs / state.turnMaxMs;
+    const sec = Math.ceil(state.timeLeftMs / 1000);
+    if (pct <= 0.35 && sec > 0 && sec !== lastTick) {
+      lastTick = sec;
+      SFX.tick();
+    }
+  }, 100);
+}
+
+function startTurnAuthoritative() {
   clearInterval(state.timerId);
   state.dangerMode = false;
   state.lastTickSec = -1;
   state.timeLeftMs = state.turnMaxMs;
 
   const cur = state.players[state.activeIdx];
-  const input = document.getElementById('answerInput');
-  input.value = '';
-  input.focus();
   updateComboUI(false);
   renderPlayers();
+  updateLiveTypingUI('', '', true);
 
-  setQuasar('normal', selectedMode === 'hotseat'
-    ? `Ход пилота ${cur.name}. Реактор требует свежий вариант!`
-    : `Сектор открыт, ${cur.name}. Поддерживай стабильность реактора!`);
+  if (isMyTurnNow()) {
+    const inp = document.getElementById('answerInput');
+    inp.value = '';
+    inp.focus();
+  }
+
+  setQuasarUI('normal', `Ход пилота ${cur.name}. Ядро ждёт свежий вариант!`);
 
   updateRingVisual();
+  broadcastGameState();
+
+  let syncCounter = 0;
   state.timerId = setInterval(() => {
-    if (isHelpOpen) return; // пауза, пока открыто окно "Как играть"
+    // В соло/хотсит ставим паузу при открытии "Как играть"; в онлайне таймер не останавливается
+    if (isHelpOpen && !net.active) return;
+
     state.timeLeftMs -= 100;
     updateRingVisual();
+
+    syncCounter++;
+    if (net.active && net.role === 'host' && syncCounter % 10 === 0) {
+      broadcastToClients({ type: 'timer_sync', timeLeftMs: state.timeLeftMs, turnMaxMs: state.turnMaxMs });
+    }
 
     const pct = state.timeLeftMs / state.turnMaxMs;
     if (pct <= 0.32 && !state.dangerMode) {
       state.dangerMode = true;
-      setQuasar('danger', `КРИТИЧЕСКИЙ ПЕРЕГРЕВ! ${cur.name}, сбрось заряд немедленно!`);
+      setQuasarUI('danger', `КРИТИЧЕСКИЙ ПЕРЕГРЕВ! ${cur.name}, сбрось заряд немедленно!`);
+      broadcastGameState();
     }
 
     const secLeft = Math.ceil(state.timeLeftMs / 1000);
@@ -2006,13 +3580,13 @@ function startTurn() {
 
     if (state.timeLeftMs <= 0) {
       clearInterval(state.timerId);
-      handleHullDamage();
+      handleHullDamageAuthoritative();
     }
   }, 100);
 }
 
 function updateRingVisual() {
-  const ratio = Math.max(0, state.timeLeftMs / state.turnMaxMs);
+  const ratio = Math.max(0, state.timeLeftMs / Math.max(1, state.turnMaxMs));
   const ring = document.getElementById('timerRing');
   const digits = document.getElementById('timerDigits');
   ring.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - ratio);
@@ -2039,138 +3613,271 @@ function shakeInput() {
   setTimeout(() => inp.classList.remove('input-error'), 360);
 }
 
-function setFeedback(msg, color) {
+function setFeedbackUI(msg, color) {
+  state.feedbackMsg = msg;
+  state.feedbackColor = color;
   const el = document.getElementById('feedbackLine');
   el.textContent = msg;
   el.style.color = color;
 }
 
-function handleAnswerSubmit(e) {
-  e.preventDefault();
-  const input = document.getElementById('answerInput');
-  const raw = input.value.trim();
-  if (!raw) return;
+function animateScoreFloat(playerId, earned, rarity) {
+  const card = document.getElementById(`pcard-${playerId}`);
+  if (!card) return;
+  card.classList.remove('score-pop');
+  void card.offsetWidth;
+  card.classList.add('score-pop');
 
-  const cur = state.players[state.activeIdx];
-  const match = findAnswerMatch(raw, state.currentQ.answers);
+  const pop = document.createElement('div');
+  pop.className = 'pts-pop' + (rarity === 3 ? ' legend' : rarity === 2 ? ' rare' : '');
+  pop.textContent = (rarity === 3 ? '👑 ' : rarity === 2 ? '💎 ' : '+') + earned;
+  card.appendChild(pop);
+  setTimeout(() => pop.remove(), 1080);
+}
 
-  if (!match) {
-    SFX.err();
-    shakeInput();
-    flashQuestionPanel('flash-danger');
-    setFeedback(`❌ «${raw}» не опознано в этом секторе!`, 'var(--danger)');
-    setQuasar('danger', `Сигнал «${raw}» отклонён! Ищи другой вариант, перегрев растёт!`);
-    input.select();
-    return;
+// === ЕДИНЫЙ ОБРАБОТЧИК ВИЗУАЛЬНЫХ И ЗВУКОВЫХ ЭФФЕКТОВ (ХОСТ + КЛИЕНТ) ===
+function emitAndPlayFx(ev) {
+  playFxEvent(ev);
+  if (net.active && net.role === 'host') {
+    broadcastToClients({ type: 'fx_event', ...ev });
   }
+}
 
-  if (state.used.has(match.canonical)) {
-    SFX.err();
-    shakeInput();
-    flashQuestionPanel('flash-danger');
-    setFeedback(`⚠️ «${match.canonical}» уже было названо!`, 'var(--gold)');
-    setQuasar('danger', `Дубликат в памяти: «${match.canonical}» уже использовано!`);
-    input.select();
-    return;
-  }
-
-  // ПРИНЯТИЕ ОТВЕТА
-  state.used.add(match.canonical);
-  state.streak++;
-  const mult = getComboMultiplier();
-  const basePts = match.rarity === 3 ? 350 : match.rarity === 2 ? 200 : 100;
-  const earned = Math.round(basePts * mult);
-  cur.score += earned;
-
-  document.getElementById('hintBanner').style.display = 'none';
-
+function playFxEvent(ev) {
   const reactorEl = document.getElementById('quasarReactor');
-  if (match.rarity === 3) {
-    SFX.legend();
-    flashQuestionPanel('flash-legend');
-    triggerShockwave('#fbbf24');
-    burstFromElement(reactorEl, ['#fbbf24', '#fef08a', '#ffffff', '#f59e0b'], 42, 9);
-    warpBoost = 10;
-    setQuasar('gold', `ЛЕГЕНДАРНЫЙ СИГНАЛ! «${match.canonical}» (+${earned} очк.) — потрясающая память!`);
-  } else if (match.rarity === 2) {
+  if (ev.kind === 'answer_err') {
+    SFX.err();
+    flashQuestionPanel('flash-danger');
+    // Квазар стреляет молнией в ошибившегося космонавта!
+    fireQuasarBeam(ev.playerId, 'lightning', ev.duplicate ? '#fbbf24' : '#a855f7');
+    const pCard = document.getElementById(`pcard-${ev.playerId}`);
+    if (pCard) {
+      pCard.classList.remove('zap-hit');
+      void pCard.offsetWidth;
+      pCard.classList.add('zap-hit');
+      const pop = document.createElement('div');
+      pop.className = 'zap-pop';
+      pop.textContent = ev.duplicate ? '⚡ ПОВТОР!' : '⚡ ОШИБКА!';
+      pCard.appendChild(pop);
+      setTimeout(() => { pCard.classList.remove('zap-hit'); pop.remove(); }, 900);
+    }
+    if (!net.active || ev.playerId === net.myId) {
+      shakeInput();
+      document.getElementById('answerInput').select();
+    }
+  } else if (ev.kind === 'answer_ok') {
+    SFX.ok();
+    flashQuestionPanel('flash-ok');
+    fireQuasarBeam(ev.playerId, 'charge', '#00f0ff');
+    triggerShockwave('#00f0ff');
+    burstFromElement(reactorEl, ['#00f0ff', '#10b981', '#eef2ff'], 18, 6);
+    updateComboUI(true);
+    animateScoreFloat(ev.playerId, ev.earned, 1);
+  } else if (ev.kind === 'answer_rare') {
     SFX.rare();
     flashQuestionPanel('flash-rare');
+    fireQuasarBeam(ev.playerId, 'charge', '#a855f7');
     triggerShockwave('#a855f7');
     burstFromElement(reactorEl, ['#a855f7', '#d8b4fe', '#00f0ff', '#ffffff'], 30, 7.5);
     warpBoost = 6;
-    setQuasar('rare', `Редкий сектор: «${match.canonical}» (+${earned} очк.)! Отличный ход.`);
-  } else {
-    SFX.ok();
-    flashQuestionPanel('flash-ok');
-    triggerShockwave('#00f0ff');
-    burstFromElement(reactorEl, ['#00f0ff', '#10b981', '#eef2ff'], 18, 6);
-    setQuasar('normal', match.fuzzy
-      ? `Принято с коррекцией помех: «${match.canonical}» (+${earned} очк.).`
-      : `Стабилизация: «${match.canonical}» (+${earned} очк.).`);
-  }
-
-  const wrap = document.getElementById('chipsWrap');
-  const chip = document.createElement('div');
-  chip.className = 'ans-chip ' + (match.rarity === 3 ? 'legend' : match.rarity === 2 ? 'rare' : '');
-  const icon = match.rarity === 3 ? '👑' : match.rarity === 2 ? '💎' : '⚡';
-  chip.innerHTML = `${icon} <strong>${match.canonical}</strong>` +
-    (selectedMode === 'hotseat' ? ` <span style="opacity:0.6">(${cur.name})</span>` : '');
-  wrap.prepend(chip);
-  document.getElementById('usedCount').textContent = state.used.size;
-
-  const fuzzyTag = match.fuzzy ? ' [поправка опечатки]' : '';
-  setFeedback(`✅ +${earned} очк. (${match.canonical})${fuzzyTag}`, 'var(--success)');
-
-  updateComboUI(true);
-  renderPlayers();
-  animateScoreFloat(cur.id, earned, match.rarity);
-
-  state.turnMaxMs = Math.max(6500, state.turnMaxMs - 450);
-
-  const totalInQ = Object.keys(state.currentQ.answers).length;
-  if (state.used.size >= totalInQ || (selectedMode === 'solo' && state.used.size >= 8)) {
-    state.qIdx++;
-    state.turnMaxMs = Math.min(14000, state.turnMaxMs + 1500);
+    updateComboUI(true);
+    animateScoreFloat(ev.playerId, ev.earned, 2);
+  } else if (ev.kind === 'answer_legend') {
+    SFX.legend();
+    flashQuestionPanel('flash-legend');
+    fireQuasarBeam(ev.playerId, 'charge', '#fbbf24');
+    triggerShockwave('#fbbf24');
+    burstFromElement(reactorEl, ['#fbbf24', '#fef08a', '#ffffff', '#f59e0b'], 42, 9);
+    warpBoost = 10;
+    updateComboUI(true);
+    animateScoreFloat(ev.playerId, ev.earned, 3);
+  } else if (ev.kind === 'sector_clear') {
     warpBoost = 18;
     SFX.warp();
-    setFeedback(`🚀 Сектор пройден! Гиперпрыжок на новую тему...`, 'var(--cyan)');
-    loadQuestion();
-  }
-
-  advanceTurn();
-}
-
-function advanceTurn() {
-  if (selectedMode === 'hotseat') {
-    const alive = state.players.filter(p => p.o2 > 0);
-    if (alive.length <= 1) { finishMission(); return; }
-    do {
-      state.activeIdx = (state.activeIdx + 1) % state.players.length;
-    } while (state.players[state.activeIdx].o2 <= 0);
-  }
-  startTurn();
-}
-
-// === ТАКТИЧЕСКИЕ МОДУЛИ (1 ЗАРЯД КАЖДОГО) ===
-function useModule(type) {
-  const cur = state.players[state.activeIdx];
-  if (!cur || cur.modules[type] <= 0) return;
-
-  cur.modules[type]--;
-  SFX.module();
-  const reactorEl = document.getElementById('quasarReactor');
-
-  if (type === 'cryo') {
-    state.timeLeftMs = Math.min(state.turnMaxMs + 6000, state.timeLeftMs + 6000);
-    state.dangerMode = false;
+  } else if (ev.kind === 'module_cryo') {
+    SFX.module();
     const frost = document.getElementById('frostVignette');
     frost.classList.add('freeze');
     setTimeout(() => frost.classList.remove('freeze'), 650);
     triggerShockwave('#38bdf8');
     burstFromElement(reactorEl, ['#38bdf8', '#bae6fd', '#ffffff'], 28, 6.5);
-    setQuasar('normal', `❄️ Активирован Криостаз! +6 секунд охлаждения реактора.`);
-    setFeedback('❄️ Таймер охлаждён (+6 сек)', 'var(--cyan)');
+  } else if (ev.kind === 'module_scan') {
+    SFX.module();
+    triggerShockwave('#fbbf24');
+    burstFromElement(reactorEl, ['#fbbf24', '#fef08a', '#ffffff'], 22, 6);
+  } else if (ev.kind === 'module_jump') {
+    SFX.warp();
+    warpBoost = 20;
+    triggerShockwave('#a855f7');
+    burstFromElement(reactorEl, ['#a855f7', '#00f0ff', '#ffffff'], 30, 8);
+  } else if (ev.kind === 'damage') {
+    SFX.damage();
+    starDangerFlash = 1.0;
+    triggerShockwave('#ff2a55');
+    // Квазар стреляет мощным плазменным лазером в космонавта!
+    fireQuasarBeam(ev.playerId, 'laser', '#ff2a55');
+
+    const term = document.getElementById('terminal');
+    term.classList.remove('shake');
+    void term.offsetWidth;
+    term.classList.add('shake');
+
+    if (!net.active || ev.playerId === net.myId) {
+      const vig = document.getElementById('damageVignette');
+      const crack = document.getElementById('visorCrack');
+      vig.classList.add('hit');
+      crack.classList.add('show');
+      setTimeout(() => vig.classList.remove('hit'), 480);
+      setTimeout(() => crack.classList.remove('show'), 1200);
+    }
+
+    const pCard = document.getElementById(`pcard-${ev.playerId}`);
+    if (pCard) {
+      pCard.classList.remove('hit-anim');
+      void pCard.offsetWidth;
+      pCard.classList.add('hit-anim');
+      const pop = document.createElement('div');
+      pop.className = 'dmg-pop';
+      pop.textContent = ev.eliminated ? '💀 ВЫБЫЛ!' : '💥 -1 O₂';
+      pCard.appendChild(pop);
+      setTimeout(() => { pCard.classList.remove('hit-anim'); pop.remove(); }, 1150);
+    }
+
+    if (ev.eliminated) {
+      setTimeout(() => triggerAstronautDrift(ev.playerId), 300);
+    }
+    flashQuestionPanel('flash-danger');
+  }
+}
+
+// === ОТПРАВКА ОТВЕТА (ЛОКАЛЬНО ИЛИ ПО P2P) ===
+function handleAnswerSubmit(e) {
+  e.preventDefault();
+  if (!isMyTurnNow()) return;
+
+  const input = document.getElementById('answerInput');
+  const raw = input.value.trim();
+  if (!raw) return;
+
+  if (net.active && net.role === 'client') {
+    if (net.hostConn && net.hostConn.open) {
+      net.hostConn.send({ type: 'submit_answer', text: raw });
+    }
+    return;
+  }
+
+  const cur = state.players[state.activeIdx];
+  hostProcessAnswer(cur.id, raw);
+}
+
+function hostProcessAnswer(playerId, raw) {
+  const cur = state.players[state.activeIdx];
+  if (!cur || cur.id !== playerId || cur.o2 <= 0) return;
+
+  const match = findAnswerMatch(raw, state.currentQ.answers);
+
+  if (!match) {
+    setFeedbackUI(`❌ «${raw}» не опознано в этом секторе!`, 'var(--danger)');
+    setQuasarUI('danger', `Сигнал «${raw}» отклонён! Ищи другой вариант, перегрев растёт!`);
+    broadcastGameState();
+    emitAndPlayFx({ kind: 'answer_err', playerId });
+    return;
+  }
+
+  if (state.used.has(match.canonical)) {
+    setFeedbackUI(`⚠️ «${match.canonical}» уже было названо!`, 'var(--gold)');
+    setQuasarUI('danger', `Дубликат в памяти: «${match.canonical}» уже использовано!`);
+    broadcastGameState();
+    emitAndPlayFx({ kind: 'answer_err', playerId, duplicate: true });
+    return;
+  }
+
+  // ПРИНЯТИЕ ОТВЕТА
+  state.used.add(match.canonical);
+  state.usedList.unshift({ canonical: match.canonical, rarity: match.rarity, byName: cur.name });
+  state.streak++;
+  const mult = getComboMultiplier();
+  const basePts = match.rarity === 3 ? 350 : match.rarity === 2 ? 200 : 100;
+  const earned = Math.round(basePts * mult);
+  cur.score += earned;
+  state.currentHint = '';
+
+  if (match.rarity === 3) {
+    setQuasarUI('gold', `ЛЕГЕНДАРНЫЙ СИГНАЛ! «${match.canonical}» (+${earned} очк.) — потрясающая память!`);
+  } else if (match.rarity === 2) {
+    setQuasarUI('rare', `Редкий сектор: «${match.canonical}» (+${earned} очк.)! Отличный ход.`);
+  } else {
+    setQuasarUI('normal', match.fuzzy
+      ? `Принято с коррекцией помех: «${match.canonical}» (+${earned} очк.).`
+      : `Стабилизация: «${match.canonical}» (+${earned} очк.).`);
+  }
+
+  const fuzzyTag = match.fuzzy ? ' [поправка опечатки]' : '';
+  setFeedbackUI(`✅ ${cur.name}: +${earned} очк. (${match.canonical})${fuzzyTag}`, 'var(--success)');
+
+  renderHintUI('');
+  renderUsedChipsUI();
+  renderPlayers();
+
+  const fxKind = match.rarity === 3 ? 'answer_legend' : match.rarity === 2 ? 'answer_rare' : 'answer_ok';
+  emitAndPlayFx({ kind: fxKind, playerId: cur.id, earned, rarity: match.rarity });
+
+  state.turnMaxMs = Math.max(6500, state.turnMaxMs - 450);
+
+  const totalInQ = Object.keys(state.currentQ.answers).length;
+  if (state.used.size >= totalInQ) {
+    state.qIdx++;
+    state.turnMaxMs = Math.min(14000, state.turnMaxMs + 1500);
+    setFeedbackUI(`🚀 Сектор пройден! Гиперпрыжок на новую тему...`, 'var(--cyan)');
+    emitAndPlayFx({ kind: 'sector_clear' });
+    loadQuestionAuthoritative();
+  }
+
+  advanceTurnAuthoritative();
+}
+
+function advanceTurnAuthoritative() {
+  const multi = state.players.length > 1;
+  if (multi) {
+    const alive = state.players.filter(p => p.o2 > 0);
+    if (alive.length <= 1) {
+      hostFinishOnlineGame();
+      return;
+    }
+    do {
+      state.activeIdx = (state.activeIdx + 1) % state.players.length;
+    } while (state.players[state.activeIdx].o2 <= 0);
+  }
+  startTurnAuthoritative();
+}
+
+// === ТАКТИЧЕСКИЕ МОДУЛИ ===
+function requestUseModule(type) {
+  if (!isMyTurnNow()) return;
+  if (net.active && net.role === 'client') {
+    if (net.hostConn && net.hostConn.open) {
+      net.hostConn.send({ type: 'use_module', module: type });
+    }
+    return;
+  }
+  const cur = state.players[state.activeIdx];
+  hostProcessModule(cur.id, type);
+}
+
+function hostProcessModule(playerId, type) {
+  const cur = state.players[state.activeIdx];
+  if (!cur || cur.id !== playerId || cur.o2 <= 0) return;
+  if (!cur.modules || cur.modules[type] <= 0) return;
+
+  cur.modules[type]--;
+
+  if (type === 'cryo') {
+    state.timeLeftMs = Math.min(state.turnMaxMs + 6000, state.timeLeftMs + 6000);
+    state.dangerMode = false;
+    setQuasarUI('normal', `❄️ ${cur.name} активировал Криостаз! +6 секунд охлаждения реактора.`);
+    setFeedbackUI(`❄️ ${cur.name}: таймер охлаждён (+6 сек)`, 'var(--cyan)');
     updateRingVisual();
+    emitAndPlayFx({ kind: 'module_cryo', playerId });
   } else if (type === 'scan') {
     const unused = Object.keys(state.currentQ.answers).filter(k => !state.used.has(k));
     if (unused.length > 0) {
@@ -2179,102 +3886,81 @@ function useModule(type) {
         if (w.length <= 2) return w[0] + '_';
         return w[0] + ' _ '.repeat(w.length - 2).trim() + ' ' + w[w.length - 1];
       }).join('   /   ');
-      const banner = document.getElementById('hintBanner');
-      banner.textContent = `📡 ДЕШИФРАТОР: ${masked}  (${target.length} симв.)`;
-      banner.style.display = 'block';
-      triggerShockwave('#fbbf24');
-      burstFromElement(reactorEl, ['#fbbf24', '#fef08a', '#ffffff'], 22, 6);
-      setQuasar('gold', `Сканер перехватил фрагмент ответа! Смотри шифр выше.`);
+      state.currentHint = `📡 ДЕШИФРАТОР: ${masked}  (${target.length} симв.)`;
+      renderHintUI(state.currentHint);
+      setQuasarUI('gold', `${cur.name} запустил Дешифратор! Перехвачен фрагмент ответа.`);
+      emitAndPlayFx({ kind: 'module_scan', playerId });
     }
   } else if (type === 'jump') {
     state.qIdx++;
-    warpBoost = 20;
-    SFX.warp();
-    triggerShockwave('#a855f7');
-    burstFromElement(reactorEl, ['#a855f7', '#00f0ff', '#ffffff'], 30, 8);
-    loadQuestion();
+    loadQuestionAuthoritative();
     state.timeLeftMs = state.turnMaxMs;
     state.dangerMode = false;
-    setQuasar('normal', `🔀 Экстренный гиперпрыжок! Тема изменена без потери кислорода.`);
-    setFeedback('🔀 Тема заменена!', 'var(--violet)');
+    setQuasarUI('normal', `🔀 ${cur.name} совершил Гиперпрыжок! Тема изменена без потери кислорода.`);
+    setFeedbackUI(`🔀 ${cur.name}: тема заменена!`, 'var(--violet)');
+    emitAndPlayFx({ kind: 'module_jump', playerId });
   }
 
   renderPlayers();
-  document.getElementById('answerInput').focus();
+  broadcastGameState();
+  if (isMyTurnNow()) document.getElementById('answerInput').focus();
 }
 
-// === ПОЛУЧЕНИЕ УРОНА И АНИМАЦИЯ ===
-function handleHullDamage() {
+// === ПОЛУЧЕНИЕ УРОНА ===
+function handleHullDamageAuthoritative() {
   const loser = state.players[state.activeIdx];
   loser.o2 -= 1;
   state.streak = 0;
-  starDangerFlash = 1.0;
 
-  SFX.damage();
+  const eliminated = loser.o2 <= 0;
   updateComboUI(false);
   renderPlayers();
-
-  const reactorEl = document.getElementById('quasarReactor');
-  triggerShockwave('#ff2a55');
-  burstFromElement(reactorEl, ['#ff2a55', '#ff8fa3', '#fb923c', '#ffffff'], 36, 9, 0.14);
-
-  const term = document.getElementById('terminal');
-  const vig = document.getElementById('damageVignette');
-  const crack = document.getElementById('visorCrack');
-
-  term.classList.remove('shake');
-  void term.offsetWidth;
-  term.classList.add('shake');
-
-  vig.classList.add('hit');
-  crack.classList.add('show');
-  setTimeout(() => vig.classList.remove('hit'), 480);
-  setTimeout(() => crack.classList.remove('show'), 1200);
-
-  const pCard = document.getElementById(`pcard-${loser.id}`);
-  if (pCard) {
-    pCard.classList.add('hit-anim');
-    const pop = document.createElement('div');
-    pop.className = 'dmg-pop';
-    pop.textContent = '💥 -1 O₂';
-    pCard.appendChild(pop);
-    setTimeout(() => { pCard.classList.remove('hit-anim'); pop.remove(); }, 1100);
-  }
-
-  flashQuestionPanel('flash-danger');
-  setFeedback(`💥 ПРОБОИНА! ${loser.name} теряет баллон кислорода!`, 'var(--danger)');
-  setQuasar('danger', `РАЗГЕРМЕТИЗАЦИЯ! У пилота ${loser.name} повреждён контур O₂. Смена сектора!`);
+  setFeedbackUI(
+    eliminated ? `💀 ${loser.name} выброшен в открытый космос!` : `💥 ПРОБОИНА! ${loser.name} теряет баллон кислорода!`,
+    'var(--danger)'
+  );
+  setQuasarUI(
+    'danger',
+    eliminated
+      ? `ПОТЕРЯ СВЯЗИ! ${loser.name} уносит в глубокий космос!`
+      : `РАЗГЕРМЕТИЗАЦИЯ! У пилота ${loser.name} повреждён контур O₂. Смена сектора!`
+  );
+  broadcastGameState();
+  emitAndPlayFx({ kind: 'damage', playerId: loser.id, eliminated });
 
   const alive = state.players.filter(p => p.o2 > 0);
-  const isOver = (selectedMode === 'solo' && alive.length === 0) || (selectedMode === 'hotseat' && alive.length <= 1);
+  const singlePlayer = state.players.length === 1;
+  const isOver = singlePlayer ? alive.length === 0 : alive.length <= 1;
 
   setTimeout(() => {
     if (isOver) {
-      finishMission();
+      hostFinishOnlineGame();
     } else {
       state.qIdx++;
       state.turnMaxMs = 14000;
       warpBoost = 12;
-      loadQuestion();
-      advanceTurn();
+      loadQuestionAuthoritative();
+      advanceTurnAuthoritative();
     }
-  }, 1500);
+  }, isOver ? 2300 : 1650);
 }
 
-function getRankTitle(score) {
-  if (score >= 4500) return '👑 ПОВЕЛИТЕЛЬ СИНГУЛЯРНОСТИ';
-  if (score >= 2800) return '🌟 АДМИРАЛ ОРБИТЫ';
-  if (score >= 1600) return '🚀 КАПИТАН КРЕЙСЕРА';
-  if (score >= 700) return '🛰️ ПИЛОТ-ИСПЫТАТЕЛЬ';
-  return '🧑‍🚀 КАДЕТ СТАНЦИИ';
-}
-
-function finishMission() {
+function hostFinishOnlineGame() {
   clearInterval(state.timerId);
+  if (net.active && net.role === 'host') {
+    net.inGame = false;
+    broadcastToClients({ type: 'game_over', players: state.players });
+  }
+  renderFinalResults();
+}
+
+function renderFinalResults() {
+  clearInterval(state.timerId);
+  clearInterval(net.clientTimerId);
   warpSpeed = 0.8;
+  updateLiveTypingUI('', '', true);
   switchScreen('resultScreen');
 
-  // Праздничный салют из частиц
   const cx = window.innerWidth / 2;
   const cy = window.innerHeight * 0.35;
   spawnBurst(cx, cy, ['#00f0ff', '#a855f7', '#fbbf24', '#10b981', '#ffffff'], 55, 10, 0.12);
@@ -2284,34 +3970,47 @@ function finishMission() {
   const sorted = [...state.players].sort((a, b) => (b.o2 * 10000 + b.score) - (a.o2 * 10000 + a.score));
   const top = sorted[0];
 
-  if (selectedMode === 'solo') {
-    const prevBest = parseInt(localStorage.getItem('orbita_best_score') || '0', 10);
-    if (top.score > prevBest) {
-      localStorage.setItem('orbita_best_score', String(top.score));
-      document.getElementById('bestScoreVal').textContent = top.score;
-    }
-    document.getElementById('rankBadge').textContent = getRankTitle(top.score);
-    document.getElementById('resultHeading').textContent = `Счёт: ${top.score} очков`;
-    document.getElementById('resultSub').textContent = top.score > prevBest ? '🔥 Новый личный рекорд станции!' : 'Реактор остановлен. Попробуешь побить рекорд?';
-  } else {
-    document.getElementById('rankBadge').textContent = '🏆 ПОБЕДИТЕЛЬ ЭКИПАЖА';
-    document.getElementById('resultHeading').textContent = `${top.name} выжил на орбите!`;
-    document.getElementById('resultSub').textContent = 'Итоговый протокол полёта экипажа';
+  const myRecordScore = net.active
+    ? (state.players.find(p => p.id === net.myId)?.score || 0)
+    : (top ? top.score : 0);
+  const prevBest = parseInt(localStorage.getItem('orbita_best_score') || '0', 10);
+  if (myRecordScore > prevBest) {
+    localStorage.setItem('orbita_best_score', String(myRecordScore));
+    document.getElementById('bestScoreVal').textContent = myRecordScore;
   }
+
+  document.getElementById('rankBadge').textContent = '🏆 ПОБЕДИТЕЛЬ ЭКИПАЖА';
+  document.getElementById('resultHeading').textContent = `${top.name} выжил на орбите!`;
+  document.getElementById('resultSub').textContent = net.active ? 'Итоговый протокол сетевого полёта' : 'Итоговый протокол локального полёта';
 
   document.getElementById('resultBoard').innerHTML = sorted.map((p, idx) => `
     <div class="result-row" style="animation-delay: ${idx * 90}ms;">
       <div style="display:flex; align-items:center; gap:10px;">
         <strong>#${idx + 1}</strong>
         ${renderAstronaut(p.suit, p.visor, 30)}
-        <span>${p.name}</span>
+        <span>${escapeHtml(p.name)}${(net.active && p.id === net.myId) ? ' <small style="color:var(--cyan);">(Ты)</small>' : ''}</span>
       </div>
       <span style="color:var(--cyan); font-weight:800;">${p.score} очк. ${p.o2 <= 0 ? '💀' : '🚀'}</span>
     </div>
   `).join('');
+
+  document.getElementById('resultActionsLocal').style.display = net.active ? 'none' : 'flex';
+  document.getElementById('resultActionsOnline').style.display = net.active ? 'flex' : 'none';
+  if (net.active) {
+    document.getElementById('onlinePlayAgainBtn').style.display = net.role === 'host' ? 'inline-block' : 'none';
+    document.getElementById('clientResultWait').style.display = net.role === 'client' ? 'block' : 'none';
+  }
 }
 
-function abortToLobby() {
+function abortGame() {
+  if (net.active) {
+    if (net.role === 'host') {
+      hostReturnToRoom();
+    } else {
+      leaveP2PRoom();
+    }
+    return;
+  }
   clearInterval(state.timerId);
   warpSpeed = 1.0;
   switchScreen('lobbyScreen');
