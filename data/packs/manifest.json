@@ -1,0 +1,71 @@
+{
+  "version": "2.0",
+  "totalTopics": 105,
+  "totalAnswers": 2609,
+  "packs": [
+    {
+      "id": "cinema",
+      "title": "Кино и сериалы",
+      "icon": "🎬",
+      "file": "cinema.json",
+      "topicsCount": 13,
+      "answersCount": 322
+    },
+    {
+      "id": "music",
+      "title": "Музыка",
+      "icon": "🎵",
+      "file": "music.json",
+      "topicsCount": 12,
+      "answersCount": 292
+    },
+    {
+      "id": "food",
+      "title": "Еда и напитки",
+      "icon": "🍕",
+      "file": "food.json",
+      "topicsCount": 14,
+      "answersCount": 346
+    },
+    {
+      "id": "history_science",
+      "title": "История, наука, искусство",
+      "icon": "🏛️",
+      "file": "history_science.json",
+      "topicsCount": 15,
+      "answersCount": 321
+    },
+    {
+      "id": "geography",
+      "title": "География",
+      "icon": "🌍",
+      "file": "geography.json",
+      "topicsCount": 14,
+      "answersCount": 368
+    },
+    {
+      "id": "games_anime",
+      "title": "Игры, аниме и комиксы",
+      "icon": "🎮",
+      "file": "games_anime.json",
+      "topicsCount": 12,
+      "answersCount": 315
+    },
+    {
+      "id": "sport",
+      "title": "Спорт",
+      "icon": "⚽",
+      "file": "sport.json",
+      "topicsCount": 11,
+      "answersCount": 286
+    },
+    {
+      "id": "cis_life",
+      "title": "СНГ, бренды и быт",
+      "icon": "🚀",
+      "file": "cis_life.json",
+      "topicsCount": 14,
+      "answersCount": 359
+    }
+  ]
+}

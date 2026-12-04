@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ОРБИТА: РЕАКТОР — Космическая викторина</title>
+<style>
+  :root {
+    --bg-void: #05070e;
+    --panel-bg: rgba(13, 18, 34, 0.84);
+    --panel-solid: #10162b;
+    --input-bg: #0a0f20;
+    --cyan: #00f0ff;
+    --violet: #a855f7;
+    --gold: #fbbf24;
+    --danger: #ff2a55;
+    --success: #10b981;
+    --frost: #38bdf8;
+    --text: #eef2ff;
+    --muted: #8492b8;
+    --border: rgba(0, 240, 255, 0.18);
+    --border-soft: rgba(255, 255, 255, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  body {
+    background: var(--bg-void);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Интерактивное звездное поле и частицы */
+  #starfield {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  #fxCanvas {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+  }
+
+  /* Космическое свечение на фоне */
+  .nebula-bg {
+    position: fixed;
+    inset: -20%;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 18% 25%, rgba(0, 240, 255, 0.09), transparent 42%),
+      radial-gradient(circle at 82% 72%, rgba(168, 85, 247, 0.11), transparent 45%),
+      radial-gradient(circle at 50% 95%, rgba(56, 189, 248, 0.07), transparent 40%);
+    animation: nebulaDrift 18s ease-in-out infinite alternate;
+  }
+  @keyframes nebulaDrift {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(3%, -2%) scale(1.06); }
+  }
+
+  /* Эффекты виньеток: урон (красный) и криостаз (ледяной) */
+  .damage-vignette, .frost-vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    transition: box-shadow 0.22s ease-out, opacity 0.25s ease;
+    z-index: 100;
+  }
+  .damage-vignette { box-shadow: inset 0 0 0 rgba(255, 42, 85, 0); }
+  .damage-vignette.hit { box-shadow: inset 0 0 140px 48px rgba(255, 42, 85, 0.82); }
+
+  .frost-vignette { box-shadow: inset 0 0 0 rgba(56, 189, 248, 0); }
+  .frost-vignette.freeze { box-shadow: inset 0 0 130px 42px rgba(56, 189, 248, 0.65); }
+
+  .visor-crack {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 101;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .visor-crack.show { opacity: 0.78; }
+
+  /* Основной терминал */
+  .terminal {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 910px;
+    background: var(--panel-bg);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    padding: 26px 30px;
+    box-shadow: 0 30px 85px rgba(0, 0, 0, 0.78), 0 0 40px rgba(0, 240, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    animation: terminalBoot 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes terminalBoot {
+    from { opacity: 0; transform: translateY(20px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .terminal.shake {
+    animation: hullShake 0.48s cubic-bezier(.36,.07,.19,.97) both;
+  }
+  @keyframes hullShake {
+    10%, 90% { transform: translate3d(-5px, 1px, 0); }
+    20%, 80% { transform: translate3d(7px, -2px, 0); }
+    30%, 50%, 70% { transform: translate3d(-9px, 2px, 0); }
+    40%, 60% { transform: translate3d(9px, -1px, 0); }
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--border-soft);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-planet {
+    display: inline-block;
+    font-size: 22px;
+    animation: planetBob 4s ease-in-out infinite;
+  }
+  @keyframes planetBob {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50% { transform: translateY(-3px) rotate(6deg); }
+  }
+  .brand-title {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    background: linear-gradient(90deg, #fff, var(--cyan), #c084fc, #fff);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: titleShimmer 6s linear infinite;
+  }
+  @keyframes titleShimmer {
+    to { background-position: 220% center; }
+  }
+  .brand-tag {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 4px 9px;
+    border-radius: 8px;
+    background: rgba(168, 85, 247, 0.2);
+    border: 1px solid rgba(168, 85, 247, 0.45);
+    color: #d8b4fe;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .hud-btn {
+    background: var(--input-bg);
+    border: 1px solid var(--border-soft);
+    color: var(--muted);
+    padding: 7px 13px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.16s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hud-btn:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 240, 255, 0.14);
+  }
+  .hud-btn:active { transform: translateY(0) scale(0.97); }
+  .hud-btn.active { border-color: var(--cyan); color: var(--cyan); }
+  .hud-btn.help-btn {
+    border-color: rgba(251, 191, 36, 0.35);
+    color: #fde68a;
+  }
+  .hud-btn.help-btn:hover {
+    border-color: var(--gold);
+    box-shadow: 0 4px 14px rgba(251, 191, 36, 0.2);
+  }
+
+  /* Screens */
+  .screen { display: none; }
+  .screen.active { display: block; animation: screenReveal 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes screenReveal {
+    from { opacity: 0; transform: translateY(14px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Lobby Layout */
+  .lobby-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 740px) {
+    .lobby-grid { grid-template-columns: 1fr; }
+  }
+
+  .card-box {
+    background: rgba(10, 15, 32, 0.72);
+    border: 1px solid var(--border-soft);
+    border-radius: 20px;
+    padding: 20px;
+    transition: border-color 0.25s;
+  }
+  .card-box:hover { border-color: rgba(0, 240, 255, 0.22); }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  /* Astronaut Customizer */
+  .astro-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .astro-stage::before {
+    content: '';
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.18), transparent 70%);
+    top: 4px;
+    animation: auraPulse 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes auraPulse {
+    0%, 100% { transform: scale(0.95); opacity: 0.6; }
+    50% { transform: scale(1.18); opacity: 1; }
+  }
+  .astro-float {
+    animation: zeroG 3.4s ease-in-out infinite;
+    display: inline-block;
+  }
+  .astro-float.pop {
+    animation: astroPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes zeroG {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-7px) rotate(2deg); }
+  }
+  @keyframes astroPop {
+    0% { transform: scale(0.84) rotate(-8deg); }
+    60% { transform: scale(1.12) rotate(4deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+  .swatch-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .swatches { display: flex; gap: 5px; }
+  .swatch {
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
+  }
+  .swatch:hover { transform: scale(1.18); }
+  .swatch.selected {
+    border-color: #fff;
+    transform: scale(1.22);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  }
+
+  input[type="text"] {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--border-soft);
+    color: var(--text);
+    padding: 12px 15px;
+    border-radius: 12px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+  }
+  input[type="text"]:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.15), 0 0 18px rgba(0, 240, 255, 0.12);
+  }
+  input[type="text"].input-error {
+    border-color: var(--danger);
+    animation: inputShake 0.32s ease;
+  }
+  @keyframes inputShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+
+  /* Mode Tabs */
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    background: var(--input-bg);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 12px;
+    color: var(--muted);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tab-btn:hover { transform: translateY(-2px); border-color: rgba(0, 240, 255, 0.35); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.14), rgba(168, 85, 247, 0.18));
+    border-color: var(--cyan);
+    color: var(--text);
+    box-shadow: 0 6px 20px rgba(0, 240, 255, 0.12);
+  }
+  .tab-title { font-weight: 800; font-size: 14px; margin-bottom: 2px; }
+  .tab-sub { font-size: 11.5px; opacity: 0.78; }
+
+  /* Crew List (Hotseat) */
+  .crew-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 12px;
+  }
+  .crew-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--panel-solid);
+    border: 1px solid var(--border-soft);
+    padding: 6px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+    animation: chipPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .crew-remove {
+    background: none;
+    border: none;
+    color: var(--danger);
+    cursor: pointer;
+    font-weight: 900;
+    font-size: 14px;
+    transition: transform 0.15s;
+  }
+  .crew-remove:hover { transform: scale(1.25); }
+
+  /* Pack Filters */
+  .pack-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .pack-btn {
+    background: var(--input-bg);
+    border: 1px solid var(--border-soft);
+    color: var(--muted);
+    padding: 9px 11px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+  }
+  .pack-count {
+    font-size: 10.5px;
+    opacity: 0.72;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .pack-btn:hover { transform: translateY(-1px); border-color: rgba(0, 240, 255, 0.35); color: var(--text); }
+  .pack-btn.active {
+    background: rgba(0, 240, 255, 0.13);
+    border-color: var(--cyan);
+    color: var(--cyan);
+    box-shadow: 0 0 16px rgba(0, 240, 255, 0.12);
+  }
+
+  /* Кнопка "Начать приключение!" с переливом */
+  .launch-btn {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #00f0ff, #38bdf8 55%, #a855f7);
+    background-size: 200% auto;
+    color: #030712;
+    font-weight: 900;
+    font-size: 16.5px;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s, background-position 0.4s;
+    box-shadow: 0 10px 28px rgba(0, 240, 255, 0.32);
+  }
+  .launch-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(110deg, transparent, rgba(255,255,255,0.48), transparent);
+    animation: btnSweep 3.2s ease-in-out infinite;
+  }
+  @keyframes btnSweep {
+    0%, 55% { left: -120%; }
+    100% { left: 160%; }
+  }
+  .launch-btn:hover {
+    transform: translateY(-2px) scale(1.015);
+    background-position: right center;
+    box-shadow: 0 14px 36px rgba(0, 240, 255, 0.46);
+  }
+  .launch-btn:active { transform: translateY(0) scale(0.985); }
+
+  .server-ready-note {
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.03);
+    border: 1px dashed rgba(255,255,255,0.1);
+  }
+
+  /* ================= GAME ARENA ================= */
+  .arena-top {
+    display: grid;
+    grid-template-columns: 164px 1fr;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 640px) {
+    .arena-top { grid-template-columns: 1fr; text-align: center; }
+  }
+
+  /* Главный компьютер КВАЗАР с кольцевым таймером и ударными волнами */
+  .quasar-reactor {
+    position: relative;
+    width: 154px;
+    height: 154px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .quasar-reactor.danger-pulse {
+    animation: dangerHeartbeat 0.65s ease-in-out infinite;
+  }
+  @keyframes dangerHeartbeat {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(255, 42, 85, 0.35)); }
+    50% { transform: scale(1.06); filter: drop-shadow(0 0 22px rgba(255, 42, 85, 0.85)); }
+  }
+  .shockwave {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid var(--cyan);
+    pointer-events: none;
+    animation: waveExpand 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes waveExpand {
+    0% { transform: scale(0.7); opacity: 0.95; }
+    100% { transform: scale(2.15); opacity: 0; }
+  }
+
+  .timer-ring-svg {
+    position: absolute;
+    inset: 0;
+    transform: rotate(-90deg);
+  }
+  .ring-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.08);
+    stroke-width: 6;
+  }
+  .ring-progress {
+    fill: none;
+    stroke: var(--cyan);
+    stroke-width: 6;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.1s linear, stroke 0.25s;
+    filter: drop-shadow(0 0 6px currentColor);
+  }
+  .quasar-core-wrap {
+    width: 98px;
+    height: 98px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulseCore 3.2s ease-in-out infinite;
+  }
+  .quasar-core-wrap.glitch {
+    animation: glitchCore 0.2s steps(2) infinite;
+  }
+  .quasar-ring-cw {
+    transform-origin: 48px 48px;
+    animation: spinCW 8s linear infinite;
+  }
+  .quasar-ring-ccw {
+    transform-origin: 48px 48px;
+    animation: spinCCW 5.8s linear infinite;
+  }
+  @keyframes spinCW {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes spinCCW {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+  @keyframes pulseCore {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+  @keyframes glitchCore {
+    0% { transform: translate(-2px, 1px) scale(1.04); filter: hue-rotate(35deg); }
+    50% { transform: translate(3px, -2px) scale(0.96); filter: brightness(1.5); }
+    100% { transform: translate(0, 0); }
+  }
+  .timer-digits {
+    position: absolute;
+    bottom: 8px;
+    font-size: 13px;
+    font-weight: 900;
+    background: var(--bg-void);
+    padding: 2px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    color: var(--cyan);
+    transition: color 0.2s, transform 0.15s;
+  }
+
+  /* Речевой модуль Квазара и карточка вопроса */
+  .question-panel {
+    position: relative;
+    overflow: hidden;
+    background: rgba(8, 12, 26, 0.86);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px 22px;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .question-panel.scan-beam::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.22), transparent);
+    animation: scanSweep 0.65s ease-out;
+    pointer-events: none;
+  }
+  @keyframes scanSweep {
+    0% { left: -60%; }
+    100% { left: 120%; }
+  }
+  .question-panel.flash-ok { border-color: var(--success); box-shadow: 0 0 26px rgba(16, 185, 129, 0.34); }
+  .question-panel.flash-rare { border-color: var(--violet); box-shadow: 0 0 28px rgba(168, 85, 247, 0.45); }
+  .question-panel.flash-legend { border-color: var(--gold); box-shadow: 0 0 34px rgba(251, 191, 36, 0.5); }
+  .question-panel.flash-danger { border-color: var(--danger); box-shadow: 0 0 30px rgba(255, 42, 85, 0.5); }
+
+  .quasar-terminal-line {
+    font-size: 12px;
+    color: var(--cyan);
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .quasar-terminal-line.danger { color: var(--danger); }
+  .quasar-terminal-line.gold { color: var(--gold); }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .q-cat {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: var(--muted);
+    font-weight: 800;
+  }
+  .combo-pill {
+    font-size: 11.5px;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 10px;
+    background: rgba(168, 85, 247, 0.2);
+    border: 1px solid var(--violet);
+    color: #e9d5ff;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .combo-pill.bump { animation: comboBump 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes comboBump {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.24); }
+    100% { transform: scale(1); }
+  }
+  .combo-pill.hot {
+    background: rgba(251, 191, 36, 0.22);
+    border-color: var(--gold);
+    color: var(--gold);
+    box-shadow: 0 0 14px rgba(251, 191, 36, 0.32);
+  }
+
+  .q-title {
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .q-title.swap-in {
+    animation: titleSwap 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes titleSwap {
+    from { opacity: 0; transform: translateY(10px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .hint-banner {
+    font-size: 13px;
+    color: var(--gold);
+    background: rgba(251, 191, 36, 0.11);
+    border: 1px dashed rgba(251, 191, 36, 0.45);
+    border-radius: 10px;
+    padding: 7px 12px;
+    margin-top: 8px;
+    display: none;
+    font-family: monospace;
+    letter-spacing: 1px;
+    animation: chipPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Игроки */
+  .players-strip {
+    display: flex;
+    gap: 11px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .player-card {
+    background: var(--input-bg);
+    border: 2px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 9px 13px;
+    min-width: 128px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .player-card.active {
+    border-color: var(--cyan);
+    box-shadow: 0 0 24px rgba(0, 240, 255, 0.32);
+    transform: translateY(-4px);
+    animation: activeCardGlow 2s ease-in-out infinite;
+  }
+  @keyframes activeCardGlow {
+    0%, 100% { box-shadow: 0 0 18px rgba(0, 240, 255, 0.25); }
+    50% { box-shadow: 0 0 28px rgba(0, 240, 255, 0.5); }
+  }
+  .player-card.score-pop {
+    animation: cardCelebrate 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes cardCelebrate {
+    0% { transform: translateY(-4px) scale(1); }
+    45% { transform: translateY(-9px) scale(1.08); }
+    100% { transform: translateY(-4px) scale(1); }
+  }
+  .player-card.dead {
+    opacity: 0.35;
+    filter: grayscale(1);
+  }
+  .player-card.hit-anim {
+    border-color: var(--danger) !important;
+    background: rgba(255, 42, 85, 0.26) !important;
+    animation: cardRecoil 0.45s ease;
+  }
+  @keyframes cardRecoil {
+    0% { transform: scale(1); }
+    30% { transform: scale(0.9) rotate(-4deg); }
+    65% { transform: scale(1.06) rotate(3deg); }
+    100% { transform: scale(1); }
+  }
+
+  .dmg-pop, .pts-pop {
+    position: absolute;
+    top: -14px;
+    right: 6px;
+    font-weight: 900;
+    font-size: 14px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+    animation: floatPop 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    pointer-events: none;
+    z-index: 20;
+  }
+  .dmg-pop { color: var(--danger); }
+  .pts-pop { color: var(--success); }
+  .pts-pop.rare { color: #d8b4fe; }
+  .pts-pop.legend { color: var(--gold); font-size: 16px; }
+  @keyframes floatPop {
+    0% { opacity: 1; transform: translateY(0) scale(0.9); }
+    30% { transform: translateY(-12px) scale(1.18); }
+    100% { opacity: 0; transform: translateY(-34px) scale(1.05); }
+  }
+
+  .o2-cells {
+    display: flex;
+    gap: 4px;
+    margin-top: 4px;
+  }
+  .o2-cell {
+    width: 14px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--cyan);
+    box-shadow: 0 0 7px rgba(0, 240, 255, 0.55);
+    transition: all 0.35s ease;
+  }
+  .o2-cell.lost {
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: none;
+    transform: scaleX(0.7);
+  }
+
+  /* Бортовые модули (Перки) */
+  .modules-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 560px) {
+    .modules-bar { grid-template-columns: 1fr; }
+  }
+  .mod-btn {
+    background: rgba(16, 22, 43, 0.9);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 9px 12px;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 700;
+    transition: transform 0.16s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  }
+  .mod-btn:hover:not(:disabled) {
+    border-color: var(--cyan);
+    background: rgba(0, 240, 255, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 240, 255, 0.14);
+  }
+  .mod-btn:active:not(:disabled) { transform: scale(0.97); }
+  .mod-btn:disabled { opacity: 0.32; cursor: not-allowed; }
+  .mod-charges {
+    background: rgba(0, 240, 255, 0.16);
+    color: var(--cyan);
+    padding: 2px 7px;
+    border-radius: 8px;
+    font-size: 11px;
+  }
+
+  /* Форма ответа */
+  .input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .send-btn {
+    background: linear-gradient(135deg, var(--cyan), #38bdf8);
+    color: #030712;
+    border: none;
+    border-radius: 12px;
+    padding: 0 26px;
+    font-weight: 900;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+    box-shadow: 0 4px 16px rgba(0, 240, 255, 0.24);
+  }
+  .send-btn:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 6px 22px rgba(0, 240, 255, 0.38); }
+  .send-btn:active { transform: scale(0.96); }
+
+  .feedback-line {
+    min-height: 22px;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    transition: opacity 0.2s;
+  }
+
+  /* Реестр ответов */
+  .log-box {
+    background: rgba(5, 8, 18, 0.65);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 12px;
+  }
+  .log-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .chips-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    max-height: 125px;
+    overflow-y: auto;
+  }
+  .ans-chip {
+    background: var(--panel-solid);
+    border: 1px solid var(--border-soft);
+    padding: 4px 11px;
+    border-radius: 18px;
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    animation: chipPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes chipPop {
+    0% { opacity: 0; transform: scale(0.65) translateY(8px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .ans-chip.rare {
+    border-color: var(--violet);
+    color: #e9d5ff;
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.22);
+  }
+  .ans-chip.legend {
+    border-color: var(--gold);
+    color: var(--gold);
+    box-shadow: 0 0 14px rgba(251, 191, 36, 0.28);
+  }
+
+  /* Экран итогов */
+  .rank-badge {
+    display: inline-block;
+    padding: 7px 18px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.18), rgba(168, 85, 247, 0.28));
+    border: 1px solid var(--cyan);
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--cyan);
+    margin-bottom: 14px;
+    animation: chipPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--input-bg);
+    border: 1px solid var(--border-soft);
+    padding: 12px 16px;
+    border-radius: 14px;
+    opacity: 0;
+    animation: rowSlideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes rowSlideIn {
+    from { opacity: 0; transform: translateX(-16px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ================= ОКНО "КАК ИГРАТЬ" ================= */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 5, 12, 0.72);
+    backdrop-filter: blur(8px);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+  }
+  .modal-backdrop.open {
+    display: flex;
+    opacity: 1;
+  }
+  .help-modal {
+    width: 100%;
+    max-width: 480px;
+    background: linear-gradient(160deg, #121a35, #0a0f22);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    border-radius: 22px;
+    padding: 22px 24px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8), 0 0 35px rgba(0, 240, 255, 0.14);
+    transform: scale(0.92) translateY(12px);
+    transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .modal-backdrop.open .help-modal {
+    transform: scale(1) translateY(0);
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .modal-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--cyan);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .modal-close {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border-soft);
+    color: var(--text);
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.18s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-close:hover { background: rgba(255, 42, 85, 0.2); border-color: var(--danger); color: var(--danger); }
+
+  .rule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .rule-item {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-soft);
+    padding: 10px 12px;
+    border-radius: 13px;
+    font-size: 13px;
+    line-height: 1.42;
+    color: #dbe4ff;
+  }
+  .rule-ico {
+    font-size: 17px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .rule-item strong { color: #fff; }
+</style>
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+<div class="nebula-bg"></div>
+<canvas id="fxCanvas"></canvas>
+<div class="damage-vignette" id="damageVignette"></div>
+<div class="frost-vignette" id="frostVignette"></div>
+
+<!-- SVG-трещина на визоре при получении урона -->
+<div class="visor-crack" id="visorCrack">
+  <svg width="100%" height="100%" viewBox="0 0 1000 600" preserveAspectRatio="none">
+    <path d="M 880 80 L 790 155 L 740 130 L 660 210 M 790 155 L 820 250 L 760 310 M 790 155 L 930 190 M 140 500 L 230 430 L 310 470"
+          stroke="rgba(255, 70, 100, 0.78)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M 880 80 L 790 155 L 660 210" stroke="rgba(255, 255, 255, 0.65)" stroke-width="1" fill="none"/>
+  </svg>
+</div>
+
+<!-- Небольшое модальное окно "Как играть" -->
+<div class="modal-backdrop" id="helpBackdrop" onclick="handleBackdropClick(event)">
+  <div class="help-modal" role="dialog" aria-labelledby="helpModalTitle">
+    <div class="modal-head">
+      <div class="modal-title" id="helpModalTitle">📖 Как играть</div>
+      <button class="modal-close" onclick="closeHelp()" title="Закрыть">×</button>
+    </div>
+    <div class="rule-list">
+      <div class="rule-item">
+        <span class="rule-ico">⚡</span>
+        <div><strong>Сбрасывай заряд:</strong> ИИ «Квазар» задаёт тему — введи подходящий ответ до конца таймера. Повторяться нельзя, а с каждым кругом время сжимается!</div>
+      </div>
+      <div class="rule-item">
+        <span class="rule-ico">💎</span>
+        <div><strong>Редкость и Варп:</strong> Обычный ответ — <strong>100</strong>, редкий — <strong>200</strong>, легендарный — <strong>350</strong> очков. Серия без ошибок разгоняет множитель до <strong>x3.0</strong>.</div>
+      </div>
+      <div class="rule-item">
+        <span class="rule-ico">🫧</span>
+        <div><strong>Кислород (O₂):</strong> У каждого пилота 3 баллона. Не успел до нуля — получаешь пробоину и теряешь 1 баллон. Опечатки в 1–2 буквы прощаются.</div>
+      </div>
+      <div class="rule-item">
+        <span class="rule-ico">🛠️</span>
+        <div><strong>Модули корабля (по 1 разу):</strong> ❄️ Криостаз (+6с), 📡 Дешифратор (шифр ответа), 🔀 Гиперпрыжок (смена темы без урона).</div>
+      </div>
+    </div>
+    <button class="launch-btn" style="padding: 12px; font-size: 14.5px;" onclick="closeHelp()">Понятно, погнали! 🚀</button>
+  </div>
+</div>
+
+<div class="terminal" id="terminal">
+  <header>
+    <div class="brand">
+      <span class="brand-planet">🪐</span>
+      <span class="brand-title">ОРБИТА: РЕАКТОР</span>
+      <span class="brand-tag" id="dbStatsBadge">ЗАГРУЗКА БАЗЫ...</span>
+    </div>
+    <div class="header-actions">
+      <button class="hud-btn help-btn" onclick="openHelp()">❓ Как играть</button>
+      <button class="hud-btn active" id="soundToggle" onclick="toggleSound()">🔊 Звук: ВКЛ</button>
+      <button class="hud-btn" id="bestScorePill">🏆 Рекорд: <span id="bestScoreVal">0</span></button>
+    </div>
+  </header>
+
+  <!-- ==================== ЛОББИ ==================== -->
+  <div id="lobbyScreen" class="screen active">
+    <div class="lobby-grid">
+      <!-- Кастомизация скафандра -->
+      <div class="card-box">
+        <div class="section-label">Скафандр пилота</div>
+        <div class="astro-stage" id="astroPreview"></div>
+        <input type="text" id="pilotNameInput" value="Командор" maxlength="16" placeholder="Позывной пилота...">
+        
+        <div class="swatch-row">
+          <span>Броня</span>
+          <div class="swatches" id="suitSwatches"></div>
+        </div>
+        <div class="swatch-row">
+          <span>Визор</span>
+          <div class="swatches" id="visorSwatches"></div>
+        </div>
+
+        <div id="hotseatAddWrap" style="display: none; margin-top: 14px;">
+          <button class="hud-btn active" style="width:100%; justify-content:center; padding: 10px;" onclick="addCrewMember()">
+            + Добавить пилота в экипаж
+          </button>
+        </div>
+      </div>
+
+      <!-- Настройка полёта -->
+      <div class="card-box">
+        <div class="section-label">Режим миссии</div>
+        <div class="mode-tabs">
+          <button class="tab-btn active" id="tabSolo" onclick="selectMode('solo')">
+            <div class="tab-title">☄️ Соло-реактор</div>
+            <div class="tab-sub">Выживание, комбо-варп и рекорды против ИИ «Квазар»</div>
+          </button>
+          <button class="tab-btn" id="tabHotseat" onclick="selectMode('hotseat')">
+            <div class="tab-title">👥 Экипаж (2–8 чел.)</div>
+            <div class="tab-sub">Живая игра на одном экране: передавайте ход по кругу!</div>
+          </button>
+        </div>
+
+        <!-- Список живых игроков для Hotseat -->
+        <div id="crewPanel" style="display: none; margin-bottom: 14px;">
+          <div class="section-label">Состав экипажа (<span id="crewCount">0</span>/8)</div>
+          <div class="crew-list" id="crewList"></div>
+          <div style="font-size: 11.5px; color: var(--muted);">Настрой скафандр слева и нажми «+ Добавить пилота», чтобы собрать команду.</div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <div class="section-label" style="margin-bottom:0;">Сектора (паки тем)</div>
+          <button type="button" class="hud-btn active" id="toggleAllPacksBtn" style="padding:4px 10px; font-size:11px;" onclick="toggleAllPacks()">🌌 Выбрать все</button>
+        </div>
+
+        <div id="corsAlert" style="display:none; background:rgba(255,42,85,0.14); border:1px solid var(--danger); border-radius:12px; padding:12px; margin-bottom:14px; font-size:12.5px; line-height:1.45;">
+          ⚠️ <strong>Не удалось загрузить JSON-паки:</strong> браузер блокирует <code>fetch()</code> при открытии через <code>file://</code>.<br>
+          Запустите файл <strong>start_local.py</strong> (или <strong>start_local.bat</strong> на Windows) в папке проекта — игра откроется автоматически!
+        </div>
+
+        <div class="pack-grid" id="packGrid">
+          <div style="grid-column:1/-1; color:var(--muted); font-size:12.5px; padding:10px;">⏳ Сканирование модулей базы данных...</div>
+        </div>
+
+        <div id="selectedSummary" style="font-size:12px; color:var(--muted); text-align:center; margin-bottom:10px; font-weight:600;"></div>
+        <button class="launch-btn" id="launchBtn" onclick="launchMission()">Начать приключение! 🚀</button>
+
+        <div class="server-ready-note">
+          <span>📦 <strong>Модульная база + CLI-инструменты:</strong> <code>/data/packs/</code> и <code>/tools/</code></span>
+          <span style="color: var(--cyan);">Этап 2 • v6.0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== АРЕНА ==================== -->
+  <div id="gameScreen" class="screen">
+    <!-- Верхняя зона: Реактор КВАЗАР + Вопрос -->
+    <div class="arena-top">
+      <div class="quasar-reactor" id="quasarReactor">
+        <svg class="timer-ring-svg" width="154" height="154" viewBox="0 0 154 154">
+          <circle class="ring-bg" cx="77" cy="77" r="68"></circle>
+          <circle class="ring-progress" id="timerRing" cx="77" cy="77" r="68"
+                  stroke-dasharray="427.256" stroke-dashoffset="0"></circle>
+        </svg>
+        <div class="quasar-core-wrap" id="quasarCore"></div>
+        <div class="timer-digits" id="timerDigits">15.0с</div>
+      </div>
+
+      <div class="question-panel" id="questionPanel">
+        <div class="quasar-terminal-line" id="quasarLine">
+          <span>[ИИ КВАЗАР]:</span>
+          <span id="quasarSpeech">Ядро Квазар активно. Начинаем проверку знаний экипажа.</span>
+        </div>
+        <div class="q-meta">
+          <span class="q-cat" id="qCategory">КАТЕГОРИЯ</span>
+          <span class="combo-pill" id="comboPill">ВАРП x1.0</span>
+        </div>
+        <div class="q-title" id="qTitle">Загрузка...</div>
+        <div class="hint-banner" id="hintBanner"></div>
+      </div>
+    </div>
+
+    <!-- Карточки живых игроков -->
+    <div class="players-strip" id="playersStrip"></div>
+
+    <!-- Тактические модули корабля (по 1 разу на игру) -->
+    <div class="modules-bar">
+      <button class="mod-btn" id="modCryo" onclick="useModule('cryo')">
+        <span>❄️ Криостаз (+6с)</span>
+        <span class="mod-charges" id="chgCryo">1</span>
+      </button>
+      <button class="mod-btn" id="modScan" onclick="useModule('scan')">
+        <span>📡 Дешифратор (Подсказка)</span>
+        <span class="mod-charges" id="chgScan">1</span>
+      </button>
+      <button class="mod-btn" id="modJump" onclick="useModule('jump')">
+        <span>🔀 Гиперпрыжок (Смена темы)</span>
+        <span class="mod-charges" id="chgJump">1</span>
+      </button>
+    </div>
+
+    <!-- Поле ввода -->
+    <form class="input-row" onsubmit="handleAnswerSubmit(event)">
+      <input type="text" id="answerInput" placeholder="Введи ответ (опечатки в 1–2 буквы прощаются)..." autocomplete="off">
+      <button type="submit" class="send-btn">СБРОС ⚡</button>
+    </form>
+
+    <div class="feedback-line" id="feedbackLine"></div>
+
+    <!-- Реестр названных вариантов -->
+    <div class="log-box">
+      <div class="log-header">
+        <span>НАЗВАННЫЕ ВАРИАНТЫ: <strong id="usedCount" style="color:var(--text);">0</strong> / <span id="totalCount">0</span></span>
+        <span>СЕРИЯ ОТВЕТОВ: <strong id="streakCount" style="color:var(--cyan);">0</strong></span>
+      </div>
+      <div class="chips-wrap" id="chipsWrap"></div>
+    </div>
+
+    <div style="text-align: center; margin-top: 14px;">
+      <button class="hud-btn" style="margin: 0 auto;" onclick="abortToLobby()">← Прервать полёт</button>
+    </div>
+  </div>
+
+  <!-- ==================== ИТОГИ ==================== -->
+  <div id="resultScreen" class="screen" style="text-align: center; padding: 12px 0;">
+    <div class="rank-badge" id="rankBadge">РАНГ: ПИЛОТ</div>
+    <h2 id="resultHeading" style="font-size: 28px; font-weight: 900; margin-bottom: 8px;">Миссия завершена!</h2>
+    <p id="resultSub" style="color: var(--muted); margin-bottom: 22px;"></p>
+
+    <div id="resultBoard" style="max-width: 440px; margin: 0 auto 24px; display: flex; flex-direction: column; gap: 8px;"></div>
+
+    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+      <button class="launch-btn" style="width: auto; padding: 14px 30px;" onclick="launchMission()">Новое приключение! 🚀</button>
+      <button class="hud-btn" style="padding: 14px 22px;" onclick="abortToLobby()">В главное меню</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// === МОДУЛЬНЫЙ ЗАГРУЗЧИК БАЗЫ ВОПРОСОВ (/data/packs/*.json) ===
+const PACKS_BASE_URL = './data/packs/';
+let PACK_MANIFEST = null;
+const PACK_CACHE = new Map(); // packId -> Array<Question>
+let selectedPackIds = new Set();
+
+async function loadManifest() {
+  try {
+    const res = await fetch(`${PACKS_BASE_URL}manifest.json`, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    PACK_MANIFEST = await res.json();
+
+    document.getElementById('dbStatsBadge').textContent =
+      `${PACK_MANIFEST.totalTopics} ТЕМ • ${PACK_MANIFEST.totalAnswers} ОТВЕТОВ`;
+
+    // По умолчанию выбираем все 8 паков
+    selectedPackIds = new Set(PACK_MANIFEST.packs.map(p => p.id));
+    renderPackSelector();
+  } catch (err) {
+    console.error('Manifest load error:', err);
+    document.getElementById('dbStatsBadge').textContent = 'ОШИБКА ЗАГРУЗКИ БАЗЫ';
+    document.getElementById('corsAlert').style.display = 'block';
+    document.getElementById('packGrid').innerHTML = '';
+  }
+}
+
+function renderPackSelector() {
+  if (!PACK_MANIFEST) return;
+  const grid = document.getElementById('packGrid');
+  let selTopics = 0;
+  let selAnswers = 0;
+
+  grid.innerHTML = PACK_MANIFEST.packs.map(p => {
+    const isAct = selectedPackIds.has(p.id);
+    if (isAct) {
+      selTopics += p.topicsCount;
+      selAnswers += p.answersCount;
+    }
+    return `
+      <button type="button" class="pack-btn ${isAct ? 'active' : ''}" onclick="togglePack('${p.id}')" title="${p.topicsCount} тем • ${p.answersCount} ответов">
+        <span>${p.icon} ${p.title}</span>
+        <span class="pack-count">${p.topicsCount} тем</span>
+      </button>
+    `;
+  }).join('');
+
+  const summaryEl = document.getElementById('selectedSummary');
+  if (summaryEl) {
+    summaryEl.innerHTML = selTopics > 0
+      ? `В пуле полёта: <strong style="color:var(--cyan);">${selTopics} тем</strong> • <strong style="color:var(--text);">${selAnswers.toLocaleString('ru-RU')} ответов</strong>`
+      : `<span style="color:var(--danger);">Выберите хотя бы один пакет тем!</span>`;
+  }
+
+  const allSelected = selectedPackIds.size === PACK_MANIFEST.packs.length;
+  const allBtn = document.getElementById('toggleAllPacksBtn');
+  allBtn.classList.toggle('active', allSelected);
+  allBtn.textContent = allSelected ? '🌌 Снять выбор' : '🌌 Выбрать все';
+}
+
+function togglePack(packId) {
+  if (selectedPackIds.has(packId)) {
+    selectedPackIds.delete(packId);
+  } else {
+    selectedPackIds.add(packId);
+  }
+  renderPackSelector();
+}
+
+function toggleAllPacks() {
+  if (!PACK_MANIFEST) return;
+  if (selectedPackIds.size === PACK_MANIFEST.packs.length) {
+    selectedPackIds.clear();
+  } else {
+    selectedPackIds = new Set(PACK_MANIFEST.packs.map(p => p.id));
+  }
+  renderPackSelector();
+}
+
+async function fetchSelectedPacks() {
+  if (!PACK_MANIFEST) throw new Error('База вопросов не загружена.');
+  const ids = [...selectedPackIds];
+  const metas = PACK_MANIFEST.packs.filter(p => ids.includes(p.id));
+
+  const arrays = await Promise.all(metas.map(async (meta) => {
+    if (PACK_CACHE.has(meta.id)) return PACK_CACHE.get(meta.id);
+    const res = await fetch(`${PACKS_BASE_URL}${meta.file}`);
+    if (!res.ok) throw new Error(`Не удалось загрузить ${meta.file}`);
+    const data = await res.json();
+    PACK_CACHE.set(meta.id, data);
+    return data;
+  }));
+
+  return arrays.flat();
+}
+
+// === ЗВУКОВОЙ СИНТЕЗАТОР (WEB AUDIO API) ===
+let soundEnabled = true;
+let audioCtx = null;
+
+function ensureAudio() {
+  if (!soundEnabled) return null;
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+function playTone(freq, duration, type = 'sine', gainVal = 0.08, endFreq = null) {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, ctx.currentTime);
+  if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, ctx.currentTime + duration);
+  gain.gain.setValueAtTime(gainVal, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start();
+  osc.stop(ctx.currentTime + duration);
+}
+
+const SFX = {
+  ok: () => { playTone(520, 0.12, 'triangle', 0.09, 780); },
+  rare: () => { playTone(580, 0.14, 'triangle', 0.1, 880); setTimeout(() => playTone(880, 0.18, 'sine', 0.09, 1170), 90); },
+  legend: () => { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.22, 'triangle', 0.09), i * 70)); },
+  err: () => { playTone(210, 0.18, 'sawtooth', 0.07, 130); },
+  tick: () => { playTone(880, 0.04, 'square', 0.03); },
+  module: () => { playTone(320, 0.22, 'sine', 0.09, 960); },
+  warp: () => { playTone(220, 0.35, 'sine', 0.08, 880); },
+  damage: () => {
+    playTone(140, 0.45, 'sawtooth', 0.16, 40);
+    setTimeout(() => playTone(95, 0.35, 'square', 0.12, 35), 80);
+  }
+};
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById('soundToggle');
+  btn.textContent = soundEnabled ? '🔊 Звук: ВКЛ' : '🔇 Звук: ВЫКЛ';
+  btn.classList.toggle('active', soundEnabled);
+}
+
+// === CANVAS ЗВЁЗДНОЕ ПОЛЕ С ВАРП-ЛУЧАМИ И ПАДАЮЩИМИ ЗВЁЗДАМИ ===
+let warpSpeed = 1.0;
+let warpBoost = 0;
+let starDangerFlash = 0;
+
+(function initStarfield() {
+  const canvas = document.getElementById('starfield');
+  const ctx = canvas.getContext('2d');
+  let w, h, stars = [], meteors = [];
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  for (let i = 0; i < 160; i++) {
+    stars.push({
+      x: (Math.random() - 0.5) * w,
+      y: (Math.random() - 0.5) * h,
+      z: Math.random() * w,
+      pz: w
+    });
+  }
+
+  function frame() {
+    ctx.fillStyle = starDangerFlash > 0 ? 'rgba(42, 6, 18, 0.32)' : 'rgba(5, 7, 14, 0.32)';
+    ctx.fillRect(0, 0, w, h);
+    if (starDangerFlash > 0) starDangerFlash = Math.max(0, starDangerFlash - 0.035);
+    if (warpBoost > 0) warpBoost = Math.max(0, warpBoost - 0.45);
+
+    const speed = 1.6 * warpSpeed + warpBoost;
+    const cx = w / 2, cy = h / 2;
+
+    for (const s of stars) {
+      s.pz = s.z;
+      s.z -= speed;
+      if (s.z <= 1) {
+        s.x = (Math.random() - 0.5) * w;
+        s.y = (Math.random() - 0.5) * h;
+        s.z = w;
+        s.pz = w;
+      }
+      const k = 260 / s.z;
+      const pk = 260 / s.pz;
+      const px = s.x * k + cx;
+      const py = s.y * k + cy;
+      const ox = s.x * pk + cx;
+      const oy = s.y * pk + cy;
+
+      if (px < 0 || px > w || py < 0 || py > h) continue;
+      const alpha = Math.min(1, (1 - s.z / w) * 1.25);
+      const color = starDangerFlash > 0
+        ? `rgba(255, 110, 140, ${alpha})`
+        : warpBoost > 4
+          ? `rgba(0, 240, 255, ${alpha})`
+          : `rgba(190, 238, 255, ${alpha})`;
+
+      if (speed > 4.2) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = Math.max(0.8, (1 - s.z / w) * 2.4);
+        ctx.beginPath();
+        ctx.moveTo(ox, oy);
+        ctx.lineTo(px, py);
+        ctx.stroke();
+      } else {
+        const size = Math.max(0.7, (1 - s.z / w) * 2.5);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(px, py, size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Редкие падающие звёзды
+    if (Math.random() < 0.008 && meteors.length < 2) {
+      meteors.push({
+        x: Math.random() * w * 0.8 + w * 0.1,
+        y: Math.random() * h * 0.35,
+        vx: 7 + Math.random() * 5,
+        vy: 3 + Math.random() * 3,
+        life: 1
+      });
+    }
+    for (let i = meteors.length - 1; i >= 0; i--) {
+      const m = meteors[i];
+      ctx.strokeStyle = `rgba(180, 248, 255, ${m.life * 0.75})`;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(m.x, m.y);
+      ctx.lineTo(m.x - m.vx * 5, m.y - m.vy * 5);
+      ctx.stroke();
+      m.x += m.vx;
+      m.y += m.vy;
+      m.life -= 0.032;
+      if (m.life <= 0) meteors.splice(i, 1);
+    }
+
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+// === ДВИЖОК ЧАСТИЦ (ИСКРЫ ПРИ ОТВЕТАХ, МОДУЛЯХ И ПОБЕДЕ) ===
+const particles = [];
+(function initFxCanvas() {
+  const canvas = document.getElementById('fxCanvas');
+  const ctx = canvas.getContext('2d');
+  let w, h;
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function loop() {
+    ctx.clearRect(0, 0, w, h);
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vx *= 0.96;
+      p.vy = p.vy * 0.96 + p.gravity;
+      p.life -= p.decay;
+      if (p.life <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+function spawnBurst(x, y, colors, count = 24, speed = 6.5, gravity = 0.08) {
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+    const vel = speed * (0.45 + Math.random() * 0.85);
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * vel,
+      vy: Math.sin(angle) * vel,
+      size: 2.2 + Math.random() * 3.4,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      life: 1,
+      decay: 0.018 + Math.random() * 0.018,
+      gravity
+    });
+  }
+}
+
+function burstFromElement(el, colors, count = 26, speed = 7) {
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  spawnBurst(r.left + r.width / 2, r.top + r.height / 2, colors, count, speed);
+}
+
+function triggerShockwave(color) {
+  const reactor = document.getElementById('quasarReactor');
+  if (!reactor) return;
+  const wave = document.createElement('div');
+  wave.className = 'shockwave';
+  wave.style.borderColor = color;
+  reactor.appendChild(wave);
+  setTimeout(() => wave.remove(), 680);
+}
+
+// === ОКНО "КАК ИГРАТЬ" (С ПАУЗОЙ ТАЙМЕРА ВО ВРЕМЯ ИГРЫ) ===
+let isHelpOpen = false;
+
+function openHelp() {
+  isHelpOpen = true;
+  document.getElementById('helpBackdrop').classList.add('open');
+}
+
+function closeHelp() {
+  isHelpOpen = false;
+  document.getElementById('helpBackdrop').classList.remove('open');
+  if (document.getElementById('gameScreen').classList.contains('active')) {
+    document.getElementById('answerInput').focus();
+  }
+}
+
+function handleBackdropClick(e) {
+  if (e.target.id === 'helpBackdrop') closeHelp();
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && isHelpOpen) closeHelp();
+});
+
+// === SVG-ГРАФИКА: КОСМОНАВТ И ГЛАВНЫЙ КОМПЬЮТЕР «КВАЗАР» ===
+const SUIT_COLORS = ['#e2e8f0', '#ff4d6d', '#10b981', '#f59e0b', '#a855f7', '#38bdf8', '#fb7185', '#a3e635'];
+const VISOR_COLORS = ['#00f0ff', '#fbbf24', '#ff2a55', '#4ade80', '#e879f9', '#fb923c', '#ffffff', '#818cf8'];
+
+let customizer = { suit: SUIT_COLORS[0], visor: VISOR_COLORS[0] };
+
+function renderAstronaut(suit, visor, size = 86) {
+  return `
+    <svg width="${size}" height="${size}" viewBox="0 0 100 100">
+      <rect x="20" y="45" width="60" height="36" rx="11" fill="${suit}" opacity="0.65"/>
+      <rect x="28" y="50" width="44" height="38" rx="12" fill="${suit}"/>
+      <rect x="38" y="61" width="24" height="10" rx="4" fill="#0a0f20" opacity="0.7"/>
+      <circle cx="44" cy="66" r="2.2" fill="${visor}"/>
+      <circle cx="56" cy="66" r="2.2" fill="#ff2a55"/>
+      <line x1="50" y1="16" x2="50" y2="6" stroke="${suit}" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="50" cy="6" r="4" fill="${visor}"/>
+      <circle cx="50" cy="35" r="22" fill="${suit}"/>
+      <rect x="33" y="25" width="34" height="19" rx="9.5" fill="${visor}"/>
+      <path d="M 39 29 Q 46 27 54 29" stroke="rgba(255,255,255,0.75)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </svg>
+  `;
+}
+
+function renderQuasar(state = 'normal') {
+  const c1 = state === 'danger' ? '#ff2a55' : state === 'gold' ? '#fbbf24' : state === 'rare' ? '#a855f7' : '#00f0ff';
+  const c2 = state === 'danger' ? '#ff8fa3' : state === 'gold' ? '#fef08a' : '#7c3aed';
+  return `
+    <svg width="96" height="96" viewBox="0 0 96 96">
+      <defs>
+        <radialGradient id="qCoreGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+          <stop offset="40%" stop-color="${c1}" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="${c2}" stop-opacity="0.05"/>
+        </radialGradient>
+      </defs>
+      <g class="quasar-ring-cw">
+        <circle cx="48" cy="48" r="40" fill="none" stroke="${c2}" stroke-width="1.6" stroke-dasharray="14 8 4 8" opacity="0.85"/>
+        <circle cx="48" cy="8" r="2.8" fill="${c1}"/>
+        <circle cx="48" cy="88" r="2.8" fill="${c2}"/>
+      </g>
+      <g class="quasar-ring-ccw">
+        <ellipse cx="48" cy="48" rx="34" ry="15" transform="rotate(30 48 48)" fill="none" stroke="${c1}" stroke-width="1.8" opacity="0.75"/>
+        <ellipse cx="48" cy="48" rx="34" ry="15" transform="rotate(-30 48 48)" fill="none" stroke="${c2}" stroke-width="1.4" stroke-dasharray="6 4" opacity="0.7"/>
+      </g>
+      <circle cx="48" cy="48" r="24" fill="url(#qCoreGrad)" opacity="0.78"/>
+      <polygon points="48,28 65,38 65,58 48,68 31,58 31,38" fill="#070b18" stroke="${c1}" stroke-width="2"/>
+      <polygon points="48,36 58,48 48,60 38,48" fill="${c1}" opacity="0.25" stroke="${c1}" stroke-width="1.4"/>
+      <circle cx="48" cy="48" r="6" fill="#05070e" stroke="${c1}" stroke-width="1.8"/>
+      <circle cx="48" cy="48" r="2.8" fill="#ffffff"/>
+    </svg>
+  `;
+}
+
+// === ЛОББИ И СОСТАВ ЭКИПАЖА ===
+let selectedMode = 'solo';
+let crewDraft = [];
+
+function initLobby() {
+  const sBox = document.getElementById('suitSwatches');
+  const vBox = document.getElementById('visorSwatches');
+
+  SUIT_COLORS.forEach(col => {
+    const el = document.createElement('div');
+    el.className = 'swatch';
+    el.style.background = col;
+    el.onclick = () => { customizer.suit = col; updateAstroPreview(true); };
+    sBox.appendChild(el);
+  });
+
+  VISOR_COLORS.forEach(col => {
+    const el = document.createElement('div');
+    el.className = 'swatch';
+    el.style.background = col;
+    el.onclick = () => { customizer.visor = col; updateAstroPreview(true); };
+    vBox.appendChild(el);
+  });
+
+  const best = localStorage.getItem('orbita_best_score') || '0';
+  document.getElementById('bestScoreVal').textContent = best;
+  updateAstroPreview(false);
+  loadManifest();
+}
+
+function updateAstroPreview(animatePop = false) {
+  const box = document.getElementById('astroPreview');
+  box.innerHTML = `<div class="astro-float ${animatePop ? 'pop' : ''}">${renderAstronaut(customizer.suit, customizer.visor, 96)}</div>`;
+  document.querySelectorAll('#suitSwatches .swatch').forEach((e, i) => e.classList.toggle('selected', SUIT_COLORS[i] === customizer.suit));
+  document.querySelectorAll('#visorSwatches .swatch').forEach((e, i) => e.classList.toggle('selected', VISOR_COLORS[i] === customizer.visor));
+}
+
+function selectMode(mode) {
+  selectedMode = mode;
+  document.getElementById('tabSolo').classList.toggle('active', mode === 'solo');
+  document.getElementById('tabHotseat').classList.toggle('active', mode === 'hotseat');
+  document.getElementById('crewPanel').style.display = mode === 'hotseat' ? 'block' : 'none';
+  document.getElementById('hotseatAddWrap').style.display = mode === 'hotseat' ? 'block' : 'none';
+
+  if (mode === 'hotseat' && crewDraft.length === 0) {
+    crewDraft = [
+      { name: 'Пилот 1', suit: SUIT_COLORS[0], visor: VISOR_COLORS[0] },
+      { name: 'Пилот 2', suit: SUIT_COLORS[1], visor: VISOR_COLORS[1] }
+    ];
+    renderCrewDraft();
+  }
+}
+
+function addCrewMember() {
+  if (crewDraft.length >= 8) return alert('На борт помещается максимум 8 пилотов!');
+  const name = document.getElementById('pilotNameInput').value.trim() || `Пилот ${crewDraft.length + 1}`;
+  crewDraft.push({ name, suit: customizer.suit, visor: customizer.visor });
+  document.getElementById('pilotNameInput').value = `Пилот ${crewDraft.length + 1}`;
+  customizer.suit = SUIT_COLORS[crewDraft.length % SUIT_COLORS.length];
+  customizer.visor = VISOR_COLORS[crewDraft.length % VISOR_COLORS.length];
+  updateAstroPreview(true);
+  renderCrewDraft();
+}
+
+function removeCrewMember(idx) {
+  crewDraft.splice(idx, 1);
+  renderCrewDraft();
+}
+
+function renderCrewDraft() {
+  document.getElementById('crewCount').textContent = crewDraft.length;
+  const list = document.getElementById('crewList');
+  list.innerHTML = crewDraft.map((p, i) => `
+    <div class="crew-chip">
+      ${renderAstronaut(p.suit, p.visor, 24)}
+      <strong>${p.name}</strong>
+      <button class="crew-remove" onclick="removeCrewMember(${i})" title="Удалить">×</button>
+    </div>
+  `).join('');
+}
+
+
+
+// === НЕЧЁТКИЙ ПОИСК (РАССТОЯНИЕ ЛЕВЕНШТЕЙНА) ===
+function normalize(s) {
+  return s.toLowerCase().replace(/ё/g, 'е').replace(/[^а-яa-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function levenshtein(a, b) {
+  const m = a.length, n = b.length;
+  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+    }
+  }
+  return dp[m][n];
+}
+
+function findAnswerMatch(rawInput, answersObj) {
+  const clean = normalize(rawInput);
+  if (!clean) return null;
+
+  for (const [canonical, data] of Object.entries(answersObj)) {
+    const candidates = [canonical, ...(data.aliases || [])];
+    for (const c of candidates) {
+      if (normalize(c) === clean) return { canonical, rarity: data.rarity, fuzzy: false };
+    }
+  }
+
+  let best = null;
+  let bestDist = 99;
+  for (const [canonical, data] of Object.entries(answersObj)) {
+    const candidates = [canonical, ...(data.aliases || [])];
+    for (const c of candidates) {
+      const normC = normalize(c);
+      if (normC.length < 4) continue;
+      const maxErr = normC.length >= 8 ? 2 : 1;
+      const d = levenshtein(clean, normC);
+      if (d <= maxErr && d < bestDist) {
+        bestDist = d;
+        best = { canonical, rarity: data.rarity, fuzzy: true };
+      }
+    }
+  }
+  return best;
+}
+
+// === ИГРОВОЙ ДВИЖОК ===
+const RING_CIRCUMFERENCE = 2 * Math.PI * 68;
+
+let state = {
+  players: [],
+  activeIdx: 0,
+  pool: [],
+  qIdx: 0,
+  currentQ: null,
+  used: new Set(),
+  streak: 0,
+  turnMaxMs: 15000,
+  timeLeftMs: 15000,
+  timerId: null,
+  lastTickSec: -1,
+  dangerMode: false
+};
+
+function switchScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function setQuasar(mood, speech) {
+  const core = document.getElementById('quasarCore');
+  const line = document.getElementById('quasarLine');
+  const text = document.getElementById('quasarSpeech');
+  const reactor = document.getElementById('quasarReactor');
+
+  core.innerHTML = renderQuasar(mood);
+  core.classList.toggle('glitch', mood === 'danger');
+  reactor.classList.toggle('danger-pulse', mood === 'danger');
+  line.className = 'quasar-terminal-line' + (mood === 'danger' ? ' danger' : mood === 'gold' ? ' gold' : '');
+  text.textContent = speech;
+}
+
+async function launchMission() {
+  if (!PACK_MANIFEST) {
+    document.getElementById('corsAlert').style.display = 'block';
+    return;
+  }
+  if (selectedPackIds.size === 0) {
+    return alert('Выберите хотя бы один пакет тем для запуска!');
+  }
+  if (selectedMode === 'hotseat' && crewDraft.length < 2) {
+    return alert('Для режима «Экипаж» нужно минимум 2 живых игрока!');
+  }
+
+  const launchBtn = document.getElementById('launchBtn');
+  if (launchBtn) {
+    launchBtn.disabled = true;
+    launchBtn.textContent = '⏳ Загрузка секторов...';
+  }
+
+  let basePool = [];
+  try {
+    basePool = await fetchSelectedPacks();
+  } catch (err) {
+    alert('Ошибка загрузки тем: ' + err.message);
+    return;
+  } finally {
+    if (launchBtn) {
+      launchBtn.disabled = false;
+      launchBtn.textContent = 'Начать приключение! 🚀';
+    }
+  }
+
+  ensureAudio();
+  SFX.warp();
+  warpBoost = 16;
+
+  state.pool = [...basePool].sort(() => Math.random() - 0.5);
+  state.qIdx = 0;
+  state.streak = 0;
+  state.activeIdx = 0;
+
+  if (selectedMode === 'solo') {
+    const name = document.getElementById('pilotNameInput').value.trim() || 'Командор';
+    state.players = [{
+      id: 0, name, suit: customizer.suit, visor: customizer.visor,
+      o2: 3, score: 0, modules: { cryo: 1, scan: 1, jump: 1 }
+    }];
+  } else {
+    if (crewDraft.length < 2) return alert('Для режима «Экипаж» нужно минимум 2 живых игрока!');
+    state.players = crewDraft.map((p, idx) => ({
+      id: idx, name: p.name, suit: p.suit, visor: p.visor,
+      o2: 3, score: 0, modules: { cryo: 1, scan: 1, jump: 1 }
+    }));
+  }
+
+  state.turnMaxMs = 15000;
+  warpSpeed = 1.4;
+  switchScreen('gameScreen');
+  loadQuestion();
+  renderPlayers();
+  startTurn();
+}
+
+function loadQuestion() {
+  const q = state.pool[state.qIdx % state.pool.length];
+  state.currentQ = q;
+  state.used.clear();
+  document.getElementById('qCategory').textContent = q.category;
+
+  const titleEl = document.getElementById('qTitle');
+  titleEl.textContent = q.question;
+  titleEl.classList.remove('swap-in');
+  void titleEl.offsetWidth;
+  titleEl.classList.add('swap-in');
+
+  const panel = document.getElementById('questionPanel');
+  panel.classList.remove('scan-beam');
+  void panel.offsetWidth;
+  panel.classList.add('scan-beam');
+
+  document.getElementById('chipsWrap').innerHTML = '';
+  document.getElementById('usedCount').textContent = '0';
+  document.getElementById('totalCount').textContent = Object.keys(q.answers).length;
+  document.getElementById('hintBanner').style.display = 'none';
+}
+
+function getComboMultiplier() {
+  if (state.streak >= 10) return 3.0;
+  if (state.streak >= 6) return 2.0;
+  if (state.streak >= 3) return 1.5;
+  return 1.0;
+}
+
+function updateComboUI(bump = false) {
+  const mult = getComboMultiplier();
+  const pill = document.getElementById('comboPill');
+  pill.textContent = `ВАРП x${mult.toFixed(1)}`;
+  pill.classList.toggle('hot', mult >= 2.0);
+  if (bump) {
+    pill.classList.remove('bump');
+    void pill.offsetWidth;
+    pill.classList.add('bump');
+  }
+  document.getElementById('streakCount').textContent = state.streak;
+  warpSpeed = 1.2 + mult * 1.6;
+}
+
+function renderPlayers() {
+  const strip = document.getElementById('playersStrip');
+  strip.innerHTML = state.players.map((p, i) => {
+    const isAct = i === state.activeIdx && p.o2 > 0;
+    let cells = '';
+    for (let c = 0; c < 3; c++) {
+      cells += `<div class="o2-cell ${c < p.o2 ? '' : 'lost'}"></div>`;
+    }
+    return `
+      <div class="player-card ${isAct ? 'active' : ''} ${p.o2 <= 0 ? 'dead' : ''}" id="pcard-${p.id}">
+        ${renderAstronaut(p.suit, p.visor, 42)}
+        <div style="text-align:left;">
+          <div style="font-weight:800; font-size:13.5px;">${p.name}</div>
+          <div style="font-size:12px; color:var(--cyan); font-weight:700;" id="pscore-${p.id}">${p.score} очк.</div>
+          <div class="o2-cells">${cells}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const cur = state.players[state.activeIdx];
+  if (cur) {
+    document.getElementById('chgCryo').textContent = cur.modules.cryo;
+    document.getElementById('chgScan').textContent = cur.modules.scan;
+    document.getElementById('chgJump').textContent = cur.modules.jump;
+    document.getElementById('modCryo').disabled = cur.modules.cryo <= 0;
+    document.getElementById('modScan').disabled = cur.modules.scan <= 0;
+    document.getElementById('modJump').disabled = cur.modules.jump <= 0;
+  }
+}
+
+function animateScoreFloat(playerId, earned, rarity) {
+  const card = document.getElementById(`pcard-${playerId}`);
+  if (!card) return;
+  card.classList.remove('score-pop');
+  void card.offsetWidth;
+  card.classList.add('score-pop');
+
+  const pop = document.createElement('div');
+  pop.className = 'pts-pop' + (rarity === 3 ? ' legend' : rarity === 2 ? ' rare' : '');
+  pop.textContent = (rarity === 3 ? '👑 ' : rarity === 2 ? '💎 ' : '+') + earned;
+  card.appendChild(pop);
+  setTimeout(() => pop.remove(), 1080);
+}
+
+function startTurn() {
+  clearInterval(state.timerId);
+  state.dangerMode = false;
+  state.lastTickSec = -1;
+  state.timeLeftMs = state.turnMaxMs;
+
+  const cur = state.players[state.activeIdx];
+  const input = document.getElementById('answerInput');
+  input.value = '';
+  input.focus();
+  updateComboUI(false);
+  renderPlayers();
+
+  setQuasar('normal', selectedMode === 'hotseat'
+    ? `Ход пилота ${cur.name}. Реактор требует свежий вариант!`
+    : `Сектор открыт, ${cur.name}. Поддерживай стабильность реактора!`);
+
+  updateRingVisual();
+  state.timerId = setInterval(() => {
+    if (isHelpOpen) return; // пауза, пока открыто окно "Как играть"
+    state.timeLeftMs -= 100;
+    updateRingVisual();
+
+    const pct = state.timeLeftMs / state.turnMaxMs;
+    if (pct <= 0.32 && !state.dangerMode) {
+      state.dangerMode = true;
+      setQuasar('danger', `КРИТИЧЕСКИЙ ПЕРЕГРЕВ! ${cur.name}, сбрось заряд немедленно!`);
+    }
+
+    const secLeft = Math.ceil(state.timeLeftMs / 1000);
+    if (pct <= 0.35 && secLeft > 0 && secLeft !== state.lastTickSec) {
+      state.lastTickSec = secLeft;
+      SFX.tick();
+    }
+
+    if (state.timeLeftMs <= 0) {
+      clearInterval(state.timerId);
+      handleHullDamage();
+    }
+  }, 100);
+}
+
+function updateRingVisual() {
+  const ratio = Math.max(0, state.timeLeftMs / state.turnMaxMs);
+  const ring = document.getElementById('timerRing');
+  const digits = document.getElementById('timerDigits');
+  ring.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - ratio);
+
+  const color = ratio <= 0.32 ? 'var(--danger)' : ratio <= 0.55 ? 'var(--gold)' : 'var(--cyan)';
+  ring.style.stroke = color;
+  digits.style.color = color;
+  digits.textContent = Math.max(0, state.timeLeftMs / 1000).toFixed(1) + 'с';
+}
+
+function flashQuestionPanel(cls) {
+  const panel = document.getElementById('questionPanel');
+  panel.classList.remove('flash-ok', 'flash-rare', 'flash-legend', 'flash-danger');
+  void panel.offsetWidth;
+  panel.classList.add(cls);
+  setTimeout(() => panel.classList.remove(cls), 580);
+}
+
+function shakeInput() {
+  const inp = document.getElementById('answerInput');
+  inp.classList.remove('input-error');
+  void inp.offsetWidth;
+  inp.classList.add('input-error');
+  setTimeout(() => inp.classList.remove('input-error'), 360);
+}
+
+function setFeedback(msg, color) {
+  const el = document.getElementById('feedbackLine');
+  el.textContent = msg;
+  el.style.color = color;
+}
+
+function handleAnswerSubmit(e) {
+  e.preventDefault();
+  const input = document.getElementById('answerInput');
+  const raw = input.value.trim();
+  if (!raw) return;
+
+  const cur = state.players[state.activeIdx];
+  const match = findAnswerMatch(raw, state.currentQ.answers);
+
+  if (!match) {
+    SFX.err();
+    shakeInput();
+    flashQuestionPanel('flash-danger');
+    setFeedback(`❌ «${raw}» не опознано в этом секторе!`, 'var(--danger)');
+    setQuasar('danger', `Сигнал «${raw}» отклонён! Ищи другой вариант, перегрев растёт!`);
+    input.select();
+    return;
+  }
+
+  if (state.used.has(match.canonical)) {
+    SFX.err();
+    shakeInput();
+    flashQuestionPanel('flash-danger');
+    setFeedback(`⚠️ «${match.canonical}» уже было названо!`, 'var(--gold)');
+    setQuasar('danger', `Дубликат в памяти: «${match.canonical}» уже использовано!`);
+    input.select();
+    return;
+  }
+
+  // ПРИНЯТИЕ ОТВЕТА
+  state.used.add(match.canonical);
+  state.streak++;
+  const mult = getComboMultiplier();
+  const basePts = match.rarity === 3 ? 350 : match.rarity === 2 ? 200 : 100;
+  const earned = Math.round(basePts * mult);
+  cur.score += earned;
+
+  document.getElementById('hintBanner').style.display = 'none';
+
+  const reactorEl = document.getElementById('quasarReactor');
+  if (match.rarity === 3) {
+    SFX.legend();
+    flashQuestionPanel('flash-legend');
+    triggerShockwave('#fbbf24');
+    burstFromElement(reactorEl, ['#fbbf24', '#fef08a', '#ffffff', '#f59e0b'], 42, 9);
+    warpBoost = 10;
+    setQuasar('gold', `ЛЕГЕНДАРНЫЙ СИГНАЛ! «${match.canonical}» (+${earned} очк.) — потрясающая память!`);
+  } else if (match.rarity === 2) {
+    SFX.rare();
+    flashQuestionPanel('flash-rare');
+    triggerShockwave('#a855f7');
+    burstFromElement(reactorEl, ['#a855f7', '#d8b4fe', '#00f0ff', '#ffffff'], 30, 7.5);
+    warpBoost = 6;
+    setQuasar('rare', `Редкий сектор: «${match.canonical}» (+${earned} очк.)! Отличный ход.`);
+  } else {
+    SFX.ok();
+    flashQuestionPanel('flash-ok');
+    triggerShockwave('#00f0ff');
+    burstFromElement(reactorEl, ['#00f0ff', '#10b981', '#eef2ff'], 18, 6);
+    setQuasar('normal', match.fuzzy
+      ? `Принято с коррекцией помех: «${match.canonical}» (+${earned} очк.).`
+      : `Стабилизация: «${match.canonical}» (+${earned} очк.).`);
+  }
+
+  const wrap = document.getElementById('chipsWrap');
+  const chip = document.createElement('div');
+  chip.className = 'ans-chip ' + (match.rarity === 3 ? 'legend' : match.rarity === 2 ? 'rare' : '');
+  const icon = match.rarity === 3 ? '👑' : match.rarity === 2 ? '💎' : '⚡';
+  chip.innerHTML = `${icon} <strong>${match.canonical}</strong>` +
+    (selectedMode === 'hotseat' ? ` <span style="opacity:0.6">(${cur.name})</span>` : '');
+  wrap.prepend(chip);
+  document.getElementById('usedCount').textContent = state.used.size;
+
+  const fuzzyTag = match.fuzzy ? ' [поправка опечатки]' : '';
+  setFeedback(`✅ +${earned} очк. (${match.canonical})${fuzzyTag}`, 'var(--success)');
+
+  updateComboUI(true);
+  renderPlayers();
+  animateScoreFloat(cur.id, earned, match.rarity);
+
+  state.turnMaxMs = Math.max(6500, state.turnMaxMs - 450);
+
+  const totalInQ = Object.keys(state.currentQ.answers).length;
+  if (state.used.size >= totalInQ || (selectedMode === 'solo' && state.used.size >= 8)) {
+    state.qIdx++;
+    state.turnMaxMs = Math.min(14000, state.turnMaxMs + 1500);
+    warpBoost = 18;
+    SFX.warp();
+    setFeedback(`🚀 Сектор пройден! Гиперпрыжок на новую тему...`, 'var(--cyan)');
+    loadQuestion();
+  }
+
+  advanceTurn();
+}
+
+function advanceTurn() {
+  if (selectedMode === 'hotseat') {
+    const alive = state.players.filter(p => p.o2 > 0);
+    if (alive.length <= 1) { finishMission(); return; }
+    do {
+      state.activeIdx = (state.activeIdx + 1) % state.players.length;
+    } while (state.players[state.activeIdx].o2 <= 0);
+  }
+  startTurn();
+}
+
+// === ТАКТИЧЕСКИЕ МОДУЛИ (1 ЗАРЯД КАЖДОГО) ===
+function useModule(type) {
+  const cur = state.players[state.activeIdx];
+  if (!cur || cur.modules[type] <= 0) return;
+
+  cur.modules[type]--;
+  SFX.module();
+  const reactorEl = document.getElementById('quasarReactor');
+
+  if (type === 'cryo') {
+    state.timeLeftMs = Math.min(state.turnMaxMs + 6000, state.timeLeftMs + 6000);
+    state.dangerMode = false;
+    const frost = document.getElementById('frostVignette');
+    frost.classList.add('freeze');
+    setTimeout(() => frost.classList.remove('freeze'), 650);
+    triggerShockwave('#38bdf8');
+    burstFromElement(reactorEl, ['#38bdf8', '#bae6fd', '#ffffff'], 28, 6.5);
+    setQuasar('normal', `❄️ Активирован Криостаз! +6 секунд охлаждения реактора.`);
+    setFeedback('❄️ Таймер охлаждён (+6 сек)', 'var(--cyan)');
+    updateRingVisual();
+  } else if (type === 'scan') {
+    const unused = Object.keys(state.currentQ.answers).filter(k => !state.used.has(k));
+    if (unused.length > 0) {
+      const target = unused[Math.floor(Math.random() * unused.length)];
+      const masked = target.split(' ').map(w => {
+        if (w.length <= 2) return w[0] + '_';
+        return w[0] + ' _ '.repeat(w.length - 2).trim() + ' ' + w[w.length - 1];
+      }).join('   /   ');
+      const banner = document.getElementById('hintBanner');
+      banner.textContent = `📡 ДЕШИФРАТОР: ${masked}  (${target.length} симв.)`;
+      banner.style.display = 'block';
+      triggerShockwave('#fbbf24');
+      burstFromElement(reactorEl, ['#fbbf24', '#fef08a', '#ffffff'], 22, 6);
+      setQuasar('gold', `Сканер перехватил фрагмент ответа! Смотри шифр выше.`);
+    }
+  } else if (type === 'jump') {
+    state.qIdx++;
+    warpBoost = 20;
+    SFX.warp();
+    triggerShockwave('#a855f7');
+    burstFromElement(reactorEl, ['#a855f7', '#00f0ff', '#ffffff'], 30, 8);
+    loadQuestion();
+    state.timeLeftMs = state.turnMaxMs;
+    state.dangerMode = false;
+    setQuasar('normal', `🔀 Экстренный гиперпрыжок! Тема изменена без потери кислорода.`);
+    setFeedback('🔀 Тема заменена!', 'var(--violet)');
+  }
+
+  renderPlayers();
+  document.getElementById('answerInput').focus();
+}
+
+// === ПОЛУЧЕНИЕ УРОНА И АНИМАЦИЯ ===
+function handleHullDamage() {
+  const loser = state.players[state.activeIdx];
+  loser.o2 -= 1;
+  state.streak = 0;
+  starDangerFlash = 1.0;
+
+  SFX.damage();
+  updateComboUI(false);
+  renderPlayers();
+
+  const reactorEl = document.getElementById('quasarReactor');
+  triggerShockwave('#ff2a55');
+  burstFromElement(reactorEl, ['#ff2a55', '#ff8fa3', '#fb923c', '#ffffff'], 36, 9, 0.14);
+
+  const term = document.getElementById('terminal');
+  const vig = document.getElementById('damageVignette');
+  const crack = document.getElementById('visorCrack');
+
+  term.classList.remove('shake');
+  void term.offsetWidth;
+  term.classList.add('shake');
+
+  vig.classList.add('hit');
+  crack.classList.add('show');
+  setTimeout(() => vig.classList.remove('hit'), 480);
+  setTimeout(() => crack.classList.remove('show'), 1200);
+
+  const pCard = document.getElementById(`pcard-${loser.id}`);
+  if (pCard) {
+    pCard.classList.add('hit-anim');
+    const pop = document.createElement('div');
+    pop.className = 'dmg-pop';
+    pop.textContent = '💥 -1 O₂';
+    pCard.appendChild(pop);
+    setTimeout(() => { pCard.classList.remove('hit-anim'); pop.remove(); }, 1100);
+  }
+
+  flashQuestionPanel('flash-danger');
+  setFeedback(`💥 ПРОБОИНА! ${loser.name} теряет баллон кислорода!`, 'var(--danger)');
+  setQuasar('danger', `РАЗГЕРМЕТИЗАЦИЯ! У пилота ${loser.name} повреждён контур O₂. Смена сектора!`);
+
+  const alive = state.players.filter(p => p.o2 > 0);
+  const isOver = (selectedMode === 'solo' && alive.length === 0) || (selectedMode === 'hotseat' && alive.length <= 1);
+
+  setTimeout(() => {
+    if (isOver) {
+      finishMission();
+    } else {
+      state.qIdx++;
+      state.turnMaxMs = 14000;
+      warpBoost = 12;
+      loadQuestion();
+      advanceTurn();
+    }
+  }, 1500);
+}
+
+function getRankTitle(score) {
+  if (score >= 4500) return '👑 ПОВЕЛИТЕЛЬ СИНГУЛЯРНОСТИ';
+  if (score >= 2800) return '🌟 АДМИРАЛ ОРБИТЫ';
+  if (score >= 1600) return '🚀 КАПИТАН КРЕЙСЕРА';
+  if (score >= 700) return '🛰️ ПИЛОТ-ИСПЫТАТЕЛЬ';
+  return '🧑‍🚀 КАДЕТ СТАНЦИИ';
+}
+
+function finishMission() {
+  clearInterval(state.timerId);
+  warpSpeed = 0.8;
+  switchScreen('resultScreen');
+
+  // Праздничный салют из частиц
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight * 0.35;
+  spawnBurst(cx, cy, ['#00f0ff', '#a855f7', '#fbbf24', '#10b981', '#ffffff'], 55, 10, 0.12);
+  setTimeout(() => spawnBurst(cx - 120, cy + 20, ['#00f0ff', '#fbbf24', '#ffffff'], 35, 8, 0.12), 260);
+  setTimeout(() => spawnBurst(cx + 120, cy + 20, ['#a855f7', '#10b981', '#ffffff'], 35, 8, 0.12), 460);
+
+  const sorted = [...state.players].sort((a, b) => (b.o2 * 10000 + b.score) - (a.o2 * 10000 + a.score));
+  const top = sorted[0];
+
+  if (selectedMode === 'solo') {
+    const prevBest = parseInt(localStorage.getItem('orbita_best_score') || '0', 10);
+    if (top.score > prevBest) {
+      localStorage.setItem('orbita_best_score', String(top.score));
+      document.getElementById('bestScoreVal').textContent = top.score;
+    }
+    document.getElementById('rankBadge').textContent = getRankTitle(top.score);
+    document.getElementById('resultHeading').textContent = `Счёт: ${top.score} очков`;
+    document.getElementById('resultSub').textContent = top.score > prevBest ? '🔥 Новый личный рекорд станции!' : 'Реактор остановлен. Попробуешь побить рекорд?';
+  } else {
+    document.getElementById('rankBadge').textContent = '🏆 ПОБЕДИТЕЛЬ ЭКИПАЖА';
+    document.getElementById('resultHeading').textContent = `${top.name} выжил на орбите!`;
+    document.getElementById('resultSub').textContent = 'Итоговый протокол полёта экипажа';
+  }
+
+  document.getElementById('resultBoard').innerHTML = sorted.map((p, idx) => `
+    <div class="result-row" style="animation-delay: ${idx * 90}ms;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <strong>#${idx + 1}</strong>
+        ${renderAstronaut(p.suit, p.visor, 30)}
+        <span>${p.name}</span>
+      </div>
+      <span style="color:var(--cyan); font-weight:800;">${p.score} очк. ${p.o2 <= 0 ? '💀' : '🚀'}</span>
+    </div>
+  `).join('');
+}
+
+function abortToLobby() {
+  clearInterval(state.timerId);
+  warpSpeed = 1.0;
+  switchScreen('lobbyScreen');
+}
+
+// Инициализация
+initLobby();
+</script>
+</body>
+</html>

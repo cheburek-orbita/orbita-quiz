@@ -1,0 +1,2405 @@
+[
+  {
+    "id": "superheroes",
+    "pack": "games_anime",
+    "category": "Кино и комиксы",
+    "question": "Супергерои вселенных Marvel и DC",
+    "answers": {
+      "Человек-паук": {
+        "rarity": 1,
+        "aliases": [
+          "человек-паук",
+          "спайдермен",
+          "spider-man"
+        ]
+      },
+      "Железный человек": {
+        "rarity": 1,
+        "aliases": [
+          "железный человек",
+          "тони старк",
+          "iron man"
+        ]
+      },
+      "Бэтмен": {
+        "rarity": 1,
+        "aliases": [
+          "бэтмен",
+          "бетмен",
+          "batman"
+        ]
+      },
+      "Супермен": {
+        "rarity": 1,
+        "aliases": [
+          "супермен",
+          "superman"
+        ]
+      },
+      "Тор": {
+        "rarity": 1,
+        "aliases": [
+          "тор",
+          "thor"
+        ]
+      },
+      "Халк": {
+        "rarity": 1,
+        "aliases": [
+          "халк",
+          "hulk"
+        ]
+      },
+      "Капитан Америка": {
+        "rarity": 1,
+        "aliases": [
+          "капитан америка",
+          "кэп"
+        ]
+      },
+      "Дэдпул": {
+        "rarity": 1,
+        "aliases": [
+          "дэдпул",
+          "дедпул",
+          "deadpool"
+        ]
+      },
+      "Росомаха": {
+        "rarity": 1,
+        "aliases": [
+          "росомаха",
+          "логан",
+          "wolverine"
+        ]
+      },
+      "Флэш": {
+        "rarity": 1,
+        "aliases": [
+          "флэш",
+          "флеш",
+          "flash"
+        ]
+      },
+      "Чудо-женщина": {
+        "rarity": 2,
+        "aliases": [
+          "чудо-женщина",
+          "wonder woman"
+        ]
+      },
+      "Доктор Стрэндж": {
+        "rarity": 2,
+        "aliases": [
+          "доктор стрэндж",
+          "доктор стрендж"
+        ]
+      },
+      "Чёрная Вдова": {
+        "rarity": 2,
+        "aliases": [
+          "чёрная вдова"
+        ]
+      },
+      "Аквамен": {
+        "rarity": 2,
+        "aliases": [
+          "аквамен",
+          "aquaman"
+        ]
+      },
+      "Чёрная Пантера": {
+        "rarity": 2,
+        "aliases": [
+          "чёрная пантера"
+        ]
+      },
+      "Зелёный Фонарь": {
+        "rarity": 2,
+        "aliases": [
+          "зелёный фонарь"
+        ]
+      },
+      "Человек-муравей": {
+        "rarity": 2,
+        "aliases": [
+          "человек-муравей"
+        ]
+      },
+      "Соколиный глаз": {
+        "rarity": 2,
+        "aliases": [
+          "соколиный глаз",
+          "хоукай"
+        ]
+      },
+      "Сорвиголова": {
+        "rarity": 3,
+        "aliases": [
+          "сорвиголова",
+          "daredevil"
+        ]
+      },
+      "Призрачный гонщик": {
+        "rarity": 3,
+        "aliases": [
+          "призрачный гонщик"
+        ]
+      },
+      "Лунный рыцарь": {
+        "rarity": 3,
+        "aliases": [
+          "лунный рыцарь"
+        ]
+      },
+      "Константин": {
+        "rarity": 3,
+        "aliases": [
+          "константин",
+          "джон константин"
+        ]
+      }
+    }
+  },
+  {
+    "id": "videogames",
+    "pack": "games_anime",
+    "category": "Видеоигры",
+    "question": "Культовые серии и тайтлы видеоигр",
+    "answers": {
+      "GTA": {
+        "rarity": 1,
+        "aliases": [
+          "gta",
+          "гта",
+          "grand theft auto"
+        ]
+      },
+      "Counter-Strike": {
+        "rarity": 1,
+        "aliases": [
+          "counter-strike",
+          "кс",
+          "контра",
+          "cs",
+          "cs2"
+        ]
+      },
+      "Minecraft": {
+        "rarity": 1,
+        "aliases": [
+          "minecraft",
+          "майнкрафт"
+        ]
+      },
+      "Dota 2": {
+        "rarity": 1,
+        "aliases": [
+          "dota 2",
+          "дота",
+          "дота 2",
+          "dota"
+        ]
+      },
+      "Ведьмак": {
+        "rarity": 1,
+        "aliases": [
+          "ведьмак",
+          "witcher",
+          "the witcher"
+        ]
+      },
+      "FIFA": {
+        "rarity": 1,
+        "aliases": [
+          "fifa",
+          "фифа",
+          "ea fc"
+        ]
+      },
+      "Call of Duty": {
+        "rarity": 1,
+        "aliases": [
+          "call of duty",
+          "колда",
+          "cod"
+        ]
+      },
+      "Assassin's Creed": {
+        "rarity": 2,
+        "aliases": [
+          "assassin's creed",
+          "ассасин",
+          "assassins creed"
+        ]
+      },
+      "Skyrim": {
+        "rarity": 2,
+        "aliases": [
+          "skyrim",
+          "скайрим",
+          "the elder scrolls",
+          "тес"
+        ]
+      },
+      "Resident Evil": {
+        "rarity": 2,
+        "aliases": [
+          "resident evil",
+          "резидент ивел",
+          "обитель зла"
+        ]
+      },
+      "Cyberpunk 2077": {
+        "rarity": 2,
+        "aliases": [
+          "cyberpunk 2077",
+          "киберпанк",
+          "cyberpunk"
+        ]
+      },
+      "Mortal Kombat": {
+        "rarity": 2,
+        "aliases": [
+          "mortal kombat",
+          "мортал комбат",
+          "мк"
+        ]
+      },
+      "Need for Speed": {
+        "rarity": 2,
+        "aliases": [
+          "need for speed",
+          "нфс",
+          "nfs"
+        ]
+      },
+      "S.T.A.L.K.E.R.": {
+        "rarity": 2,
+        "aliases": [
+          "s.t.a.l.k.e.r.",
+          "сталкер",
+          "stalker"
+        ]
+      },
+      "World of Warcraft": {
+        "rarity": 2,
+        "aliases": [
+          "world of warcraft",
+          "вов",
+          "варкрафт",
+          "wow"
+        ]
+      },
+      "The Sims": {
+        "rarity": 2,
+        "aliases": [
+          "the sims",
+          "симс",
+          "sims"
+        ]
+      },
+      "Half-Life": {
+        "rarity": 3,
+        "aliases": [
+          "half-life",
+          "халф лайф"
+        ]
+      },
+      "Fallout": {
+        "rarity": 3,
+        "aliases": [
+          "fallout",
+          "фоллаут"
+        ]
+      },
+      "Red Dead Redemption": {
+        "rarity": 3,
+        "aliases": [
+          "red dead redemption",
+          "рдр",
+          "rdr"
+        ]
+      },
+      "Dark Souls": {
+        "rarity": 3,
+        "aliases": [
+          "dark souls",
+          "дарк соулс"
+        ]
+      },
+      "God of War": {
+        "rarity": 2,
+        "aliases": [
+          "god of war",
+          "год оф вар"
+        ]
+      },
+      "Герои Меча и Магии": {
+        "rarity": 3,
+        "aliases": [
+          "герои меча и магии",
+          "герои 3",
+          "homm"
+        ]
+      }
+    }
+  },
+  {
+    "id": "anime",
+    "pack": "games_anime",
+    "category": "Аниме и анимация",
+    "question": "Известные аниме-сериалы и полнометражки",
+    "answers": {
+      "Наруто": {
+        "rarity": 1,
+        "aliases": [
+          "наруто",
+          "naruto"
+        ]
+      },
+      "Атака титанов": {
+        "rarity": 1,
+        "aliases": [
+          "атака титанов",
+          "attack on titan"
+        ]
+      },
+      "Тетрадь смерти": {
+        "rarity": 1,
+        "aliases": [
+          "тетрадь смерти",
+          "death note"
+        ]
+      },
+      "Ван Пис": {
+        "rarity": 1,
+        "aliases": [
+          "ван пис",
+          "one piece"
+        ]
+      },
+      "Блич": {
+        "rarity": 2,
+        "aliases": [
+          "блич",
+          "bleach"
+        ]
+      },
+      "Клинок, рассекающий демонов": {
+        "rarity": 1,
+        "aliases": [
+          "клинок, рассекающий демонов",
+          "demon slayer",
+          "клинок"
+        ]
+      },
+      "Магическая битва": {
+        "rarity": 1,
+        "aliases": [
+          "магическая битва",
+          "jujutsu kaisen"
+        ]
+      },
+      "Токийский гуль": {
+        "rarity": 1,
+        "aliases": [
+          "токийский гуль",
+          "tokyo ghoul"
+        ]
+      },
+      "Евангелион": {
+        "rarity": 2,
+        "aliases": [
+          "евангелион",
+          "evangelion"
+        ]
+      },
+      "Стальной алхимик": {
+        "rarity": 2,
+        "aliases": [
+          "стальной алхимик",
+          "fullmetal alchemist"
+        ]
+      },
+      "Унесённые призраками": {
+        "rarity": 1,
+        "aliases": [
+          "унесённые призраками"
+        ]
+      },
+      "Ходячий замок": {
+        "rarity": 2,
+        "aliases": [
+          "ходячий замок"
+        ]
+      },
+      "Человек-бензопила": {
+        "rarity": 2,
+        "aliases": [
+          "человек-бензопила",
+          "chainsaw man"
+        ]
+      },
+      "ДжоДжо": {
+        "rarity": 2,
+        "aliases": [
+          "джоджо",
+          "jojo",
+          "невероятные приключения джоджо"
+        ]
+      },
+      "Ванпанчмен": {
+        "rarity": 2,
+        "aliases": [
+          "ванпанчмен",
+          "one punch man"
+        ]
+      },
+      "Покемон": {
+        "rarity": 1,
+        "aliases": [
+          "покемон",
+          "покемоны",
+          "pokemon"
+        ]
+      },
+      "Берсерк": {
+        "rarity": 3,
+        "aliases": [
+          "берсерк",
+          "berserk"
+        ]
+      },
+      "Ковбой Бибоп": {
+        "rarity": 3,
+        "aliases": [
+          "ковбой бибоп",
+          "cowboy bebop"
+        ]
+      },
+      "Код Гиас": {
+        "rarity": 3,
+        "aliases": [
+          "код гиас",
+          "code geass"
+        ]
+      }
+    }
+  },
+  {
+    "id": "game_consoles",
+    "pack": "games_anime",
+    "category": "Игровая индустрия",
+    "question": "Игровые консоли, платформы и культовые студии",
+    "answers": {
+      "PlayStation": {
+        "rarity": 1,
+        "aliases": [
+          "playstation",
+          "плейстейшн",
+          "плойка",
+          "ps5",
+          "ps4",
+          "ps"
+        ]
+      },
+      "Xbox": {
+        "rarity": 1,
+        "aliases": [
+          "xbox",
+          "иксбокс"
+        ]
+      },
+      "Nintendo Switch": {
+        "rarity": 1,
+        "aliases": [
+          "nintendo switch",
+          "nintendo",
+          "switch",
+          "нинтендо",
+          "нинтендо свитч"
+        ]
+      },
+      "Steam": {
+        "rarity": 1,
+        "aliases": [
+          "steam",
+          "стим",
+          "steam deck",
+          "стим дек"
+        ]
+      },
+      "Valve": {
+        "rarity": 1,
+        "aliases": [
+          "valve",
+          "валв"
+        ]
+      },
+      "Rockstar Games": {
+        "rarity": 1,
+        "aliases": [
+          "rockstar games",
+          "rockstar",
+          "рокстар"
+        ]
+      },
+      "Ubisoft": {
+        "rarity": 1,
+        "aliases": [
+          "ubisoft",
+          "юбисофт"
+        ]
+      },
+      "Electronic Arts": {
+        "rarity": 1,
+        "aliases": [
+          "electronic arts",
+          "ea",
+          "еа"
+        ]
+      },
+      "Blizzard": {
+        "rarity": 1,
+        "aliases": [
+          "blizzard",
+          "близзард"
+        ]
+      },
+      "CD Projekt Red": {
+        "rarity": 1,
+        "aliases": [
+          "cd projekt red",
+          "cd projekt",
+          "cdpr",
+          "сд проджект"
+        ]
+      },
+      "Epic Games": {
+        "rarity": 1,
+        "aliases": [
+          "epic games",
+          "эпик геймс"
+        ]
+      },
+      "Sega": {
+        "rarity": 1,
+        "aliases": [
+          "sega",
+          "сега"
+        ]
+      },
+      "Dendy": {
+        "rarity": 1,
+        "aliases": [
+          "dendy",
+          "денди",
+          "nes"
+        ]
+      },
+      "PSP": {
+        "rarity": 2,
+        "aliases": [
+          "psp",
+          "псп",
+          "ps vita"
+        ]
+      },
+      "Game Boy": {
+        "rarity": 2,
+        "aliases": [
+          "game boy",
+          "геймбой"
+        ]
+      },
+      "Bethesda": {
+        "rarity": 2,
+        "aliases": [
+          "bethesda",
+          "беседка",
+          "бетезда"
+        ]
+      },
+      "Capcom": {
+        "rarity": 2,
+        "aliases": [
+          "capcom",
+          "капком"
+        ]
+      },
+      "FromSoftware": {
+        "rarity": 2,
+        "aliases": [
+          "fromsoftware",
+          "фромсофт"
+        ]
+      },
+      "Naughty Dog": {
+        "rarity": 2,
+        "aliases": [
+          "naughty dog",
+          "ноти дог"
+        ]
+      },
+      "Riot Games": {
+        "rarity": 2,
+        "aliases": [
+          "riot games",
+          "riot",
+          "райот"
+        ]
+      },
+      "Mojang": {
+        "rarity": 2,
+        "aliases": [
+          "mojang",
+          "моджанг"
+        ]
+      },
+      "Atari": {
+        "rarity": 3,
+        "aliases": [
+          "atari",
+          "атари"
+        ]
+      },
+      "Konami": {
+        "rarity": 3,
+        "aliases": [
+          "konami",
+          "конами"
+        ]
+      },
+      "Square Enix": {
+        "rarity": 3,
+        "aliases": [
+          "square enix",
+          "сквер эникс"
+        ]
+      },
+      "Larian Studios": {
+        "rarity": 3,
+        "aliases": [
+          "larian studios",
+          "larian",
+          "лариан"
+        ]
+      }
+    }
+  },
+  {
+    "id": "game_characters",
+    "pack": "games_anime",
+    "category": "Персонажи игр",
+    "question": "Узнаваемые персонажи видеоигр",
+    "answers": {
+      "Марио": {
+        "rarity": 1,
+        "aliases": [
+          "марио",
+          "mario"
+        ]
+      },
+      "Соник": {
+        "rarity": 1,
+        "aliases": [
+          "соник",
+          "sonic"
+        ]
+      },
+      "Пикачу": {
+        "rarity": 1,
+        "aliases": [
+          "пикачу",
+          "pikachu"
+        ]
+      },
+      "Стив": {
+        "rarity": 1,
+        "aliases": [
+          "стив",
+          "steve"
+        ]
+      },
+      "Геральт из Ривии": {
+        "rarity": 1,
+        "aliases": [
+          "геральт из ривии",
+          "геральт",
+          "ведьмак"
+        ]
+      },
+      "Лара Крофт": {
+        "rarity": 1,
+        "aliases": [
+          "лара крофт",
+          "lara croft"
+        ]
+      },
+      "Кратос": {
+        "rarity": 1,
+        "aliases": [
+          "кратос",
+          "kratos"
+        ]
+      },
+      "Си-Джей": {
+        "rarity": 1,
+        "aliases": [
+          "си-джей",
+          "cj",
+          "карл джонсон"
+        ]
+      },
+      "Скорпион": {
+        "rarity": 1,
+        "aliases": [
+          "скорпион",
+          "scorpion"
+        ]
+      },
+      "Саб-Зиро": {
+        "rarity": 1,
+        "aliases": [
+          "саб-зиро",
+          "sub-zero"
+        ]
+      },
+      "Пакман": {
+        "rarity": 1,
+        "aliases": [
+          "пакман",
+          "pac-man",
+          "pacman"
+        ]
+      },
+      "Пудж": {
+        "rarity": 1,
+        "aliases": [
+          "пудж",
+          "pudge"
+        ]
+      },
+      "Мастер Чиф": {
+        "rarity": 2,
+        "aliases": [
+          "мастер чиф",
+          "master chief"
+        ]
+      },
+      "Гордон Фримен": {
+        "rarity": 2,
+        "aliases": [
+          "гордон фримен",
+          "фримен"
+        ]
+      },
+      "Эцио Аудиторе": {
+        "rarity": 2,
+        "aliases": [
+          "эцио аудиторе",
+          "эцио"
+        ]
+      },
+      "Артур Морган": {
+        "rarity": 2,
+        "aliases": [
+          "артур морган",
+          "arthur morgan"
+        ]
+      },
+      "Леон Кеннеди": {
+        "rarity": 2,
+        "aliases": [
+          "леон кеннеди",
+          "леон"
+        ]
+      },
+      "Думгай": {
+        "rarity": 2,
+        "aliases": [
+          "думгай",
+          "палач рока",
+          "doomguy"
+        ]
+      },
+      "Тревор Филипс": {
+        "rarity": 2,
+        "aliases": [
+          "тревор филипс",
+          "тревор"
+        ]
+      },
+      "Джонни Сильверхенд": {
+        "rarity": 2,
+        "aliases": [
+          "джонни сильверхенд",
+          "сильверхенд"
+        ]
+      },
+      "Принц Персии": {
+        "rarity": 2,
+        "aliases": [
+          "принц персии"
+        ]
+      },
+      "Агент 47": {
+        "rarity": 2,
+        "aliases": [
+          "агент 47",
+          "хитман",
+          "hitman"
+        ]
+      },
+      "Солид Снейк": {
+        "rarity": 3,
+        "aliases": [
+          "солид снейк",
+          "снейк",
+          "solid snake"
+        ]
+      },
+      "Линк": {
+        "rarity": 3,
+        "aliases": [
+          "линк",
+          "link",
+          "зельда"
+        ]
+      },
+      "Данте": {
+        "rarity": 3,
+        "aliases": [
+          "данте",
+          "dante"
+        ]
+      },
+      "Меченый": {
+        "rarity": 3,
+        "aliases": [
+          "меченый",
+          "стрелок"
+        ]
+      }
+    }
+  },
+  {
+    "id": "board_games",
+    "pack": "games_anime",
+    "category": "Настолки и карты",
+    "question": "Популярные настольные и карточные игры",
+    "answers": {
+      "Монополия": {
+        "rarity": 1,
+        "aliases": [
+          "монополия",
+          "monopoly"
+        ]
+      },
+      "Шахматы": {
+        "rarity": 1,
+        "aliases": [
+          "шахматы"
+        ]
+      },
+      "Шашки": {
+        "rarity": 1,
+        "aliases": [
+          "шашки"
+        ]
+      },
+      "Нарды": {
+        "rarity": 1,
+        "aliases": [
+          "нарды"
+        ]
+      },
+      "Уно": {
+        "rarity": 1,
+        "aliases": [
+          "уно",
+          "uno"
+        ]
+      },
+      "Мафия": {
+        "rarity": 1,
+        "aliases": [
+          "мафия"
+        ]
+      },
+      "Дурак": {
+        "rarity": 1,
+        "aliases": [
+          "дурак",
+          "подбивной дурак",
+          "переводной дурак"
+        ]
+      },
+      "Покер": {
+        "rarity": 1,
+        "aliases": [
+          "покер",
+          "poker"
+        ]
+      },
+      "Домино": {
+        "rarity": 1,
+        "aliases": [
+          "домино"
+        ]
+      },
+      "Лото": {
+        "rarity": 1,
+        "aliases": [
+          "лото",
+          "русское лото"
+        ]
+      },
+      "Дженга": {
+        "rarity": 1,
+        "aliases": [
+          "дженга",
+          "jenga"
+        ]
+      },
+      "Алиас": {
+        "rarity": 1,
+        "aliases": [
+          "алиас",
+          "alias",
+          "скажи иначе"
+        ]
+      },
+      "Имаджинариум": {
+        "rarity": 1,
+        "aliases": [
+          "имаджинариум"
+        ]
+      },
+      "Манчкин": {
+        "rarity": 2,
+        "aliases": [
+          "манчкин",
+          "munchkin"
+        ]
+      },
+      "Бункер": {
+        "rarity": 2,
+        "aliases": [
+          "бункер"
+        ]
+      },
+      "Крокодил": {
+        "rarity": 1,
+        "aliases": [
+          "крокодил"
+        ]
+      },
+      "Скрабл": {
+        "rarity": 2,
+        "aliases": [
+          "скрабл",
+          "эрудит",
+          "scrabble"
+        ]
+      },
+      "Блэкджек": {
+        "rarity": 2,
+        "aliases": [
+          "блэкджек",
+          "21",
+          "очко",
+          "blackjack"
+        ]
+      },
+      "Морской бой": {
+        "rarity": 1,
+        "aliases": [
+          "морской бой"
+        ]
+      },
+      "Каркассон": {
+        "rarity": 2,
+        "aliases": [
+          "каркассон",
+          "carcassonne"
+        ]
+      },
+      "Колонизаторы": {
+        "rarity": 2,
+        "aliases": [
+          "колонизаторы",
+          "катан",
+          "catan"
+        ]
+      },
+      "Кодовые имена": {
+        "rarity": 2,
+        "aliases": [
+          "кодовые имена",
+          "codenames"
+        ]
+      },
+      "Dungeons & Dragons": {
+        "rarity": 2,
+        "aliases": [
+          "dungeons & dragons",
+          "днд",
+          "dnd",
+          "d&d",
+          "подземелья и драконы"
+        ]
+      },
+      "Бэнг!": {
+        "rarity": 3,
+        "aliases": [
+          "бэнг!",
+          "bang"
+        ]
+      },
+      "Взрывные котята": {
+        "rarity": 3,
+        "aliases": [
+          "взрывные котята"
+        ]
+      },
+      "Диксит": {
+        "rarity": 3,
+        "aliases": [
+          "диксит",
+          "dixit"
+        ]
+      },
+      "Преферанс": {
+        "rarity": 3,
+        "aliases": [
+          "преферанс"
+        ]
+      }
+    }
+  },
+  {
+    "id": "dota_heroes",
+    "pack": "games_anime",
+    "category": "Dota 2",
+    "question": "Популярные герои Dota 2",
+    "answers": {
+      "Pudge": {
+        "rarity": 1,
+        "aliases": [
+          "pudge",
+          "пудж",
+          "падж"
+        ]
+      },
+      "Invoker": {
+        "rarity": 1,
+        "aliases": [
+          "invoker",
+          "инвокер"
+        ]
+      },
+      "Shadow Fiend": {
+        "rarity": 1,
+        "aliases": [
+          "shadow fiend",
+          "сф",
+          "шэдоу финд"
+        ]
+      },
+      "Phantom Assassin": {
+        "rarity": 1,
+        "aliases": [
+          "phantom assassin",
+          "мортра",
+          "па",
+          "фантомка"
+        ]
+      },
+      "Juggernaut": {
+        "rarity": 1,
+        "aliases": [
+          "juggernaut",
+          "джаггернаут",
+          "джага"
+        ]
+      },
+      "Anti-Mage": {
+        "rarity": 1,
+        "aliases": [
+          "anti-mage",
+          "антимаг",
+          "ам",
+          "antimage"
+        ]
+      },
+      "Sniper": {
+        "rarity": 1,
+        "aliases": [
+          "sniper",
+          "снайпер"
+        ]
+      },
+      "Zeus": {
+        "rarity": 1,
+        "aliases": [
+          "zeus",
+          "зевс"
+        ]
+      },
+      "Axe": {
+        "rarity": 1,
+        "aliases": [
+          "axe",
+          "акс"
+        ]
+      },
+      "Lina": {
+        "rarity": 1,
+        "aliases": [
+          "lina",
+          "лина"
+        ]
+      },
+      "Crystal Maiden": {
+        "rarity": 1,
+        "aliases": [
+          "crystal maiden",
+          "цмка",
+          "цм"
+        ]
+      },
+      "Rubick": {
+        "rarity": 1,
+        "aliases": [
+          "rubick",
+          "рубик"
+        ]
+      },
+      "Sven": {
+        "rarity": 1,
+        "aliases": [
+          "sven",
+          "свен"
+        ]
+      },
+      "Lion": {
+        "rarity": 1,
+        "aliases": [
+          "lion",
+          "лион"
+        ]
+      },
+      "Techies": {
+        "rarity": 1,
+        "aliases": [
+          "techies",
+          "минер",
+          "течис"
+        ]
+      },
+      "Riki": {
+        "rarity": 1,
+        "aliases": [
+          "riki",
+          "рики"
+        ]
+      },
+      "Drow Ranger": {
+        "rarity": 1,
+        "aliases": [
+          "drow ranger",
+          "тракса",
+          "дровка"
+        ]
+      },
+      "Tinker": {
+        "rarity": 2,
+        "aliases": [
+          "tinker",
+          "тинкер"
+        ]
+      },
+      "Meepo": {
+        "rarity": 2,
+        "aliases": [
+          "meepo",
+          "мипо"
+        ]
+      },
+      "Slark": {
+        "rarity": 2,
+        "aliases": [
+          "slark",
+          "сларк"
+        ]
+      },
+      "Faceless Void": {
+        "rarity": 2,
+        "aliases": [
+          "faceless void",
+          "войд"
+        ]
+      },
+      "Storm Spirit": {
+        "rarity": 2,
+        "aliases": [
+          "storm spirit",
+          "шторм"
+        ]
+      },
+      "Earthshaker": {
+        "rarity": 2,
+        "aliases": [
+          "earthshaker",
+          "шейкер"
+        ]
+      },
+      "Spirit Breaker": {
+        "rarity": 2,
+        "aliases": [
+          "spirit breaker",
+          "бара",
+          "баратрум"
+        ]
+      },
+      "Witch Doctor": {
+        "rarity": 2,
+        "aliases": [
+          "witch doctor",
+          "вд",
+          "вич доктор"
+        ]
+      },
+      "Bristleback": {
+        "rarity": 2,
+        "aliases": [
+          "bristleback",
+          "бристлбек",
+          "брист"
+        ]
+      },
+      "Tidehunter": {
+        "rarity": 2,
+        "aliases": [
+          "tidehunter",
+          "тайд",
+          "тайдхантер"
+        ]
+      },
+      "Ember Spirit": {
+        "rarity": 2,
+        "aliases": [
+          "ember spirit",
+          "эмбер"
+        ]
+      },
+      "Morphling": {
+        "rarity": 3,
+        "aliases": [
+          "morphling",
+          "морф",
+          "морфлинг"
+        ]
+      },
+      "Arc Warden": {
+        "rarity": 3,
+        "aliases": [
+          "arc warden",
+          "арк варден",
+          "арк"
+        ]
+      },
+      "Visage": {
+        "rarity": 3,
+        "aliases": [
+          "visage",
+          "визаж"
+        ]
+      },
+      "Chen": {
+        "rarity": 3,
+        "aliases": [
+          "chen",
+          "чен"
+        ]
+      }
+    }
+  },
+  {
+    "id": "cs_maps_weapons",
+    "pack": "games_anime",
+    "category": "Counter-Strike",
+    "question": "Легендарные карты и оружие из Counter-Strike",
+    "answers": {
+      "Dust 2": {
+        "rarity": 1,
+        "aliases": [
+          "dust 2",
+          "даст",
+          "даст 2",
+          "dust2"
+        ]
+      },
+      "Mirage": {
+        "rarity": 1,
+        "aliases": [
+          "mirage",
+          "мираж"
+        ]
+      },
+      "Inferno": {
+        "rarity": 1,
+        "aliases": [
+          "inferno",
+          "инферно"
+        ]
+      },
+      "Nuke": {
+        "rarity": 1,
+        "aliases": [
+          "nuke",
+          "нюк"
+        ]
+      },
+      "Overpass": {
+        "rarity": 1,
+        "aliases": [
+          "overpass",
+          "оверпасс",
+          "оверпас"
+        ]
+      },
+      "Train": {
+        "rarity": 1,
+        "aliases": [
+          "train",
+          "трейн"
+        ]
+      },
+      "Vertigo": {
+        "rarity": 2,
+        "aliases": [
+          "vertigo",
+          "вертиго"
+        ]
+      },
+      "Ancient": {
+        "rarity": 2,
+        "aliases": [
+          "ancient",
+          "эншент",
+          "ансиент"
+        ]
+      },
+      "Anubis": {
+        "rarity": 2,
+        "aliases": [
+          "anubis",
+          "анубис"
+        ]
+      },
+      "Cache": {
+        "rarity": 2,
+        "aliases": [
+          "cache",
+          "кэш",
+          "кеш"
+        ]
+      },
+      "Cobblestone": {
+        "rarity": 2,
+        "aliases": [
+          "cobblestone",
+          "коблстоун",
+          "кобл"
+        ]
+      },
+      "Office": {
+        "rarity": 2,
+        "aliases": [
+          "office",
+          "офис"
+        ]
+      },
+      "AK-47": {
+        "rarity": 1,
+        "aliases": [
+          "ak-47",
+          "ак 47",
+          "калаш",
+          "ak47"
+        ]
+      },
+      "AWP": {
+        "rarity": 1,
+        "aliases": [
+          "awp",
+          "авп",
+          "авик"
+        ]
+      },
+      "M4A4": {
+        "rarity": 1,
+        "aliases": [
+          "m4a4",
+          "м4а4",
+          "эмка",
+          "m4a1-s",
+          "м4а1"
+        ]
+      },
+      "Desert Eagle": {
+        "rarity": 1,
+        "aliases": [
+          "desert eagle",
+          "дигл",
+          "deagle"
+        ]
+      },
+      "USP-S": {
+        "rarity": 1,
+        "aliases": [
+          "usp-s",
+          "юсп",
+          "usp"
+        ]
+      },
+      "Glock-18": {
+        "rarity": 1,
+        "aliases": [
+          "glock-18",
+          "глок",
+          "glock"
+        ]
+      },
+      "P90": {
+        "rarity": 1,
+        "aliases": [
+          "p90",
+          "п90",
+          "петух"
+        ]
+      },
+      "SSG 08": {
+        "rarity": 2,
+        "aliases": [
+          "ssg 08",
+          "муха",
+          "скаут",
+          "ssg08"
+        ]
+      },
+      "FAMAS": {
+        "rarity": 2,
+        "aliases": [
+          "famas",
+          "фамас"
+        ]
+      },
+      "Galil AR": {
+        "rarity": 2,
+        "aliases": [
+          "galil ar",
+          "галил",
+          "galil"
+        ]
+      },
+      "P250": {
+        "rarity": 2,
+        "aliases": [
+          "p250",
+          "п250"
+        ]
+      },
+      "Five-SeveN": {
+        "rarity": 3,
+        "aliases": [
+          "five-seven",
+          "файв севен"
+        ]
+      },
+      "Negev": {
+        "rarity": 2,
+        "aliases": [
+          "negev",
+          "негев"
+        ]
+      },
+      "Mansion": {
+        "rarity": 3,
+        "aliases": [
+          "mansion",
+          "мэншн",
+          "cs_mansion"
+        ]
+      },
+      "Assault": {
+        "rarity": 3,
+        "aliases": [
+          "assault",
+          "ассаулт"
+        ]
+      },
+      "Italy": {
+        "rarity": 2,
+        "aliases": [
+          "italy",
+          "италия"
+        ]
+      }
+    }
+  },
+  {
+    "id": "minecraft_mobs",
+    "pack": "games_anime",
+    "category": "Minecraft",
+    "question": "Мобы, существа и боссы из Minecraft",
+    "answers": {
+      "Крипер": {
+        "rarity": 1,
+        "aliases": [
+          "крипер",
+          "creeper"
+        ]
+      },
+      "Зомби": {
+        "rarity": 1,
+        "aliases": [
+          "зомби",
+          "zombie"
+        ]
+      },
+      "Скелет": {
+        "rarity": 1,
+        "aliases": [
+          "скелет",
+          "skeleton"
+        ]
+      },
+      "Эндермен": {
+        "rarity": 1,
+        "aliases": [
+          "эндермен",
+          "странник края",
+          "enderman"
+        ]
+      },
+      "Паук": {
+        "rarity": 1,
+        "aliases": [
+          "паук",
+          "spider"
+        ]
+      },
+      "Дракон Края": {
+        "rarity": 1,
+        "aliases": [
+          "дракон края",
+          "дракон",
+          "эндер дракон",
+          "ender dragon"
+        ]
+      },
+      "Визер": {
+        "rarity": 1,
+        "aliases": [
+          "визер",
+          "иссушитель",
+          "wither"
+        ]
+      },
+      "Свинья": {
+        "rarity": 1,
+        "aliases": [
+          "свинья"
+        ]
+      },
+      "Корова": {
+        "rarity": 1,
+        "aliases": [
+          "корова"
+        ]
+      },
+      "Овца": {
+        "rarity": 1,
+        "aliases": [
+          "овца"
+        ]
+      },
+      "Курица": {
+        "rarity": 1,
+        "aliases": [
+          "курица"
+        ]
+      },
+      "Житель": {
+        "rarity": 1,
+        "aliases": [
+          "житель",
+          "деревенский житель",
+          "villager"
+        ]
+      },
+      "Железный голем": {
+        "rarity": 1,
+        "aliases": [
+          "железный голем",
+          "голем"
+        ]
+      },
+      "Слизень": {
+        "rarity": 1,
+        "aliases": [
+          "слизень",
+          "слайм",
+          "slime"
+        ]
+      },
+      "Гаст": {
+        "rarity": 1,
+        "aliases": [
+          "гаст",
+          "ghast"
+        ]
+      },
+      "Ифрит": {
+        "rarity": 2,
+        "aliases": [
+          "ифрит",
+          "блейз",
+          "blaze"
+        ]
+      },
+      "Ведьма": {
+        "rarity": 1,
+        "aliases": [
+          "ведьма",
+          "witch"
+        ]
+      },
+      "Варден": {
+        "rarity": 1,
+        "aliases": [
+          "варден",
+          "хранитель",
+          "warden"
+        ]
+      },
+      "Пиглин": {
+        "rarity": 2,
+        "aliases": [
+          "пиглин",
+          "свинозомби",
+          "piglin"
+        ]
+      },
+      "Утопленник": {
+        "rarity": 2,
+        "aliases": [
+          "утопленник",
+          "drowned"
+        ]
+      },
+      "Фантом": {
+        "rarity": 2,
+        "aliases": [
+          "фантом",
+          "phantom"
+        ]
+      },
+      "Аксолотль": {
+        "rarity": 2,
+        "aliases": [
+          "аксолотль",
+          "axolotl"
+        ]
+      },
+      "Разбойник": {
+        "rarity": 2,
+        "aliases": [
+          "разбойник",
+          "мародер",
+          "pillager"
+        ]
+      },
+      "Страж": {
+        "rarity": 2,
+        "aliases": [
+          "страж",
+          "древний страж",
+          "guardian"
+        ]
+      },
+      "Шалкер": {
+        "rarity": 2,
+        "aliases": [
+          "шалкер",
+          "shulker"
+        ]
+      },
+      "Чешуйница": {
+        "rarity": 3,
+        "aliases": [
+          "чешуйница",
+          "silverfish"
+        ]
+      },
+      "Снеговик": {
+        "rarity": 2,
+        "aliases": [
+          "снеговик",
+          "снежный голем"
+        ]
+      },
+      "Лавовый куб": {
+        "rarity": 3,
+        "aliases": [
+          "лавовый куб",
+          "магма куб"
+        ]
+      },
+      "Бриз": {
+        "rarity": 3,
+        "aliases": [
+          "бриз",
+          "вихрь",
+          "breeze"
+        ]
+      }
+    }
+  },
+  {
+    "id": "anime_characters",
+    "pack": "games_anime",
+    "category": "Персонажи аниме",
+    "question": "Культовые персонажи аниме",
+    "answers": {
+      "Наруто Узумаки": {
+        "rarity": 1,
+        "aliases": [
+          "наруто узумаки",
+          "наруто"
+        ]
+      },
+      "Саске Учиха": {
+        "rarity": 1,
+        "aliases": [
+          "саске учиха",
+          "саске"
+        ]
+      },
+      "Итачи Учиха": {
+        "rarity": 1,
+        "aliases": [
+          "итачи учиха",
+          "итачи"
+        ]
+      },
+      "Какаши Хатаке": {
+        "rarity": 1,
+        "aliases": [
+          "какаши хатаке",
+          "какаши"
+        ]
+      },
+      "Эрен Йегер": {
+        "rarity": 1,
+        "aliases": [
+          "эрен йегер",
+          "эрен",
+          "эрен егер"
+        ]
+      },
+      "Леви Аккерман": {
+        "rarity": 1,
+        "aliases": [
+          "леви аккерман",
+          "леви",
+          "капитан леви"
+        ]
+      },
+      "Микаса Аккерман": {
+        "rarity": 1,
+        "aliases": [
+          "микаса аккерман",
+          "микаса"
+        ]
+      },
+      "Лайт Ягами": {
+        "rarity": 1,
+        "aliases": [
+          "лайт ягами",
+          "лайт",
+          "кира"
+        ]
+      },
+      "L": {
+        "rarity": 1,
+        "aliases": [
+          "l",
+          "эл",
+          "л"
+        ]
+      },
+      "Рюк": {
+        "rarity": 1,
+        "aliases": [
+          "рюк"
+        ]
+      },
+      "Луффи": {
+        "rarity": 1,
+        "aliases": [
+          "луффи",
+          "манки д луффи"
+        ]
+      },
+      "Зоро": {
+        "rarity": 1,
+        "aliases": [
+          "зоро",
+          "ророноа зоро"
+        ]
+      },
+      "Годжо Сатору": {
+        "rarity": 1,
+        "aliases": [
+          "годжо сатору",
+          "годжо",
+          "сатору годжо"
+        ]
+      },
+      "Сукуна": {
+        "rarity": 1,
+        "aliases": [
+          "сукуна",
+          "рёмен сукуна"
+        ]
+      },
+      "Танджиро Камадо": {
+        "rarity": 1,
+        "aliases": [
+          "танджиро камадо",
+          "танджиро",
+          "тандзиро"
+        ]
+      },
+      "Незуко": {
+        "rarity": 2,
+        "aliases": [
+          "незуко",
+          "нэдзуко"
+        ]
+      },
+      "Кен Канеки": {
+        "rarity": 1,
+        "aliases": [
+          "кен канеки",
+          "канеки",
+          "канеки кен"
+        ]
+      },
+      "Сайтама": {
+        "rarity": 1,
+        "aliases": [
+          "сайтама"
+        ]
+      },
+      "Гоку": {
+        "rarity": 1,
+        "aliases": [
+          "гоку",
+          "сон гоку"
+        ]
+      },
+      "Пикачу": {
+        "rarity": 1,
+        "aliases": [
+          "пикачу"
+        ]
+      },
+      "Ичиго Куросаки": {
+        "rarity": 2,
+        "aliases": [
+          "ичиго куросаки",
+          "ичиго"
+        ]
+      },
+      "Дио Брандо": {
+        "rarity": 2,
+        "aliases": [
+          "дио брандо",
+          "дио"
+        ]
+      },
+      "Джотаро Куджо": {
+        "rarity": 2,
+        "aliases": [
+          "джотаро куджо",
+          "джотаро"
+        ]
+      },
+      "Дэнджи": {
+        "rarity": 2,
+        "aliases": [
+          "дэнджи",
+          "денджи",
+          "дензи"
+        ]
+      },
+      "Макима": {
+        "rarity": 2,
+        "aliases": [
+          "макима"
+        ]
+      },
+      "Синдзи Икари": {
+        "rarity": 2,
+        "aliases": [
+          "синдзи икари",
+          "синдзи"
+        ]
+      },
+      "Аска Лэнгли": {
+        "rarity": 2,
+        "aliases": [
+          "аска лэнгли",
+          "аска"
+        ]
+      },
+      "Гатс": {
+        "rarity": 2,
+        "aliases": [
+          "гатс",
+          "guts"
+        ]
+      },
+      "Спайк Шпигель": {
+        "rarity": 3,
+        "aliases": [
+          "спайк шпигель",
+          "спайк"
+        ]
+      },
+      "Лелуш Ламперуж": {
+        "rarity": 3,
+        "aliases": [
+          "лелуш ламперуж",
+          "лелуш"
+        ]
+      },
+      "Эдвард Элрик": {
+        "rarity": 3,
+        "aliases": [
+          "эдвард элрик",
+          "элрик"
+        ]
+      }
+    }
+  },
+  {
+    "id": "comics_villains",
+    "pack": "games_anime",
+    "category": "Комиксы Marvel и DC",
+    "question": "Суперзлодеи вселенных Marvel и DC",
+    "answers": {
+      "Джокер": {
+        "rarity": 1,
+        "aliases": [
+          "джокер",
+          "joker"
+        ]
+      },
+      "Танос": {
+        "rarity": 1,
+        "aliases": [
+          "танос",
+          "thanos"
+        ]
+      },
+      "Локи": {
+        "rarity": 1,
+        "aliases": [
+          "локи",
+          "loki"
+        ]
+      },
+      "Веном": {
+        "rarity": 1,
+        "aliases": [
+          "веном",
+          "venom"
+        ]
+      },
+      "Зелёный Гоблин": {
+        "rarity": 1,
+        "aliases": [
+          "зелёный гоблин",
+          "норма осборн"
+        ]
+      },
+      "Доктор Осьминог": {
+        "rarity": 1,
+        "aliases": [
+          "доктор осьминог",
+          "док ок"
+        ]
+      },
+      "Харли Квинн": {
+        "rarity": 1,
+        "aliases": [
+          "харли квинн",
+          "харли квин"
+        ]
+      },
+      "Магнето": {
+        "rarity": 1,
+        "aliases": [
+          "магнето",
+          "magneto"
+        ]
+      },
+      "Лекс Лютор": {
+        "rarity": 1,
+        "aliases": [
+          "лекс лютор",
+          "лютор"
+        ]
+      },
+      "Бэйн": {
+        "rarity": 1,
+        "aliases": [
+          "бэйн",
+          "бейн",
+          "bane"
+        ]
+      },
+      "Пингвин": {
+        "rarity": 1,
+        "aliases": [
+          "пингвин"
+        ]
+      },
+      "Загадочник": {
+        "rarity": 1,
+        "aliases": [
+          "загадочник",
+          "ридли"
+        ]
+      },
+      "Двуликий": {
+        "rarity": 2,
+        "aliases": [
+          "двуликий",
+          "харви дент"
+        ]
+      },
+      "Альтрон": {
+        "rarity": 1,
+        "aliases": [
+          "альтрон",
+          "ultron"
+        ]
+      },
+      "Доктор Дум": {
+        "rarity": 2,
+        "aliases": [
+          "доктор дум",
+          "дум"
+        ]
+      },
+      "Красный Череп": {
+        "rarity": 2,
+        "aliases": [
+          "красный череп"
+        ]
+      },
+      "Карнаж": {
+        "rarity": 2,
+        "aliases": [
+          "карнаж",
+          "carnage"
+        ]
+      },
+      "Мистерио": {
+        "rarity": 2,
+        "aliases": [
+          "мистерио"
+        ]
+      },
+      "Песочный человек": {
+        "rarity": 2,
+        "aliases": [
+          "песочный человек"
+        ]
+      },
+      "Электро": {
+        "rarity": 2,
+        "aliases": [
+          "электро"
+        ]
+      },
+      "Ядовитый Плющ": {
+        "rarity": 2,
+        "aliases": [
+          "ядовитый плющ"
+        ]
+      },
+      "Пугало": {
+        "rarity": 2,
+        "aliases": [
+          "пугало"
+        ]
+      },
+      "Дарксайд": {
+        "rarity": 3,
+        "aliases": [
+          "дарксайд",
+          "darkseid"
+        ]
+      },
+      "Галактус": {
+        "rarity": 3,
+        "aliases": [
+          "галактус",
+          "galactus"
+        ]
+      },
+      "Кингпин": {
+        "rarity": 3,
+        "aliases": [
+          "кингпин",
+          "уилсон фиск"
+        ]
+      },
+      "Дэдшот": {
+        "rarity": 3,
+        "aliases": [
+          "дэдшот",
+          "дедшот"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mobile_games",
+    "pack": "games_anime",
+    "category": "Мобильный гейминг",
+    "question": "Популярные мобильные игры всех времён",
+    "answers": {
+      "Brawl Stars": {
+        "rarity": 1,
+        "aliases": [
+          "brawl stars",
+          "бравл старс",
+          "бравл"
+        ]
+      },
+      "Clash Royale": {
+        "rarity": 1,
+        "aliases": [
+          "clash royale",
+          "клеш рояль",
+          "клэш рояль"
+        ]
+      },
+      "Clash of Clans": {
+        "rarity": 1,
+        "aliases": [
+          "clash of clans",
+          "клеш оф кленс"
+        ]
+      },
+      "Angry Birds": {
+        "rarity": 1,
+        "aliases": [
+          "angry birds",
+          "энгри бердс"
+        ]
+      },
+      "Subway Surfers": {
+        "rarity": 1,
+        "aliases": [
+          "subway surfers",
+          "сабвей серф",
+          "сабвей серферс"
+        ]
+      },
+      "PUBG Mobile": {
+        "rarity": 1,
+        "aliases": [
+          "pubg mobile",
+          "пабг",
+          "пабг мобайл",
+          "pubg"
+        ]
+      },
+      "Genshin Impact": {
+        "rarity": 1,
+        "aliases": [
+          "genshin impact",
+          "геншин",
+          "геншин импакт",
+          "genshin"
+        ]
+      },
+      "Among Us": {
+        "rarity": 1,
+        "aliases": [
+          "among us",
+          "амонг ас"
+        ]
+      },
+      "Standoff 2": {
+        "rarity": 1,
+        "aliases": [
+          "standoff 2",
+          "стандофф",
+          "стандофф 2"
+        ]
+      },
+      "Roblox": {
+        "rarity": 1,
+        "aliases": [
+          "roblox",
+          "роблокс"
+        ]
+      },
+      "Fruit Ninja": {
+        "rarity": 1,
+        "aliases": [
+          "fruit ninja",
+          "фрут ниндзя"
+        ]
+      },
+      "Cut the Rope": {
+        "rarity": 1,
+        "aliases": [
+          "cut the rope",
+          "кат зе роуп",
+          "ам ням"
+        ]
+      },
+      "Plants vs. Zombies": {
+        "rarity": 1,
+        "aliases": [
+          "plants vs. zombies",
+          "растения против зомби",
+          "pvz"
+        ]
+      },
+      "Geometry Dash": {
+        "rarity": 1,
+        "aliases": [
+          "geometry dash",
+          "геометри дэш"
+        ]
+      },
+      "Shadow Fight": {
+        "rarity": 1,
+        "aliases": [
+          "shadow fight",
+          "шадоу файт",
+          "бой с тенью"
+        ]
+      },
+      "Talking Tom": {
+        "rarity": 1,
+        "aliases": [
+          "talking tom",
+          "говорящий том",
+          "мой говорящий том"
+        ]
+      },
+      "Temple Run": {
+        "rarity": 2,
+        "aliases": [
+          "temple run",
+          "темпл ран"
+        ]
+      },
+      "Hill Climb Racing": {
+        "rarity": 2,
+        "aliases": [
+          "hill climb racing",
+          "хилл климб"
+        ]
+      },
+      "Pokémon GO": {
+        "rarity": 1,
+        "aliases": [
+          "pokémon go",
+          "покемон го",
+          "pokemon go"
+        ]
+      },
+      "Mobile Legends": {
+        "rarity": 2,
+        "aliases": [
+          "mobile legends",
+          "мобайл легендс",
+          "mlbb"
+        ]
+      },
+      "Candy Crush": {
+        "rarity": 2,
+        "aliases": [
+          "candy crush",
+          "кэнди краш"
+        ]
+      },
+      "Plague Inc.": {
+        "rarity": 2,
+        "aliases": [
+          "plague inc.",
+          "плаг инк"
+        ]
+      },
+      "Jetpack Joyride": {
+        "rarity": 2,
+        "aliases": [
+          "jetpack joyride",
+          "джетпак джойрайд"
+        ]
+      },
+      "2048": {
+        "rarity": 2,
+        "aliases": [
+          "2048"
+        ]
+      },
+      "Змейка": {
+        "rarity": 1,
+        "aliases": [
+          "змейка",
+          "snake"
+        ]
+      },
+      "Honkai: Star Rail": {
+        "rarity": 2,
+        "aliases": [
+          "honkai: star rail",
+          "хонкай",
+          "honkai",
+          "star rail"
+        ]
+      },
+      "Doodle Jump": {
+        "rarity": 2,
+        "aliases": [
+          "doodle jump",
+          "дудл джамп"
+        ]
+      },
+      "Soul Knight": {
+        "rarity": 3,
+        "aliases": [
+          "soul knight",
+          "соул найт"
+        ]
+      }
+    }
+  }
+]
