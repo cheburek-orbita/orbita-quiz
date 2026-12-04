@@ -1,0 +1,122 @@
+{
+  "version": "3.1",
+  "totalTopics": 143,
+  "totalAnswers": 3880,
+  "packs": [
+    {
+      "id": "memes",
+      "title": "Мемы (мировые и СНГ)",
+      "icon": "🐸",
+      "file": "memes.json",
+      "files": [
+        "memes.json"
+      ],
+      "topicsCount": 12,
+      "answersCount": 412
+    },
+    {
+      "id": "cinema",
+      "title": "Кино и сериалы",
+      "icon": "🎬",
+      "file": "cinema.json",
+      "files": [
+        "cinema.json",
+        "cinema_addon_1.json"
+      ],
+      "topicsCount": 17,
+      "answersCount": 449
+    },
+    {
+      "id": "music",
+      "title": "Музыка",
+      "icon": "🎵",
+      "file": "music.json",
+      "files": [
+        "music.json",
+        "music_addon_1.json"
+      ],
+      "topicsCount": 15,
+      "answersCount": 391
+    },
+    {
+      "id": "games_anime",
+      "title": "Игры, аниме и комиксы",
+      "icon": "🎮",
+      "file": "games_anime.json",
+      "files": [
+        "games_anime.json",
+        "games_anime_addon_1.json"
+      ],
+      "topicsCount": 15,
+      "answersCount": 415
+    },
+    {
+      "id": "food",
+      "title": "Еда и напитки",
+      "icon": "🍕",
+      "file": "food.json",
+      "files": [
+        "food.json",
+        "food_addon_1.json"
+      ],
+      "topicsCount": 17,
+      "answersCount": 444
+    },
+    {
+      "id": "nature_space",
+      "title": "Природа, космос и животные",
+      "icon": "🌌",
+      "file": "nature_space.json",
+      "files": [
+        "nature_space.json"
+      ],
+      "topicsCount": 10,
+      "answersCount": 331
+    },
+    {
+      "id": "geography",
+      "title": "География",
+      "icon": "🌍",
+      "file": "geography.json",
+      "files": [
+        "geography.json"
+      ],
+      "topicsCount": 14,
+      "answersCount": 368
+    },
+    {
+      "id": "history_science",
+      "title": "История, наука, искусство",
+      "icon": "🏛️",
+      "file": "history_science.json",
+      "files": [
+        "history_science.json"
+      ],
+      "topicsCount": 15,
+      "answersCount": 321
+    },
+    {
+      "id": "sport",
+      "title": "Спорт",
+      "icon": "⚽",
+      "file": "sport.json",
+      "files": [
+        "sport.json"
+      ],
+      "topicsCount": 11,
+      "answersCount": 286
+    },
+    {
+      "id": "cis_life",
+      "title": "СНГ, бренды и быт",
+      "icon": "🚀",
+      "file": "cis_life.json",
+      "files": [
+        "cis_life.json",
+        "cis_life_addon_1.json"
+      ],
+      "topicsCount": 17,
+      "answersCount": 463
+    }
+  ]
+}

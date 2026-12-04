@@ -2009,17 +2009,39 @@ function toggleAllPacks() {
   if (net.active && net.role === 'host') broadcastLobbyState();
 }
 
+function getPackFileList(meta) {
+  if (Array.isArray(meta.files) && meta.files.length > 0) return meta.files;
+  const list = [];
+  if (meta.file) list.push(meta.file);
+  if (Array.isArray(meta.addons)) list.push(...meta.addons);
+  return list;
+}
+
 async function fetchSelectedPacks() {
   if (!PACK_MANIFEST) throw new Error('База вопросов не загружена.');
   const ids = [...selectedPackIds];
   const metas = PACK_MANIFEST.packs.filter(p => ids.includes(p.id));
   const arrays = await Promise.all(metas.map(async (meta) => {
-    if (PACK_CACHE.has(meta.id)) return PACK_CACHE.get(meta.id);
-    const res = await fetch(`${PACKS_BASE_URL}${meta.file}`);
-    if (!res.ok) throw new Error(`Не удалось загрузить ${meta.file}`);
-    const data = await res.json();
-    PACK_CACHE.set(meta.id, data);
-    return data;
+    const fileList = getPackFileList(meta);
+    const parts = await Promise.all(fileList.map(async (fname) => {
+      if (PACK_CACHE.has(fname)) return PACK_CACHE.get(fname);
+      const res = await fetch(`${PACKS_BASE_URL}${fname}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`Не удалось загрузить ${fname}`);
+      const data = await res.json();
+      PACK_CACHE.set(fname, data);
+      return data;
+    }));
+    // Склеиваем базовый пак и все файлы-дополнения без дублей тем
+    const merged = [];
+    const seenIds = new Set();
+    for (const topic of parts.flat()) {
+      const key = topic.id ? String(topic.id) : String(topic.question || '');
+      if (!seenIds.has(key)) {
+        seenIds.add(key);
+        merged.push(topic);
+      }
+    }
+    return merged;
   }));
   return arrays.flat();
 }
