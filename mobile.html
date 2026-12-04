@@ -1002,6 +1002,241 @@
     margin-bottom: 8px;
     color: #dbe4ff;
   }
+
+  /* === КОМПАКТНОЕ МОБИЛЬНОЕ ЛОББИ И КОМНАТА === */
+  .pilot-mini-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 9px 11px;
+    margin-bottom: 10px;
+  }
+  .avatar-btn {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    background: rgba(0, 240, 255, 0.08);
+    border: 1.5px solid rgba(0, 240, 255, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .avatar-badge {
+    position: absolute;
+    right: -4px;
+    bottom: -4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #101936;
+    border: 1px solid var(--cyan);
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pilot-mini-bar input[type="text"] {
+    padding: 8px 12px;
+    font-weight: 700;
+  }
+  .picker-btn {
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .picker-badge {
+    background: rgba(0, 240, 255, 0.16);
+    border: 1px solid rgba(0, 240, 255, 0.38);
+    color: var(--cyan);
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .room-quick-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .room-quick-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 13px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .room-quick-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .used-stat-btn {
+    background: rgba(0, 240, 255, 0.12);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    color: var(--text);
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* === МОБИЛЬНАЯ ОРБИТАЛЬНАЯ СЦЕНА (КВАЗАР + ЛЕТАЮЩИЕ ОТВЕТЫ) === */
+  .mobile-orbit-stage {
+    position: relative;
+    flex: 1;
+    min-height: 116px;
+    max-height: 185px;
+    border-radius: 16px;
+    background: radial-gradient(ellipse at center, rgba(0, 240, 255, 0.08) 0%, rgba(10, 16, 34, 0.62) 65%, rgba(8, 12, 26, 0.4) 100%);
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 6px 8px 5px;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .mobile-orbit-stage.danger {
+    border-color: rgba(255, 42, 85, 0.78);
+    background: radial-gradient(ellipse at center, rgba(255, 42, 85, 0.16) 0%, rgba(36, 8, 20, 0.78) 75%);
+  }
+  .mobile-orbit-stage.firing {
+    animation: qRecoil 0.26s ease-out;
+  }
+  .m-orbit-ring-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .m-orbit-top {
+    position: relative;
+    z-index: 12;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    pointer-events: none;
+  }
+  .m-orbit-quasar-center {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+  }
+  .m-orbit-timer-badge {
+    margin-top: -4px;
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--cyan);
+    background: #060a16;
+    border: 1px solid rgba(0, 240, 255, 0.35);
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+  /* БЕЗ z-index у слоя, чтобы спутники-ответы пролетали за и перед Квазаром */
+  .m-orbit-answers-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .m-orbit-ans {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    will-change: transform, opacity;
+    pointer-events: auto;
+    cursor: pointer;
+    background: #0b132b;
+    border: 1px solid rgba(0, 240, 255, 0.45);
+    color: #e0f2fe;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+    max-width: 125px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .m-orbit-ans.rare {
+    border-color: var(--violet);
+    color: #f3e8ff;
+    background: #1a0f33;
+  }
+  .m-orbit-ans.legend {
+    border-color: var(--gold);
+    color: #fef08a;
+    background: #2b1d07;
+  }
+  .m-orbit-ans-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .m-orbit-bottom-bar {
+    position: relative;
+    z-index: 12;
+  }
+
+  /* Компактность при открытой мобильной клавиатуре */
+  body.kb-open .mobile-orbit-stage {
+    min-height: 82px;
+    max-height: 98px;
+    padding: 4px 7px 4px;
+  }
+  body.kb-open .quasar-mini-core svg {
+    width: 30px;
+    height: 30px;
+  }
+  body.kb-open .m-orbit-timer-badge {
+    font-size: 10.5px;
+  }
+  body.kb-open .m-orbit-ans {
+    font-size: 10px;
+    padding: 2px 6px;
+    max-width: 102px;
+  }
+
 </style>
 </head>
 <body>
@@ -1018,12 +1253,64 @@
       <div class="modal-title">📖 Как играть</div>
       <button class="modal-close" onclick="closeHelp()">×</button>
     </div>
-    <div class="rule-item"><span>⚡</span><div><strong>Сбрасывай заряд:</strong> введи ответ по теме до конца таймера. Повторяться нельзя, время с каждым кругом уменьшается!</div></div>
+    <div class="rule-item"><span>⚡</span><div><strong>Сбрасывай заряд:</strong> введи ответ по теме до конца таймера. Названные ответы выходят на орбиту вокруг Квазара — повторяться нельзя!</div></div>
     <div class="rule-item"><span>💎</span><div><strong>Очки и Варп:</strong> обычный ответ — <strong>100</strong>, редкий — <strong>200</strong>, легендарный — <strong>350</strong>. Серия разгоняет множитель до <strong>x3.0</strong>.</div></div>
     <div class="rule-item"><span>🫧</span><div><strong>Кислород (O₂):</strong> 3 баллона на пилота. Не успел — пробоина (-1 O₂). Опечатки в 1–2 буквы прощаются.</div></div>
     <div class="rule-item"><span>🛠️</span><div><strong>Модули (по 1 разу):</strong> ❄️ +6 секунд, 📡 шифр ответа, 🔀 смена темы.</div></div>
     <div class="rule-item"><span>🌐</span><div><strong>Кроссплей с ПК:</strong> игроки с телефонов, планшетов и ПК спокойно играют в одной комнате по коду или ссылке!</div></div>
     <button class="primary-btn" style="margin-top:6px;" onclick="closeHelp()">Понятно, погнали! 🚀</button>
+  </div>
+</div>
+
+<!-- Модальное окно настройки скафандра и ника -->
+<div class="modal-backdrop" id="suitBackdrop" onclick="handleModalBackdrop(event, 'suitBackdrop')">
+  <div class="help-modal">
+    <div class="modal-head">
+      <div class="modal-title">👨‍🚀 Скафандр и ник</div>
+      <button class="modal-close" onclick="closeSuitModal()">×</button>
+    </div>
+    <div style="display:flex; justify-content:center; margin-bottom:10px;" id="astroPreview"></div>
+    <label class="field-label" for="modalNickInput">✏️ Твой никнейм</label>
+    <input type="text" id="modalNickInput" value="Командор" maxlength="16" placeholder="Введи свой ник..." oninput="handleModalNickInput(this.value)">
+    <div class="swatch-row">
+      <span>Броня</span>
+      <div class="swatches" id="suitSwatches"></div>
+    </div>
+    <div class="swatch-row">
+      <span>Визор</span>
+      <div class="swatches" id="visorSwatches"></div>
+    </div>
+    <button class="primary-btn" style="margin-top:14px;" onclick="closeSuitModal()">Готово ✅</button>
+  </div>
+</div>
+
+<!-- Модальное окно выбора секторов (паков тем) -->
+<div class="modal-backdrop" id="packsBackdrop" onclick="handleModalBackdrop(event, 'packsBackdrop')">
+  <div class="help-modal">
+    <div class="modal-head">
+      <div class="modal-title" id="packsModalTitle">📚 Сектора полёта</div>
+      <button class="modal-close" onclick="closePacksModal()">×</button>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+      <div id="selectedSummary" style="font-size:11.5px; color:var(--muted); font-weight:700;"></div>
+      <button type="button" class="ghost-btn" id="toggleAllPacksBtn" style="min-height:32px; padding:4px 10px; font-size:11.5px;" onclick="toggleAllPacks()">🌌 Снять всё</button>
+    </div>
+    <div class="pack-grid" id="packGrid"></div>
+    <button class="primary-btn" style="margin-top:6px;" onclick="closePacksModal()">Применить ✅</button>
+  </div>
+</div>
+
+<!-- Модальное окно полного списка названных ответов -->
+<div class="modal-backdrop" id="answersBackdrop" onclick="handleModalBackdrop(event, 'answersBackdrop')">
+  <div class="help-modal">
+    <div class="modal-head">
+      <div class="modal-title">🪐 Названные ответы (<span id="modalAnswersCount">0</span>)</div>
+      <button class="modal-close" onclick="closeAnswersModal()">×</button>
+    </div>
+    <div class="chips-wrap" id="modalAnswersWrap" style="max-height:50dvh; overflow-y:auto; margin-bottom:14px;">
+      <span class="chips-empty">Пока ни одного ответа...</span>
+    </div>
+    <button class="ghost-btn" style="width:100%;" onclick="closeAnswersModal()">Закрыть</button>
   </div>
 </div>
 
@@ -1042,32 +1329,21 @@
     </div>
   </header>
 
-  <!-- ==================== ЭКРАН 1: МОБИЛЬНОЕ ЛОББИ ==================== -->
+  <!-- ==================== ЭКРАН 1: КОМПАКТНОЕ МОБИЛЬНОЕ ЛОББИ ==================== -->
   <div id="lobbyScreen" class="screen active">
     <div id="corsAlert" style="display:none; background:rgba(255,42,85,0.18); border:1px solid var(--danger); border-radius:12px; padding:10px; margin-bottom:10px; font-size:12px; line-height:1.4;">
       ⚠️ Не удалось загрузить базу вопросов (<code>manifest.json</code>). Открой игру по ссылке GitHub Pages или через локальный сервер.
     </div>
 
-    <!-- Компактный профиль пилота -->
-    <div class="card">
-      <div class="pilot-top-row">
-        <div class="pilot-avatar-box" id="astroPreview"></div>
-        <div class="pilot-name-col">
-          <label class="field-label" for="pilotNameInput">✏️ Твой никнейм</label>
-          <input type="text" id="pilotNameInput" value="Командор" maxlength="16" placeholder="Введи свой ник...">
-        </div>
-      </div>
-      <div class="swatch-row">
-        <span>Броня</span>
-        <div class="swatches" id="suitSwatches"></div>
-      </div>
-      <div class="swatch-row">
-        <span>Визор</span>
-        <div class="swatches" id="visorSwatches"></div>
-      </div>
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; padding-top:8px; border-top:1px solid var(--border-soft); font-size:12px; color:var(--muted);">
-        <span>📱 Мобильная версия</span>
-        <span>🏆 Рекорд: <strong id="bestScoreVal" style="color:var(--cyan);">0</strong></span>
+    <!-- Компактная полоса пилота -->
+    <div class="pilot-mini-bar">
+      <button type="button" class="avatar-btn" onclick="openSuitModal()" title="Скафандр">
+        <span id="lobbyMiniAvatar"></span>
+        <span class="avatar-badge">🎨</span>
+      </button>
+      <div class="pilot-name-col">
+        <label class="field-label" for="pilotNameInput" style="margin-bottom:2px;">Твой ник • 🏆 <span id="bestScoreVal" style="color:var(--text);">0</span></label>
+        <input type="text" id="pilotNameInput" value="Командор" maxlength="16" placeholder="Введи свой ник...">
       </div>
     </div>
 
@@ -1085,10 +1361,9 @@
 
     <!-- Онлайн P2P -->
     <div id="onlineSetupPanel" class="card">
-      <div class="section-label" style="color:var(--cyan);">⚡ Онлайн-станция (P2P)</div>
       <button class="primary-btn" id="createRoomBtn" onclick="createP2PRoom()">🚀 Создать комнату</button>
 
-      <form onsubmit="handleJoinSubmit(event)" style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border-soft);">
+      <form onsubmit="handleJoinSubmit(event)" style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border-soft);">
         <div class="section-label" style="margin-bottom:4px;">📡 Войти по коду от друга</div>
         <div class="join-inline">
           <input type="text" id="joinCodeInput" class="code-input" maxlength="120" placeholder="4821 или ORB-4821" autocomplete="off">
@@ -1100,27 +1375,24 @@
 
     <!-- Локальный режим -->
     <div id="localSetupPanel" style="display:none;">
-      <div class="card">
+      <div class="card" style="padding:12px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <div class="section-label" style="margin-bottom:0;">Экипаж (<span id="crewCount">0</span>/8)</div>
           <button type="button" class="ghost-btn" style="min-height:32px; padding:4px 10px; font-size:12px;" onclick="addCrewMember()">+ Пилот</button>
         </div>
-        <div class="crew-list" id="crewList"></div>
-      </div>
+        <div class="crew-list" id="crewList" style="max-height:170px; overflow-y:auto;"></div>
 
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <div class="section-label" style="margin-bottom:0;">Сектора (паки тем)</div>
-          <button type="button" class="ghost-btn" id="toggleAllPacksBtn" style="min-height:32px; padding:4px 10px; font-size:11.5px;" onclick="toggleAllPacks()">🌌 Снять всё</button>
-        </div>
-        <div class="pack-grid" id="packGrid"></div>
-        <div id="selectedSummary" style="font-size:12px; color:var(--muted); text-align:center; margin-bottom:10px; font-weight:600;"></div>
+        <button type="button" class="picker-btn" style="margin-bottom:10px;" onclick="openPacksModal()">
+          <span>📚 Темы вопросов</span>
+          <span class="picker-badge" id="lobbyPacksBadge">10/10 • 143 тем</span>
+        </button>
+
         <button class="primary-btn" id="launchBtn" onclick="launchLocalMission()">Начать приключение! 🚀</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== ЭКРАН 2: КОМНАТА ОЖИДАНИЯ P2P ==================== -->
+  <!-- ==================== ЭКРАН 2: КОМПАКТНАЯ КОМНАТА ОЖИДАНИЯ P2P ==================== -->
   <div id="onlineRoomScreen" class="screen">
     <div class="room-code-box">
       <div>
@@ -1130,40 +1402,27 @@
       <button class="ghost-btn" style="border-color:rgba(255,42,85,0.45); color:#fda4af;" onclick="leaveP2PRoom()">🚪 Выйти</button>
     </div>
 
-    <div class="room-share-row">
-      <button class="ghost-btn" onclick="copyRoomCode()">📋 Скопировать код</button>
+    <div class="room-share-row" style="margin-bottom:10px;">
+      <button class="ghost-btn" onclick="copyRoomCode()">📋 Код</button>
       <button class="ghost-btn" onclick="shareInviteLink()">🔗 Пригласить</button>
     </div>
 
-    <!-- Профиль игрока внутри комнаты -->
-    <div class="card" style="padding:12px;">
-      <form class="room-nick-row" onsubmit="applyRoomProfileChange(event)">
-        <input type="text" id="roomNickInput" maxlength="16" placeholder="Твой никнейм..." autocomplete="off">
-        <button type="submit" class="room-nick-btn">✏️ Ник</button>
-      </form>
-      <div class="swatch-row" style="margin-top:6px;">
-        <span>Броня</span>
-        <div class="swatches" id="roomSuitSwatches"></div>
-      </div>
-      <div class="swatch-row" style="margin-top:6px;">
-        <span>Визор</span>
-        <div class="swatches" id="roomVisorSwatches"></div>
-      </div>
+    <!-- Две компактные кнопки: Профиль + Темы -->
+    <div class="room-quick-grid">
+      <button type="button" class="room-quick-btn" onclick="openSuitModal()">
+        <span id="roomMyAvatar" style="display:inline-flex; flex-shrink:0;"></span>
+        <span class="room-quick-text" id="roomMyNameLabel">Командор</span>
+        <span style="color:var(--cyan);">✏️</span>
+      </button>
+      <button type="button" class="room-quick-btn" onclick="openPacksModal()">
+        <span class="room-quick-text">📚 Темы</span>
+        <span class="picker-badge" id="roomPacksBadge">10/10</span>
+      </button>
     </div>
 
     <!-- Список подключённых игроков -->
     <div class="section-label">Экипаж на орбите (<span id="onlineCrewCount">1</span>/8)</div>
     <div class="online-crew-grid" id="onlineCrewGrid"></div>
-
-    <!-- Паки тем -->
-    <div class="card" style="padding:12px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <div class="section-label" style="margin-bottom:0;" id="roomPacksTitle">Сектора полёта</div>
-        <button type="button" class="ghost-btn" id="roomToggleAllBtn" style="min-height:30px; padding:3px 9px; font-size:11px;" onclick="toggleAllPacks()">🌌 Снять всё</button>
-      </div>
-      <div class="pack-grid" id="onlinePackGrid"></div>
-      <div id="onlineSelectedSummary" style="font-size:11.5px; color:var(--muted); text-align:center; font-weight:600;"></div>
-    </div>
 
     <div id="hostStartControls">
       <button class="primary-btn" id="hostLaunchBtn" onclick="hostStartOnlineGame()">Начать приключение! 🚀</button>
@@ -1180,26 +1439,40 @@
     <!-- 1. Горизонтальная лента пилотов -->
     <div class="crew-strip" id="playersStrip"></div>
 
-    <!-- 2. Компактный Квазар + Таймер-бар -->
-    <div class="quasar-bar" id="quasarBar">
-      <div class="quasar-mini-core" id="quasarCore"></div>
-      <div class="quasar-mid">
-        <div class="quasar-top-meta">
-          <div class="quasar-speech" id="quasarSpeech">Ядро Квазар активно!</div>
-          <span class="combo-pill" id="comboPill">x1.0</span>
-        </div>
-        <div class="timer-track">
+    <!-- 2. Компактная орбитальная сцена: Квазар в центре + летающие ответы вокруг него -->
+    <div class="mobile-orbit-stage" id="quasarBar">
+      <svg class="m-orbit-ring-svg" viewBox="0 0 400 140" preserveAspectRatio="none">
+        <ellipse cx="200" cy="70" rx="145" ry="44" fill="none" stroke="rgba(0,240,255,0.16)" stroke-width="1.2" stroke-dasharray="4 7"></ellipse>
+      </svg>
+
+      <div class="m-orbit-top">
+        <div class="quasar-speech" id="quasarSpeech">Ядро Квазар активно!</div>
+        <span class="combo-pill" id="comboPill">x1.0</span>
+      </div>
+
+      <div class="m-orbit-quasar-center">
+        <div class="quasar-mini-core" id="quasarCore"></div>
+        <div class="m-orbit-timer-badge" id="timerDigits">15.0с</div>
+      </div>
+
+      <!-- Слой ответов, летящих по орбите вокруг Квазара -->
+      <div class="m-orbit-answers-layer" id="mobileOrbitAnswersLayer"></div>
+
+      <div class="m-orbit-bottom-bar">
+        <div class="timer-track" style="height:6px;">
           <div class="timer-fill" id="timerFill"></div>
         </div>
       </div>
-      <div class="timer-digits" id="timerDigits">15.0с</div>
     </div>
 
     <!-- 3. Вопрос -->
     <div class="question-hero" id="questionHero">
       <div class="q-meta">
         <span class="q-cat" id="qCategory">КАТЕГОРИЯ</span>
-        <span class="q-stats"><strong id="usedCount" style="color:var(--text);">0</strong>/<span id="totalCount">0</span> • СЕРИЯ <strong id="streakCount" style="color:var(--cyan);">0</strong></span>
+        <button type="button" class="used-stat-btn" onclick="openAnswersModal()">
+          🪐 <strong id="usedCount" style="color:var(--cyan);">0</strong>/<span id="totalCount">0</span>
+        </button>
+        <span class="q-stats">СЕРИЯ <strong id="streakCount" style="color:var(--cyan);">0</strong></span>
       </div>
       <div class="q-title" id="qTitle">Загрузка...</div>
       <div class="hint-banner" id="hintBanner"></div>
@@ -1228,13 +1501,6 @@
         <span>🔀 Тема</span>
         <span class="mod-charges" id="chgJump">1</span>
       </button>
-    </div>
-
-    <!-- 6. Названные ответы -->
-    <div class="chips-box">
-      <div class="chips-wrap" id="chipsWrap">
-        <span class="chips-empty">Названные варианты появятся здесь...</span>
-      </div>
     </div>
   </div>
 
@@ -1346,28 +1612,28 @@ function renderPackSelectors() {
   }).join('');
 
   const summaryHtml = selTopics > 0
-    ? `В пуле: <strong style="color:var(--cyan);">${selTopics} тем</strong> • ${selAnswers.toLocaleString('ru-RU')} ответов`
-    : `<span style="color:var(--danger);">Выберите хотя бы один пакет!</span>`;
+    ? `<strong style="color:var(--cyan);">${selTopics} тем</strong> • ${selAnswers.toLocaleString('ru-RU')} отв.`
+    : `<span style="color:var(--danger);">Выбери пакет!</span>`;
 
   const allSelected = selectedPackIds.size === PACK_MANIFEST.packs.length;
   const toggleText = allSelected ? '🌌 Снять всё' : '🌌 Выбрать всё';
 
-  const localGrid = document.getElementById('packGrid');
-  if (localGrid) localGrid.innerHTML = cardsHtml;
-  const localSum = document.getElementById('selectedSummary');
-  if (localSum) localSum.innerHTML = summaryHtml;
-  const localAll = document.getElementById('toggleAllPacksBtn');
-  if (localAll) localAll.textContent = toggleText;
-
-  const onlineGrid = document.getElementById('onlinePackGrid');
-  if (onlineGrid) onlineGrid.innerHTML = cardsHtml;
-  const onlineSum = document.getElementById('onlineSelectedSummary');
-  if (onlineSum) onlineSum.innerHTML = summaryHtml;
-  const onlineAll = document.getElementById('roomToggleAllBtn');
-  if (onlineAll) {
-    onlineAll.style.display = isClientInRoom ? 'none' : 'inline-flex';
-    onlineAll.textContent = toggleText;
+  const grid = document.getElementById('packGrid');
+  if (grid) grid.innerHTML = cardsHtml;
+  const sum = document.getElementById('selectedSummary');
+  if (sum) sum.innerHTML = summaryHtml;
+  const toggleBtn = document.getElementById('toggleAllPacksBtn');
+  if (toggleBtn) {
+    toggleBtn.style.display = isClientInRoom ? 'none' : 'inline-flex';
+    toggleBtn.textContent = toggleText;
   }
+
+  const lb = document.getElementById('lobbyPacksBadge');
+  if (lb) lb.textContent = `${selectedPackIds.size}/${PACK_MANIFEST.packs.length} • ${selTopics} тем`;
+  const rb = document.getElementById('roomPacksBadge');
+  if (rb) rb.textContent = `${selectedPackIds.size}/${PACK_MANIFEST.packs.length}`;
+  const mt = document.getElementById('packsModalTitle');
+  if (mt) mt.textContent = isClientInRoom ? '📚 Темы хоста' : '📚 Сектора полёта';
 }
 
 function togglePack(packId) {
@@ -1807,11 +2073,51 @@ function fireMiniBeam(targetPlayerId, kind, color) {
   };
 })();
 
-// === ПОМОЩЬ ===
+// === МОДАЛЬНЫЕ ОКНА ===
 let isHelpOpen = false;
 function openHelp() { isHelpOpen = true; document.getElementById('helpBackdrop').classList.add('open'); }
 function closeHelp() { isHelpOpen = false; document.getElementById('helpBackdrop').classList.remove('open'); }
 function handleBackdropClick(e) { if (e.target.id === 'helpBackdrop') closeHelp(); }
+
+function openSuitModal() {
+  const mNick = document.getElementById('modalNickInput');
+  if (mNick) mNick.value = getSavedPilotName('Командор');
+  updateAstroPreview();
+  document.getElementById('suitBackdrop').classList.add('open');
+}
+function closeSuitModal() {
+  document.getElementById('suitBackdrop').classList.remove('open');
+  if (net.active && !net.inGame) syncMyProfileInRoom(false);
+}
+function handleModalNickInput(val) {
+  const lobbyInp = document.getElementById('pilotNameInput');
+  if (lobbyInp) lobbyInp.value = val;
+  saveProfilePrefs();
+  renderRoomMyProfileBar();
+  if (net.active && !net.inGame) syncMyProfileInRoom(false);
+}
+
+function openPacksModal() {
+  renderPackSelectors();
+  document.getElementById('packsBackdrop').classList.add('open');
+}
+function closePacksModal() {
+  document.getElementById('packsBackdrop').classList.remove('open');
+}
+
+function openAnswersModal() {
+  document.getElementById('answersBackdrop').classList.add('open');
+}
+function closeAnswersModal() {
+  document.getElementById('answersBackdrop').classList.remove('open');
+}
+
+function handleModalBackdrop(e, id) {
+  if (e.target.id !== id) return;
+  if (id === 'suitBackdrop') closeSuitModal();
+  else if (id === 'packsBackdrop') closePacksModal();
+  else if (id === 'answersBackdrop') closeAnswersModal();
+}
 
 // === SVG-ГРАФИКА ===
 const SUIT_COLORS = ['#e2e8f0', '#ff4d6d', '#10b981', '#f59e0b', '#a855f7', '#38bdf8', '#fb7185', '#a3e635'];
@@ -1885,35 +2191,31 @@ function initLobby() {
 
   const sBox = document.getElementById('suitSwatches');
   const vBox = document.getElementById('visorSwatches');
-  const rsBox = document.getElementById('roomSuitSwatches');
-  const rvBox = document.getElementById('roomVisorSwatches');
 
   SUIT_COLORS.forEach(col => {
     const el = document.createElement('div');
     el.className = 'swatch';
     el.style.background = col;
-    el.onclick = () => { customizer.suit = col; saveProfilePrefs(); updateAstroPreview(); };
+    el.onclick = () => {
+      customizer.suit = col;
+      saveProfilePrefs();
+      updateAstroPreview();
+      if (net.active && !net.inGame) syncMyProfileInRoom(false);
+    };
     sBox.appendChild(el);
-
-    const rel = document.createElement('div');
-    rel.className = 'swatch';
-    rel.style.background = col;
-    rel.onclick = () => { customizer.suit = col; saveProfilePrefs(); updateAstroPreview(); syncMyProfileInRoom(false); };
-    rsBox.appendChild(rel);
   });
 
   VISOR_COLORS.forEach(col => {
     const el = document.createElement('div');
     el.className = 'swatch';
     el.style.background = col;
-    el.onclick = () => { customizer.visor = col; saveProfilePrefs(); updateAstroPreview(); };
+    el.onclick = () => {
+      customizer.visor = col;
+      saveProfilePrefs();
+      updateAstroPreview();
+      if (net.active && !net.inGame) syncMyProfileInRoom(false);
+    };
     vBox.appendChild(el);
-
-    const rel = document.createElement('div');
-    rel.className = 'swatch';
-    rel.style.background = col;
-    rel.onclick = () => { customizer.visor = col; saveProfilePrefs(); updateAstroPreview(); syncMyProfileInRoom(false); };
-    rvBox.appendChild(rel);
   });
 
   document.getElementById('bestScoreVal').textContent = localStorage.getItem('orbita_best_score') || '0';
@@ -1949,7 +2251,12 @@ function initLobby() {
 }
 
 function updateAstroPreview() {
-  document.getElementById('astroPreview').innerHTML = renderAstronaut(customizer.suit, customizer.visor, 54);
+  const modalAv = document.getElementById('astroPreview');
+  if (modalAv) modalAv.innerHTML = renderAstronaut(customizer.suit, customizer.visor, 76);
+  const miniAv = document.getElementById('lobbyMiniAvatar');
+  if (miniAv) miniAv.innerHTML = renderAstronaut(customizer.suit, customizer.visor, 40);
+  const roomAv = document.getElementById('roomMyAvatar');
+  if (roomAv) roomAv.innerHTML = renderAstronaut(customizer.suit, customizer.visor, 26);
   document.querySelectorAll('#suitSwatches .swatch').forEach((e, i) => e.classList.toggle('selected', SUIT_COLORS[i] === customizer.suit));
   document.querySelectorAll('#visorSwatches .swatch').forEach((e, i) => e.classList.toggle('selected', VISOR_COLORS[i] === customizer.visor));
 }
@@ -2371,32 +2678,21 @@ function broadcastLobbyState() {
 }
 
 function renderRoomMyProfileBar() {
-  const nickInp = document.getElementById('roomNickInput');
-  if (nickInp && document.activeElement !== nickInp) {
+  const roomAv = document.getElementById('roomMyAvatar');
+  if (roomAv) roomAv.innerHTML = renderAstronaut(customizer.suit, customizer.visor, 26);
+  const lbl = document.getElementById('roomMyNameLabel');
+  if (lbl) {
     const me = net.lobbyPlayers.find(p => p.id === net.myId);
-    nickInp.value = me ? me.name : getSavedPilotName('Пилот');
+    lbl.textContent = me ? me.name : getSavedPilotName('Пилот');
   }
-  document.querySelectorAll('#roomSuitSwatches .swatch').forEach((e, i) =>
-    e.classList.toggle('selected', SUIT_COLORS[i] === customizer.suit)
-  );
-  document.querySelectorAll('#roomVisorSwatches .swatch').forEach((e, i) =>
-    e.classList.toggle('selected', VISOR_COLORS[i] === customizer.visor)
-  );
-}
-
-function applyRoomProfileChange(e) {
-  if (e) e.preventDefault();
-  syncMyProfileInRoom(true);
 }
 
 function syncMyProfileInRoom(notifyToast = false) {
-  const nickInp = document.getElementById('roomNickInput');
-  const rawName = (nickInp ? nickInp.value : getSavedPilotName('Пилот')).trim().slice(0, 16);
+  const rawName = getSavedPilotName(net.role === 'host' ? 'Капитан' : 'Пилот').trim().slice(0, 16);
   const finalName = rawName || (net.role === 'host' ? 'Капитан' : 'Пилот');
 
-  if (nickInp) nickInp.value = finalName;
   const lobbyInp = document.getElementById('pilotNameInput');
-  if (lobbyInp) lobbyInp.value = finalName;
+  if (lobbyInp && document.activeElement !== lobbyInp) lobbyInp.value = finalName;
   saveProfilePrefs();
   renderRoomMyProfileBar();
 
@@ -2423,11 +2719,6 @@ function enterOnlineRoomScreen() {
     net.role === 'host' ? 'ТЫ ХОСТ • P2P ОНЛАЙН' : 'ПОДКЛЮЧЕНО • P2P ОНЛАЙН';
   document.getElementById('hostStartControls').style.display = net.role === 'host' ? 'block' : 'none';
   document.getElementById('clientWaitControls').style.display = net.role === 'client' ? 'block' : 'none';
-  document.getElementById('roomPacksTitle').textContent =
-    net.role === 'host' ? 'Сектора полёта (выбери)' : 'Сектора (выбирает хост)';
-
-  const nickInp = document.getElementById('roomNickInput');
-  if (nickInp) nickInp.value = getSavedPilotName(net.role === 'host' ? 'Капитан' : 'Пилот');
 
   switchScreen('onlineRoomScreen');
   renderRoomMyProfileBar();
@@ -2688,7 +2979,10 @@ function switchScreen(id) {
   document.body.classList.toggle('in-game', inGame);
   if (!inGame) {
     SpaceAmbient.setUrgency(0);
+    MobileOrbitAnswers.clear();
     window.scrollTo(0, 0);
+  } else {
+    requestAnimationFrame(() => MobileOrbitAnswers.measure());
   }
 }
 
@@ -2704,7 +2998,7 @@ function setQuasarUI(mood, speech) {
   state.quasarSpeech = speech;
   document.getElementById('quasarCore').innerHTML = renderMiniQuasar(mood);
   const bar = document.getElementById('quasarBar');
-  bar.className = 'quasar-bar' + (mood === 'danger' ? ' danger' : mood === 'gold' ? ' gold' : '');
+  bar.className = 'mobile-orbit-stage' + (mood === 'danger' ? ' danger' : mood === 'gold' ? ' gold' : '');
   document.getElementById('quasarSpeech').textContent = speech;
 }
 
@@ -2828,18 +3122,135 @@ function renderHintUI(hintText) {
   else banner.style.display = 'none';
 }
 
-function renderUsedChipsUI() {
-  const wrap = document.getElementById('chipsWrap');
-  if (state.usedList.length === 0) {
-    wrap.innerHTML = '<span class="chips-empty">Названные варианты появятся здесь...</span>';
-  } else {
-    wrap.innerHTML = state.usedList.map(item => {
-      const cls = item.rarity === 3 ? 'legend' : item.rarity === 2 ? 'rare' : '';
-      const ico = item.rarity === 3 ? '👑' : item.rarity === 2 ? '💎' : '⚡';
-      return `<div class="ans-chip ${cls}">${ico} <strong>${escapeHtml(item.canonical)}</strong></div>`;
-    }).join('');
+// === ЛЁГКАЯ ОРБИТА ОТВЕТОВ ВОКРУГ КВАЗАРА (30 FPS, 0 ЛАГОВ) ===
+const MobileOrbitAnswers = (() => {
+  const MAX_VISIBLE = 10;
+  let nodes = [];
+  let phase = 0;
+  let running = false;
+  let lastTs = 0;
+  let frameSkip = 0;
+  let stageW = 340, stageH = 120;
+
+  function measure() {
+    const st = document.getElementById('quasarBar');
+    if (!st) return;
+    const r = st.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) {
+      stageW = r.width;
+      stageH = r.height;
+    }
   }
+  window.addEventListener('resize', measure);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', () => setTimeout(measure, 60));
+
+  function clear() {
+    const layer = document.getElementById('mobileOrbitAnswersLayer');
+    if (layer) layer.innerHTML = '';
+    nodes = [];
+    running = false;
+  }
+
+  function sync(usedList) {
+    const layer = document.getElementById('mobileOrbitAnswersLayer');
+    if (!layer) return;
+    if (!usedList || usedList.length === 0) { clear(); return; }
+    measure();
+
+    const visible = usedList.slice(0, MAX_VISIBLE).reverse();
+    const existing = new Map(nodes.map(n => [n.key, n]));
+    const nextKeys = new Set(visible.map(it => it.canonical));
+
+    nodes.forEach(n => { if (!nextKeys.has(n.key)) n.el.remove(); });
+
+    const total = visible.length;
+    const nextNodes = [];
+    visible.forEach((item, idx) => {
+      const targetAngle = (Math.PI * 2 * idx) / Math.max(1, total);
+      let rec = existing.get(item.canonical);
+      if (!rec) {
+        const el = document.createElement('div');
+        const cls = item.rarity === 3 ? 'legend' : item.rarity === 2 ? 'rare' : '';
+        const ico = item.rarity === 3 ? '👑' : item.rarity === 2 ? '💎' : '⚡';
+        el.className = `m-orbit-ans ${cls}`;
+        el.onclick = openAnswersModal;
+        el.innerHTML = `<span>${ico}</span><span class="m-orbit-ans-label">${escapeHtml(item.canonical)}</span>`;
+        layer.appendChild(el);
+        rec = { key: item.canonical, el, targetAngle, angle: targetAngle, radiusMul: 0.25 };
+      } else {
+        rec.targetAngle = targetAngle;
+      }
+      nextNodes.push(rec);
+    });
+
+    nodes = nextNodes;
+    if (!running && nodes.length > 0) {
+      running = true;
+      lastTs = performance.now();
+      requestAnimationFrame(tick);
+    }
+  }
+
+  function tick(ts) {
+    if (!running || nodes.length === 0) { running = false; return; }
+    if (!document.getElementById('gameScreen').classList.contains('active')) { running = false; return; }
+
+    // 30 FPS — плавно для глаза и вдвое экономичнее для батареи телефона
+    if (++frameSkip % 2 === 1) {
+      requestAnimationFrame(tick);
+      return;
+    }
+    const dt = Math.min(0.08, Math.max(0.001, (ts - lastTs) / 1000));
+    lastTs = ts;
+
+    phase += 0.32 * dt;
+    const rx = Math.max(76, Math.min(stageW * 0.37, 155));
+    const ry = Math.max(22, Math.min(stageH * 0.30, 46));
+
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      let diff = n.targetAngle - n.angle;
+      while (diff > Math.PI) diff -= Math.PI * 2;
+      while (diff < -Math.PI) diff += Math.PI * 2;
+      n.angle += diff * Math.min(1, dt * 5.0);
+      n.radiusMul += (1 - n.radiusMul) * Math.min(1, dt * 7.0);
+
+      const a = n.angle + phase;
+      const x = Math.cos(a) * rx * n.radiusMul;
+      const y = Math.sin(a) * ry * n.radiusMul;
+      const sinA = Math.sin(a);
+      const depth = (sinA + 1) * 0.5;
+      const scale = (0.82 + depth * 0.20) * (0.45 + 0.55 * n.radiusMul);
+      const opacity = 0.72 + depth * 0.28;
+
+      n.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(2)})`;
+      n.el.style.opacity = opacity.toFixed(2);
+      n.el.style.zIndex = sinA >= 0 ? '9' : '4';
+    }
+    requestAnimationFrame(tick);
+  }
+
+  return { sync, clear, measure };
+})();
+
+function renderUsedChipsUI() {
   document.getElementById('usedCount').textContent = state.usedList.length;
+  const mc = document.getElementById('modalAnswersCount');
+  if (mc) mc.textContent = state.usedList.length;
+
+  const modalWrap = document.getElementById('modalAnswersWrap');
+  if (modalWrap) {
+    if (state.usedList.length === 0) {
+      modalWrap.innerHTML = '<span class="chips-empty">Названные варианты появятся здесь...</span>';
+    } else {
+      modalWrap.innerHTML = state.usedList.map(item => {
+        const cls = item.rarity === 3 ? 'legend' : item.rarity === 2 ? 'rare' : '';
+        const ico = item.rarity === 3 ? '👑' : item.rarity === 2 ? '💎' : '⚡';
+        return `<div class="ans-chip ${cls}">${ico} <strong>${escapeHtml(item.canonical)}</strong></div>`;
+      }).join('');
+    }
+  }
+  MobileOrbitAnswers.sync(state.usedList);
 }
 
 function getComboMultiplier() {
