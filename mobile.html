@@ -1,0 +1,3355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05070e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ОРБИТА Mobile — Космическая викторина</title>
+<script>
+// Мобильная версия запускается только на мобильных устройствах (если не задано ?view=mobile)
+(function () {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('view') === 'mobile') return;
+    var ua = navigator.userAgent || '';
+    var isPhoneUA = /Android.*Mobile|iPhone|iPod|Windows Phone|IEMobile|Opera Mini|BlackBerry|Mobile Safari/i.test(ua);
+    var isCoarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    var minSide = Math.min(window.screen.width || window.innerWidth, window.screen.height || window.innerHeight);
+    var isMobilePhone = isPhoneUA || (isCoarse && minSide <= 600);
+    if (!isMobilePhone) {
+      var target = new URL('index.html', window.location.href);
+      target.search = window.location.search;
+      target.hash = window.location.hash;
+      window.location.replace(target.toString());
+    }
+  } catch (e) {}
+})();
+</script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+  :root {
+    --bg-void: #05070e;
+    --card-bg: rgba(11, 17, 36, 0.92);
+    --card-solid: #0c1328;
+    --input-bg: #080d1c;
+    --cyan: #00f0ff;
+    --violet: #a855f7;
+    --gold: #fbbf24;
+    --danger: #ff2a55;
+    --success: #10b981;
+    --frost: #38bdf8;
+    --text: #eef2ff;
+    --muted: #8b9ac2;
+    --border: rgba(0, 240, 255, 0.22);
+    --border-soft: rgba(255, 255, 255, 0.1);
+    --app-h: 100dvh;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  html, body {
+    background-color: var(--bg-void);
+    color: var(--text);
+    min-height: 100%;
+    overflow-x: hidden;
+    touch-action: manipulation;
+  }
+
+  /* Чистый статичный открытый космос на CSS: 0% нагрузки на GPU и батарею */
+  body {
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, rgba(220, 248, 255, 0.85) 50%, transparent 100%),
+      radial-gradient(1px 1px at 28% 72%, rgba(200, 240, 255, 0.65) 50%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 44% 12%, rgba(255, 255, 255, 0.8) 50%, transparent 100%),
+      radial-gradient(1px 1px at 66% 28%, rgba(190, 238, 255, 0.7) 50%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 84% 16%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+      radial-gradient(1px 1px at 78% 64%, rgba(200, 240, 255, 0.6) 50%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 91% 82%, rgba(220, 248, 255, 0.75) 50%, transparent 100%),
+      radial-gradient(1px 1px at 18% 48%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+      radial-gradient(1px 1px at 54% 88%, rgba(190, 238, 255, 0.65) 50%, transparent 100%),
+      radial-gradient(1.2px 1.2px at 36% 39%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+      radial-gradient(circle at 18% 12%, rgba(0, 240, 255, 0.14), transparent 46%),
+      radial-gradient(circle at 85% 78%, rgba(168, 85, 247, 0.16), transparent 50%),
+      radial-gradient(circle at 50% 50%, #091024 0%, #05070e 75%);
+    background-attachment: fixed;
+  }
+
+  body.in-game {
+    height: var(--app-h);
+    overflow: hidden;
+  }
+
+  /* Лёгкий on-demand холст: спит на 0% CPU и рисует только 300мс при выстреле */
+  #fxCanvas {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+  }
+
+  /* GPU-виньетки урона и заморозки (чистый opacity) */
+  .damage-vignette, .frost-vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.18s ease-out;
+    z-index: 95;
+  }
+  .damage-vignette {
+    background: radial-gradient(ellipse at center, transparent 42%, rgba(255, 42, 85, 0.78) 100%);
+  }
+  .damage-vignette.hit { opacity: 1; }
+
+  .frost-vignette {
+    background: radial-gradient(ellipse at center, transparent 45%, rgba(56, 189, 248, 0.6) 100%);
+  }
+  .frost-vignette.freeze { opacity: 1; }
+
+  /* Тост */
+  .toast {
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top));
+    left: 50%;
+    transform: translateX(-50%) translateY(-16px);
+    background: #101936;
+    border: 1px solid var(--cyan);
+    color: var(--text);
+    padding: 9px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+    z-index: 300;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    max-width: 92vw;
+    text-align: center;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Главная оболочка приложения */
+  .app-shell {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: max(8px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    min-height: var(--app-h);
+  }
+  body.in-game .app-shell {
+    height: var(--app-h);
+    min-height: 0;
+    padding: max(6px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom));
+    overflow: hidden;
+  }
+
+  /* Компактная верхняя панель */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+  }
+  body.in-game header {
+    margin-bottom: 6px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+  .brand-title {
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: var(--cyan);
+  }
+  .brand-tag {
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 3px 7px;
+    border-radius: 7px;
+    background: rgba(168, 85, 247, 0.22);
+    border: 1px solid rgba(168, 85, 247, 0.45);
+    color: #e9d5ff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  body.in-game .brand-tag { display: none; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    background: var(--input-bg);
+    border: 1px solid var(--border-soft);
+    color: var(--muted);
+    min-width: 36px;
+    height: 36px;
+    padding: 0 9px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .icon-btn.active {
+    border-color: rgba(0, 240, 255, 0.5);
+    color: var(--cyan);
+  }
+  .icon-btn.help {
+    border-color: rgba(251, 191, 36, 0.4);
+    color: var(--gold);
+  }
+  .icon-btn.exit-game {
+    display: none;
+    border-color: rgba(255, 42, 85, 0.45);
+    color: #fda4af;
+    font-size: 12.5px;
+  }
+  body.in-game .icon-btn.exit-game { display: inline-flex; }
+
+  /* Экраны */
+  .screen { display: none; }
+  .screen.active { display: block; }
+  #gameScreen.active {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    gap: 7px;
+  }
+
+  /* Карточки лобби */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  /* Все input 16px — защита от автозума iOS Safari! */
+  input[type="text"] {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1.5px solid var(--border-soft);
+    color: var(--text);
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    outline: none;
+  }
+  input[type="text"]:focus {
+    border-color: var(--cyan);
+  }
+  input[type="text"]:disabled {
+    opacity: 0.5;
+  }
+  input[type="text"].input-error {
+    border-color: var(--danger);
+    animation: shakeX 0.28s ease;
+  }
+  @keyframes shakeX {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  /* Карточка пилота в лобби */
+  .pilot-top-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .pilot-avatar-box {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: rgba(0, 240, 255, 0.08);
+    border: 1px solid rgba(0, 240, 255, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .pilot-name-col {
+    flex: 1;
+    min-width: 0;
+  }
+  .field-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--cyan);
+    margin-bottom: 4px;
+  }
+  .swatch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .swatches {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+  }
+  .swatch.selected {
+    border-color: #fff;
+    transform: scale(1.16);
+  }
+
+  /* Вкладки режимов */
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .tab-btn {
+    background: var(--input-bg);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 13px;
+    padding: 11px 10px;
+    color: var(--muted);
+    text-align: center;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: rgba(0, 240, 255, 0.14);
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .tab-title { font-size: 14px; font-weight: 800; }
+  .tab-sub { font-size: 11px; opacity: 0.78; margin-top: 2px; }
+
+  /* Кнопки действий */
+  .primary-btn {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #00f0ff, #38bdf8 55%, #a855f7);
+    color: #030712;
+    font-weight: 900;
+    font-size: 15.5px;
+    cursor: pointer;
+  }
+  .primary-btn:disabled { opacity: 0.45; }
+
+  .secondary-btn {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 14px;
+    border-radius: 13px;
+    border: 1.5px solid var(--violet);
+    background: rgba(168, 85, 247, 0.22);
+    color: #f3e8ff;
+    font-weight: 800;
+    font-size: 14.5px;
+    cursor: pointer;
+  }
+  .secondary-btn:disabled { opacity: 0.45; }
+
+  .ghost-btn {
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    color: var(--cyan);
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .join-inline {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .code-input {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 800;
+    text-align: center;
+    font-family: monospace;
+  }
+
+  .status-msg {
+    margin-top: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-align: center;
+    min-height: 16px;
+  }
+
+  /* Локальный экипаж */
+  .crew-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .crew-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--input-bg);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 6px 10px;
+  }
+  .crew-row input[type="text"] {
+    padding: 7px 10px;
+    border-radius: 9px;
+    background: rgba(255,255,255,0.03);
+  }
+  .crew-del {
+    background: none;
+    border: none;
+    color: var(--danger);
+    font-size: 20px;
+    font-weight: 900;
+    width: 34px;
+    height: 34px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* Паки тем */
+  .pack-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+  .pack-btn {
+    background: var(--input-bg);
+    border: 1px solid var(--border-soft);
+    color: var(--muted);
+    padding: 9px 9px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    cursor: pointer;
+  }
+  .pack-btn.active {
+    background: rgba(0, 240, 255, 0.14);
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+  .pack-btn:disabled { opacity: 0.75; }
+  .pack-count { font-size: 10.5px; opacity: 0.72; font-weight: 600; }
+
+  /* ==================== КОМНАТА ОЖИДАНИЯ P2P ==================== */
+  .room-code-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(0, 240, 255, 0.08);
+    border: 1px solid rgba(0, 240, 255, 0.34);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .room-code-val {
+    font-family: monospace;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 2.5px;
+    color: var(--cyan);
+  }
+  .room-share-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .online-crew-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .online-pilot-card {
+    background: var(--input-bg);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 8px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .online-pilot-card.is-me { border-color: rgba(0, 240, 255, 0.5); }
+  .pilot-meta { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .pilot-name-wrap { font-size: 13px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pilot-role-tag { font-size: 10px; color: var(--gold); font-weight: 700; }
+
+  .room-nick-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .room-nick-row input[type="text"] {
+    padding: 9px 12px;
+  }
+  .room-nick-btn {
+    background: rgba(0, 240, 255, 0.16);
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    padding: 0 14px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  /* ==================== МОБИЛЬНАЯ ИГРОВАЯ АРЕНА ==================== */
+  /* 1. Горизонтальная лента космонавтов */
+  .crew-strip {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 2px 4px;
+    flex-shrink: 0;
+    scrollbar-width: none;
+  }
+  .crew-strip::-webkit-scrollbar { display: none; }
+
+  .m-pilot {
+    position: relative;
+    flex: 0 0 auto;
+    min-width: 96px;
+    max-width: 124px;
+    background: rgba(10, 16, 34, 0.88);
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+    border-radius: 13px;
+    padding: 5px 8px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: border-color 0.2s, opacity 0.35s, transform 0.2s;
+  }
+  .m-pilot.active {
+    border-color: var(--cyan);
+    background: rgba(0, 240, 255, 0.14);
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.24);
+  }
+  .m-pilot.eliminated {
+    opacity: 0.35;
+    border-color: rgba(255, 42, 85, 0.3);
+  }
+  .m-pilot.hit-anim {
+    border-color: var(--danger) !important;
+    background: rgba(255, 42, 85, 0.32) !important;
+    animation: shakeX 0.35s ease;
+  }
+  .m-pilot.zap-hit {
+    border-color: var(--violet) !important;
+    background: rgba(168, 85, 247, 0.3) !important;
+    animation: shakeX 0.3s ease;
+  }
+  .m-pilot-info {
+    min-width: 0;
+    flex: 1;
+  }
+  .m-pilot-name {
+    font-size: 11.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .m-pilot-sub {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    margin-top: 2px;
+  }
+  .m-pilot-score {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--cyan);
+  }
+  .o2-cells { display: flex; gap: 2.5px; }
+  .o2-cell {
+    width: 7px;
+    height: 4.5px;
+    border-radius: 2px;
+    background: var(--cyan);
+  }
+  .o2-cell.lost { background: rgba(255, 255, 255, 0.16); }
+
+  .float-pop {
+    position: absolute;
+    top: -12px;
+    right: 6px;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #05070e;
+    border: 1px solid currentColor;
+    pointer-events: none;
+    animation: popRise 0.9s ease-out forwards;
+    z-index: 20;
+  }
+  @keyframes popRise {
+    0% { opacity: 1; transform: translateY(0) scale(0.9); }
+    100% { opacity: 0; transform: translateY(-18px) scale(1.08); }
+  }
+
+  /* 2. Компактная полоса Квазара + прогресс-бар таймера */
+  .quasar-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(10, 16, 34, 0.85);
+    border: 1px solid rgba(0, 240, 255, 0.22);
+    border-radius: 14px;
+    padding: 7px 10px;
+    flex-shrink: 0;
+  }
+  .quasar-bar.danger {
+    border-color: rgba(255, 42, 85, 0.72);
+    background: rgba(42, 8, 22, 0.88);
+  }
+  .quasar-bar.firing {
+    animation: qRecoil 0.26s ease-out;
+  }
+  @keyframes qRecoil {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+  }
+  .quasar-mini-core {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .quasar-mid {
+    flex: 1;
+    min-width: 0;
+  }
+  .quasar-top-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .quasar-speech {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--cyan);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .quasar-bar.danger .quasar-speech { color: #ff6b8b; }
+  .quasar-bar.gold .quasar-speech { color: var(--gold); }
+
+  .combo-pill {
+    font-size: 10.5px;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(168, 85, 247, 0.24);
+    border: 1px solid rgba(168, 85, 247, 0.7);
+    color: #e9d5ff;
+    flex-shrink: 0;
+  }
+  .combo-pill.hot {
+    background: rgba(251, 191, 36, 0.24);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .timer-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+  }
+  .timer-fill {
+    height: 100%;
+    width: 100%;
+    border-radius: 999px;
+    background: var(--cyan);
+    transform-origin: left center;
+    transition: transform 0.1s linear, background-color 0.2s;
+  }
+  .timer-digits {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--cyan);
+    font-variant-numeric: tabular-nums;
+    min-width: 46px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* 3. Блок вопроса в открытом космосе */
+  .question-hero {
+    text-align: center;
+    padding: 4px 4px 2px;
+    flex-shrink: 0;
+  }
+  .q-meta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .q-cat {
+    color: var(--cyan);
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+  }
+  .q-stats { color: var(--muted); font-weight: 700; }
+
+  .q-title {
+    font-size: clamp(18px, 5vw, 22px);
+    font-weight: 900;
+    line-height: 1.24;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+  }
+  .q-title.flash-ok { color: #a7f3d0; }
+  .q-title.flash-rare { color: #e9d5ff; }
+  .q-title.flash-legend { color: #fef08a; }
+  .q-title.flash-danger { color: #fecdd3; }
+
+  .hint-banner {
+    display: none;
+    margin: 6px auto 0;
+    width: fit-content;
+    max-width: 100%;
+    font-size: 12px;
+    color: var(--gold);
+    background: rgba(251, 191, 36, 0.14);
+    border: 1px dashed rgba(251, 191, 36, 0.6);
+    border-radius: 10px;
+    padding: 4px 10px;
+    font-family: monospace;
+  }
+
+  .live-typing-line {
+    min-height: 18px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #a5f3fc;
+    margin-top: 3px;
+    text-align: center;
+  }
+
+  /* 4. Удобное поле ввода под большой палец */
+  .answer-form {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .answer-form input[type="text"] {
+    flex: 1;
+    border-radius: 999px;
+    padding: 12px 16px;
+    background: rgba(8, 13, 28, 0.94);
+    border: 1.5px solid rgba(0, 240, 255, 0.35);
+    min-height: 48px;
+  }
+  .answer-form input[type="text"].my-turn {
+    border-color: var(--cyan);
+    box-shadow: 0 0 16px rgba(0, 240, 255, 0.22);
+  }
+  .send-btn {
+    min-width: 56px;
+    height: 48px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--cyan), #38bdf8);
+    color: #030712;
+    font-weight: 900;
+    font-size: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .send-btn:disabled { opacity: 0.35; }
+
+  .feedback-line {
+    min-height: 18px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* 5. Три тактических модуля в одну аккуратную линию */
+  .modules-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .mod-btn {
+    background: rgba(10, 16, 34, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 8px 6px;
+    min-height: 42px;
+    color: var(--text);
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-align: center;
+  }
+  .mod-btn:active:not(:disabled) {
+    border-color: var(--cyan);
+    background: rgba(0, 240, 255, 0.16);
+  }
+  .mod-btn:disabled { opacity: 0.28; }
+  .mod-charges {
+    background: rgba(0, 240, 255, 0.2);
+    color: var(--cyan);
+    padding: 1px 5px;
+    border-radius: 999px;
+    font-size: 10.5px;
+  }
+
+  /* 6. Облако названных ответов — занимает оставшееся место */
+  .chips-box {
+    flex: 1;
+    min-height: 36px;
+    overflow-y: auto;
+    padding: 2px 0;
+  }
+  .chips-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+  .chips-empty { font-size: 11.5px; color: var(--muted); opacity: 0.65; }
+  .ans-chip {
+    background: rgba(11, 17, 36, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .ans-chip.rare { border-color: var(--violet); color: #e9d5ff; }
+  .ans-chip.legend { border-color: var(--gold); color: var(--gold); }
+
+  /* Режим открытой мобильной клавиатуры: уплотняем отступы, чтобы ВСЁ помещалось! */
+  body.kb-open header { margin-bottom: 3px; }
+  body.kb-open #gameScreen.active { gap: 5px; }
+  body.kb-open .quasar-bar { padding: 5px 8px; }
+  body.kb-open .quasar-mini-core { width: 32px; height: 32px; }
+  body.kb-open .q-title { font-size: 17px; }
+  body.kb-open .m-pilot { padding: 4px 7px; }
+  body.kb-open .mod-btn { min-height: 36px; padding: 5px 4px; font-size: 11px; }
+  body.kb-open .chips-box { max-height: 52px; }
+
+  /* Итоги */
+  .rank-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(0, 240, 255, 0.16);
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card-bg);
+    border: 1px solid var(--border-soft);
+    padding: 10px 14px;
+    border-radius: 13px;
+    margin-bottom: 8px;
+  }
+
+  /* Модальное окно помощи */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 5, 12, 0.85);
+    z-index: 250;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .help-modal {
+    width: 100%;
+    max-width: 440px;
+    max-height: 88dvh;
+    overflow-y: auto;
+    background: #0d142a;
+    border: 1px solid rgba(0, 240, 255, 0.35);
+    border-radius: 18px;
+    padding: 18px;
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .modal-title { font-size: 16px; font-weight: 900; color: var(--cyan); }
+  .modal-close {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-soft);
+    color: var(--text);
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 20px;
+    cursor: pointer;
+  }
+  .rule-item {
+    display: flex;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-soft);
+    padding: 9px 11px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    color: #dbe4ff;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="fxCanvas"></canvas>
+<div class="damage-vignette" id="damageVignette"></div>
+<div class="frost-vignette" id="frostVignette"></div>
+<div class="toast" id="toastBox">Готово!</div>
+
+<!-- Модальное окно "Как играть" -->
+<div class="modal-backdrop" id="helpBackdrop" onclick="handleBackdropClick(event)">
+  <div class="help-modal">
+    <div class="modal-head">
+      <div class="modal-title">📖 Как играть</div>
+      <button class="modal-close" onclick="closeHelp()">×</button>
+    </div>
+    <div class="rule-item"><span>⚡</span><div><strong>Сбрасывай заряд:</strong> введи ответ по теме до конца таймера. Повторяться нельзя, время с каждым кругом уменьшается!</div></div>
+    <div class="rule-item"><span>💎</span><div><strong>Очки и Варп:</strong> обычный ответ — <strong>100</strong>, редкий — <strong>200</strong>, легендарный — <strong>350</strong>. Серия разгоняет множитель до <strong>x3.0</strong>.</div></div>
+    <div class="rule-item"><span>🫧</span><div><strong>Кислород (O₂):</strong> 3 баллона на пилота. Не успел — пробоина (-1 O₂). Опечатки в 1–2 буквы прощаются.</div></div>
+    <div class="rule-item"><span>🛠️</span><div><strong>Модули (по 1 разу):</strong> ❄️ +6 секунд, 📡 шифр ответа, 🔀 смена темы.</div></div>
+    <div class="rule-item"><span>🌐</span><div><strong>Кроссплей с ПК:</strong> игроки с телефонов, планшетов и ПК спокойно играют в одной комнате по коду или ссылке!</div></div>
+    <button class="primary-btn" style="margin-top:6px;" onclick="closeHelp()">Понятно, погнали! 🚀</button>
+  </div>
+</div>
+
+<div class="app-shell">
+  <header>
+    <div class="brand">
+      <span style="font-size:19px;">🪐</span>
+      <span class="brand-title">ОРБИТА</span>
+      <span class="brand-tag" id="dbStatsBadge">ЗАГРУЗКА...</span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn help" onclick="openHelp()" title="Как играть">❓</button>
+      <button class="icon-btn active" id="musicToggle" onclick="toggleMusic()" title="Музыка">🎵</button>
+      <button class="icon-btn active" id="soundToggle" onclick="toggleSound()" title="Звуки">🔊</button>
+      <button class="icon-btn exit-game" onclick="abortGame()">← Выйти</button>
+    </div>
+  </header>
+
+  <!-- ==================== ЭКРАН 1: МОБИЛЬНОЕ ЛОББИ ==================== -->
+  <div id="lobbyScreen" class="screen active">
+    <div id="corsAlert" style="display:none; background:rgba(255,42,85,0.18); border:1px solid var(--danger); border-radius:12px; padding:10px; margin-bottom:10px; font-size:12px; line-height:1.4;">
+      ⚠️ Не удалось загрузить базу вопросов (<code>manifest.json</code>). Открой игру по ссылке GitHub Pages или через локальный сервер.
+    </div>
+
+    <!-- Компактный профиль пилота -->
+    <div class="card">
+      <div class="pilot-top-row">
+        <div class="pilot-avatar-box" id="astroPreview"></div>
+        <div class="pilot-name-col">
+          <label class="field-label" for="pilotNameInput">✏️ Твой никнейм</label>
+          <input type="text" id="pilotNameInput" value="Командор" maxlength="16" placeholder="Введи свой ник...">
+        </div>
+      </div>
+      <div class="swatch-row">
+        <span>Броня</span>
+        <div class="swatches" id="suitSwatches"></div>
+      </div>
+      <div class="swatch-row">
+        <span>Визор</span>
+        <div class="swatches" id="visorSwatches"></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; padding-top:8px; border-top:1px solid var(--border-soft); font-size:12px; color:var(--muted);">
+        <span>📱 Мобильная версия</span>
+        <span>🏆 Рекорд: <strong id="bestScoreVal" style="color:var(--cyan);">0</strong></span>
+      </div>
+    </div>
+
+    <!-- Выбор режима -->
+    <div class="mode-tabs">
+      <button class="tab-btn active" id="tabOnline" onclick="selectMode('online')">
+        <div class="tab-title">🌐 Онлайн</div>
+        <div class="tab-sub">С друзьями (2–8)</div>
+      </button>
+      <button class="tab-btn" id="tabHotseat" onclick="selectMode('hotseat')">
+        <div class="tab-title">👥 На одном</div>
+        <div class="tab-sub">Передавая телефон</div>
+      </button>
+    </div>
+
+    <!-- Онлайн P2P -->
+    <div id="onlineSetupPanel" class="card">
+      <div class="section-label" style="color:var(--cyan);">⚡ Онлайн-станция (P2P)</div>
+      <button class="primary-btn" id="createRoomBtn" onclick="createP2PRoom()">🚀 Создать комнату</button>
+
+      <form onsubmit="handleJoinSubmit(event)" style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border-soft);">
+        <div class="section-label" style="margin-bottom:4px;">📡 Войти по коду от друга</div>
+        <div class="join-inline">
+          <input type="text" id="joinCodeInput" class="code-input" maxlength="120" placeholder="4821 или ORB-4821" autocomplete="off">
+          <button type="submit" class="secondary-btn" id="joinRoomBtn" style="width:auto; padding:0 18px; white-space:nowrap;">Войти →</button>
+        </div>
+      </form>
+      <div class="status-msg" id="p2pStatusMsg"></div>
+    </div>
+
+    <!-- Локальный режим -->
+    <div id="localSetupPanel" style="display:none;">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <div class="section-label" style="margin-bottom:0;">Экипаж (<span id="crewCount">0</span>/8)</div>
+          <button type="button" class="ghost-btn" style="min-height:32px; padding:4px 10px; font-size:12px;" onclick="addCrewMember()">+ Пилот</button>
+        </div>
+        <div class="crew-list" id="crewList"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <div class="section-label" style="margin-bottom:0;">Сектора (паки тем)</div>
+          <button type="button" class="ghost-btn" id="toggleAllPacksBtn" style="min-height:32px; padding:4px 10px; font-size:11.5px;" onclick="toggleAllPacks()">🌌 Снять всё</button>
+        </div>
+        <div class="pack-grid" id="packGrid"></div>
+        <div id="selectedSummary" style="font-size:12px; color:var(--muted); text-align:center; margin-bottom:10px; font-weight:600;"></div>
+        <button class="primary-btn" id="launchBtn" onclick="launchLocalMission()">Начать приключение! 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ЭКРАН 2: КОМНАТА ОЖИДАНИЯ P2P ==================== -->
+  <div id="onlineRoomScreen" class="screen">
+    <div class="room-code-box">
+      <div>
+        <div style="font-size:10px; color:var(--muted); font-weight:800; letter-spacing:1px;" id="roomRoleBadge">P2P СТАНЦИЯ</div>
+        <div class="room-code-val" id="displayRoomCode">ORB-0000</div>
+      </div>
+      <button class="ghost-btn" style="border-color:rgba(255,42,85,0.45); color:#fda4af;" onclick="leaveP2PRoom()">🚪 Выйти</button>
+    </div>
+
+    <div class="room-share-row">
+      <button class="ghost-btn" onclick="copyRoomCode()">📋 Скопировать код</button>
+      <button class="ghost-btn" onclick="shareInviteLink()">🔗 Пригласить</button>
+    </div>
+
+    <!-- Профиль игрока внутри комнаты -->
+    <div class="card" style="padding:12px;">
+      <form class="room-nick-row" onsubmit="applyRoomProfileChange(event)">
+        <input type="text" id="roomNickInput" maxlength="16" placeholder="Твой никнейм..." autocomplete="off">
+        <button type="submit" class="room-nick-btn">✏️ Ник</button>
+      </form>
+      <div class="swatch-row" style="margin-top:6px;">
+        <span>Броня</span>
+        <div class="swatches" id="roomSuitSwatches"></div>
+      </div>
+      <div class="swatch-row" style="margin-top:6px;">
+        <span>Визор</span>
+        <div class="swatches" id="roomVisorSwatches"></div>
+      </div>
+    </div>
+
+    <!-- Список подключённых игроков -->
+    <div class="section-label">Экипаж на орбите (<span id="onlineCrewCount">1</span>/8)</div>
+    <div class="online-crew-grid" id="onlineCrewGrid"></div>
+
+    <!-- Паки тем -->
+    <div class="card" style="padding:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <div class="section-label" style="margin-bottom:0;" id="roomPacksTitle">Сектора полёта</div>
+        <button type="button" class="ghost-btn" id="roomToggleAllBtn" style="min-height:30px; padding:3px 9px; font-size:11px;" onclick="toggleAllPacks()">🌌 Снять всё</button>
+      </div>
+      <div class="pack-grid" id="onlinePackGrid"></div>
+      <div id="onlineSelectedSummary" style="font-size:11.5px; color:var(--muted); text-align:center; font-weight:600;"></div>
+    </div>
+
+    <div id="hostStartControls">
+      <button class="primary-btn" id="hostLaunchBtn" onclick="hostStartOnlineGame()">Начать приключение! 🚀</button>
+      <div id="hostMinNote" style="text-align:center; font-size:11.5px; color:var(--muted); margin-top:6px;"></div>
+    </div>
+
+    <div id="clientWaitControls" style="display:none; text-align:center; padding:14px; background:rgba(0,240,255,0.08); border:1px dashed var(--border); border-radius:14px;">
+      <div style="font-size:13.5px; font-weight:800; color:var(--cyan);">⏳ Ждём старта от капитана...</div>
+    </div>
+  </div>
+
+  <!-- ==================== ЭКРАН 3: МОБИЛЬНАЯ ИГРОВАЯ АРЕНА ==================== -->
+  <div id="gameScreen" class="screen">
+    <!-- 1. Горизонтальная лента пилотов -->
+    <div class="crew-strip" id="playersStrip"></div>
+
+    <!-- 2. Компактный Квазар + Таймер-бар -->
+    <div class="quasar-bar" id="quasarBar">
+      <div class="quasar-mini-core" id="quasarCore"></div>
+      <div class="quasar-mid">
+        <div class="quasar-top-meta">
+          <div class="quasar-speech" id="quasarSpeech">Ядро Квазар активно!</div>
+          <span class="combo-pill" id="comboPill">x1.0</span>
+        </div>
+        <div class="timer-track">
+          <div class="timer-fill" id="timerFill"></div>
+        </div>
+      </div>
+      <div class="timer-digits" id="timerDigits">15.0с</div>
+    </div>
+
+    <!-- 3. Вопрос -->
+    <div class="question-hero" id="questionHero">
+      <div class="q-meta">
+        <span class="q-cat" id="qCategory">КАТЕГОРИЯ</span>
+        <span class="q-stats"><strong id="usedCount" style="color:var(--text);">0</strong>/<span id="totalCount">0</span> • СЕРИЯ <strong id="streakCount" style="color:var(--cyan);">0</strong></span>
+      </div>
+      <div class="q-title" id="qTitle">Загрузка...</div>
+      <div class="hint-banner" id="hintBanner"></div>
+      <div class="live-typing-line" id="liveTypingLine"></div>
+    </div>
+
+    <!-- 4. Поле ввода ответа -->
+    <form class="answer-form" onsubmit="handleAnswerSubmit(event)">
+      <input type="text" id="answerInput" placeholder="Введи ответ..." autocomplete="off" autocorrect="off" autocapitalize="sentences" enterkeyhint="send">
+      <button type="submit" class="send-btn" id="sendBtn">⚡</button>
+    </form>
+
+    <div class="feedback-line" id="feedbackLine"></div>
+
+    <!-- 5. Три тактических модуля -->
+    <div class="modules-bar">
+      <button type="button" class="mod-btn" id="modCryo" onclick="requestUseModule('cryo')">
+        <span>❄️ +6с</span>
+        <span class="mod-charges" id="chgCryo">1</span>
+      </button>
+      <button type="button" class="mod-btn" id="modScan" onclick="requestUseModule('scan')">
+        <span>📡 Шифр</span>
+        <span class="mod-charges" id="chgScan">1</span>
+      </button>
+      <button type="button" class="mod-btn" id="modJump" onclick="requestUseModule('jump')">
+        <span>🔀 Тема</span>
+        <span class="mod-charges" id="chgJump">1</span>
+      </button>
+    </div>
+
+    <!-- 6. Названные ответы -->
+    <div class="chips-box">
+      <div class="chips-wrap" id="chipsWrap">
+        <span class="chips-empty">Названные варианты появятся здесь...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ЭКРАН 4: ИТОГИ ==================== -->
+  <div id="resultScreen" class="screen" style="text-align:center; padding-top:8px;">
+    <div class="rank-badge" id="rankBadge">🏆 ПОБЕДИТЕЛЬ ЭКИПАЖА</div>
+    <h2 id="resultHeading" style="font-size:22px; font-weight:900; margin-bottom:6px;">Миссия завершена!</h2>
+    <p id="resultSub" style="font-size:13px; color:var(--muted); margin-bottom:16px;"></p>
+
+    <div id="resultBoard" style="margin-bottom:18px;"></div>
+
+    <div id="resultActionsLocal" style="display:flex; flex-direction:column; gap:10px;">
+      <button class="primary-btn" onclick="launchLocalMission()">Новое приключение! 🚀</button>
+      <button class="ghost-btn" style="width:100%;" onclick="abortGame()">В главное меню</button>
+    </div>
+
+    <div id="resultActionsOnline" style="display:none; flex-direction:column; gap:10px;">
+      <button class="primary-btn" id="onlinePlayAgainBtn" onclick="hostReturnToRoom()">🔄 Вернуться в комнату</button>
+      <div id="clientResultWait" style="display:none; color:var(--cyan); font-size:13px; font-weight:700; padding:6px;">
+        ⏳ Ожидаем возврат экипажа от хоста...
+      </div>
+      <button class="ghost-btn" style="width:100%;" onclick="leaveP2PRoom()">🚪 Покинуть станцию</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// === АДАПТАЦИЯ ПОД МОБИЛЬНУЮ КЛАВИАТУРУ (visualViewport) ===
+(function initMobileViewport() {
+  const fullH = window.innerHeight;
+  function syncViewport() {
+    const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    document.documentElement.style.setProperty('--app-h', Math.round(h) + 'px');
+    const kbOpen = h < fullH * 0.78;
+    document.body.classList.toggle('kb-open', kbOpen);
+    if (window.scrollY !== 0 && document.body.classList.contains('in-game')) {
+      window.scrollTo(0, 0);
+    }
+  }
+  syncViewport();
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncViewport);
+  }
+  window.addEventListener('resize', syncViewport);
+})();
+
+function haptic(pattern) {
+  try {
+    if (navigator.vibrate) navigator.vibrate(pattern);
+  } catch (e) {}
+}
+
+// === УВЕДОМЛЕНИЯ ===
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toastBox');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+}
+
+// === ЗАГРУЗЧИК БАЗЫ ВОПРОСОВ ===
+let PACKS_BASE_URL = './data/packs/';
+let PACK_MANIFEST = null;
+const PACK_CACHE = new Map();
+let selectedPackIds = new Set();
+
+async function loadManifest() {
+  const candidates = ['./data/packs/', './'];
+  let loaded = null;
+  for (const base of candidates) {
+    try {
+      const res = await fetch(`${base}manifest.json`, { cache: 'no-store' });
+      if (res.ok) {
+        loaded = await res.json();
+        PACKS_BASE_URL = base;
+        break;
+      }
+    } catch (e) {}
+  }
+
+  if (loaded) {
+    PACK_MANIFEST = loaded;
+    document.getElementById('dbStatsBadge').textContent = `${PACK_MANIFEST.totalTopics} ТЕМ`;
+    selectedPackIds = new Set(PACK_MANIFEST.packs.map(p => p.id));
+    renderPackSelectors();
+  } else {
+    document.getElementById('dbStatsBadge').textContent = 'ОШИБКА БАЗЫ';
+    document.getElementById('corsAlert').style.display = 'block';
+  }
+}
+
+function renderPackSelectors() {
+  if (!PACK_MANIFEST) return;
+  let selTopics = 0, selAnswers = 0;
+  const isClientInRoom = net.active && net.role === 'client';
+
+  const cardsHtml = PACK_MANIFEST.packs.map(p => {
+    const isAct = selectedPackIds.has(p.id);
+    if (isAct) { selTopics += p.topicsCount; selAnswers += p.answersCount; }
+    const clickAttr = isClientInRoom ? 'disabled' : `onclick="togglePack('${p.id}')"`;
+    return `
+      <button type="button" class="pack-btn ${isAct ? 'active' : ''}" ${clickAttr}>
+        <span>${p.icon} ${p.title}</span>
+        <span class="pack-count">${p.topicsCount} тем</span>
+      </button>
+    `;
+  }).join('');
+
+  const summaryHtml = selTopics > 0
+    ? `В пуле: <strong style="color:var(--cyan);">${selTopics} тем</strong> • ${selAnswers.toLocaleString('ru-RU')} ответов`
+    : `<span style="color:var(--danger);">Выберите хотя бы один пакет!</span>`;
+
+  const allSelected = selectedPackIds.size === PACK_MANIFEST.packs.length;
+  const toggleText = allSelected ? '🌌 Снять всё' : '🌌 Выбрать всё';
+
+  const localGrid = document.getElementById('packGrid');
+  if (localGrid) localGrid.innerHTML = cardsHtml;
+  const localSum = document.getElementById('selectedSummary');
+  if (localSum) localSum.innerHTML = summaryHtml;
+  const localAll = document.getElementById('toggleAllPacksBtn');
+  if (localAll) localAll.textContent = toggleText;
+
+  const onlineGrid = document.getElementById('onlinePackGrid');
+  if (onlineGrid) onlineGrid.innerHTML = cardsHtml;
+  const onlineSum = document.getElementById('onlineSelectedSummary');
+  if (onlineSum) onlineSum.innerHTML = summaryHtml;
+  const onlineAll = document.getElementById('roomToggleAllBtn');
+  if (onlineAll) {
+    onlineAll.style.display = isClientInRoom ? 'none' : 'inline-flex';
+    onlineAll.textContent = toggleText;
+  }
+}
+
+function togglePack(packId) {
+  if (net.active && net.role === 'client') return;
+  if (selectedPackIds.has(packId)) selectedPackIds.delete(packId);
+  else selectedPackIds.add(packId);
+  renderPackSelectors();
+  if (net.active && net.role === 'host') broadcastLobbyState();
+}
+
+function toggleAllPacks() {
+  if (!PACK_MANIFEST || (net.active && net.role === 'client')) return;
+  if (selectedPackIds.size === PACK_MANIFEST.packs.length) selectedPackIds.clear();
+  else selectedPackIds = new Set(PACK_MANIFEST.packs.map(p => p.id));
+  renderPackSelectors();
+  if (net.active && net.role === 'host') broadcastLobbyState();
+}
+
+async function fetchSelectedPacks() {
+  if (!PACK_MANIFEST) throw new Error('База вопросов не загружена.');
+  const ids = [...selectedPackIds];
+  const metas = PACK_MANIFEST.packs.filter(p => ids.includes(p.id));
+  const arrays = await Promise.all(metas.map(async (meta) => {
+    if (PACK_CACHE.has(meta.id)) return PACK_CACHE.get(meta.id);
+    const res = await fetch(`${PACKS_BASE_URL}${meta.file}`);
+    if (!res.ok) throw new Error(`Не удалось загрузить ${meta.file}`);
+    const data = await res.json();
+    PACK_CACHE.set(meta.id, data);
+    return data;
+  }));
+  return arrays.flat();
+}
+
+// === АДАПТИВНЫЙ КОСМИЧЕСКИЙ ЭМБИЕНТ И ЗВУКИ (ОБЛЕГЧЁННЫЙ ДЛЯ ТЕЛЕФОНОВ) ===
+let soundEnabled = true;
+let musicEnabled = true;
+let audioCtx = null;
+
+function getAudioContext() {
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(() => {});
+  }
+  return audioCtx;
+}
+
+function ensureAudio() {
+  const ctx = getAudioContext();
+  if (musicEnabled && ctx) SpaceAmbient.start();
+  if (!soundEnabled) return null;
+  return ctx;
+}
+
+function playTone(freq, duration, type = 'sine', gainVal = 0.08, endFreq = null) {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, ctx.currentTime);
+  if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, ctx.currentTime + duration);
+  gain.gain.setValueAtTime(gainVal, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start();
+  osc.stop(ctx.currentTime + duration);
+}
+
+const SFX = {
+  ok: () => { playTone(520, 0.12, 'triangle', 0.09, 780); },
+  rare: () => { playTone(580, 0.14, 'triangle', 0.1, 880); setTimeout(() => playTone(880, 0.18, 'sine', 0.09, 1170), 90); },
+  legend: () => { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.2, 'triangle', 0.09), i * 65)); },
+  err: () => {
+    playTone(940, 0.07, 'sawtooth', 0.08, 250);
+    setTimeout(() => playTone(560, 0.11, 'square', 0.06, 130), 55);
+  },
+  tick: () => { playTone(880, 0.035, 'square', 0.03); },
+  module: () => { playTone(320, 0.2, 'sine', 0.09, 960); },
+  warp: () => { playTone(220, 0.3, 'sine', 0.08, 880); },
+  join: () => { playTone(440, 0.1, 'sine', 0.07, 660); },
+  damage: () => {
+    playTone(720, 0.24, 'sawtooth', 0.13, 75);
+    setTimeout(() => playTone(165, 0.38, 'sawtooth', 0.15, 38), 65);
+  }
+};
+
+// Лёгкий по CPU, но полноценный адаптивный эмбиент (ускоряется при нехватке времени)
+const SpaceAmbient = (() => {
+  let running = false;
+  let urgency = 0.0;
+  let masterGain = null;
+  let padBus = null;
+  let padFilter = null;
+  let tensionGain = null;
+  let chordIdx = 0;
+  let pulseStep = 0;
+
+  const CALM_CHORDS = [
+    { sub: 55.00, notes: [110.00, 164.81, 220.00, 261.63] },
+    { sub: 43.65, notes: [87.31,  130.81, 174.61, 220.00] },
+    { sub: 65.41, notes: [130.81, 196.00, 246.94, 329.63] },
+    { sub: 41.20, notes: [82.41,  123.47, 164.81, 246.94] }
+  ];
+  const TENSE_CHORDS = [
+    { sub: 55.00, notes: [110.00, 116.54, 155.56, 233.08] },
+    { sub: 51.91, notes: [103.83, 110.00, 146.83, 246.94] },
+    { sub: 49.00, notes: [98.00,  103.83, 138.59, 220.00] },
+    { sub: 46.25, notes: [92.50,  110.00, 130.81, 233.08] }
+  ];
+  const PULSE_BASS = [55.00, 55.00, 58.27, 55.00, 65.41, 58.27, 55.00, 61.74];
+
+  function setupBus(ctx) {
+    if (masterGain) return;
+    masterGain = ctx.createGain();
+    masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+    masterGain.connect(ctx.destination);
+
+    padFilter = ctx.createBiquadFilter();
+    padFilter.type = 'lowpass';
+    padFilter.frequency.setValueAtTime(600, ctx.currentTime);
+    padFilter.Q.setValueAtTime(0.9, ctx.currentTime);
+
+    padBus = ctx.createGain();
+    padBus.gain.setValueAtTime(0.75, ctx.currentTime);
+    padBus.connect(padFilter);
+    padFilter.connect(masterGain);
+
+    // Тревожный дрон (2 осциллятора для минимальной нагрузки на телефон)
+    tensionGain = ctx.createGain();
+    tensionGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+    const tf = ctx.createBiquadFilter();
+    tf.type = 'lowpass';
+    tf.frequency.setValueAtTime(320, ctx.currentTime);
+    tf.connect(tensionGain);
+    tensionGain.connect(masterGain);
+
+    [55.00, 58.27].forEach((freq, i) => {
+      const o = ctx.createOscillator();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(freq, ctx.currentTime);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(i === 0 ? 0.2 : 0.16, ctx.currentTime);
+      o.connect(g);
+      g.connect(tf);
+      o.start();
+    });
+  }
+
+  function playPadChord() {
+    if (!running || !musicEnabled) return;
+    const ctx = getAudioContext();
+    if (!ctx || !padBus || ctx.state !== 'running') return;
+    const now = ctx.currentTime;
+    const isTense = urgency > 0.45;
+    const bank = isTense ? TENSE_CHORDS : CALM_CHORDS;
+    const chord = bank[chordIdx % bank.length];
+    chordIdx++;
+
+    const duration = Math.max(4.4, 10.6 - urgency * 5.8);
+    const attack = Math.max(0.7, 2.8 - urgency * 2.0);
+
+    chord.notes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = idx === 0 ? 'sine' : 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      const peak = idx === 0 ? 0.08 : 0.045;
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(peak, now + attack);
+      gain.gain.linearRampToValueAtTime(peak * 0.75, now + duration - attack * 0.7);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(padBus);
+      osc.start(now);
+      osc.stop(now + duration + 0.12);
+    });
+  }
+
+  function scheduleChordLoop() {
+    if (!running) return;
+    playPadChord();
+    const nextMs = Math.max(3100, Math.round(8200 - urgency * 5100));
+    setTimeout(scheduleChordLoop, nextMs);
+  }
+
+  function schedulePulseLoop() {
+    if (!running) return;
+    if (musicEnabled && urgency > 0.18) {
+      const ctx = getAudioContext();
+      if (ctx && masterGain && ctx.state === 'running') {
+        const now = ctx.currentTime;
+        const intense = Math.min(1, (urgency - 0.18) / 0.82);
+        const bassFreq = PULSE_BASS[pulseStep % PULSE_BASS.length];
+        pulseStep++;
+
+        const osc = ctx.createOscillator();
+        const filt = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+        osc.type = intense > 0.5 ? 'sawtooth' : 'triangle';
+        osc.frequency.setValueAtTime(bassFreq * (intense > 0.75 && pulseStep % 2 === 0 ? 2 : 1), now);
+        filt.type = 'lowpass';
+        filt.frequency.setValueAtTime(220 + intense * 880, now);
+        filt.frequency.exponentialRampToValueAtTime(95, now + 0.18);
+
+        const vol = 0.045 + intense * 0.14;
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.21);
+
+        osc.connect(filt);
+        filt.connect(gain);
+        gain.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + 0.23);
+
+        if (intense > 0.58 && pulseStep % 2 === 0) {
+          const ping = ctx.createOscillator();
+          const pg = ctx.createGain();
+          ping.type = 'sine';
+          ping.frequency.setValueAtTime(intense > 0.8 ? 932.33 : 622.25, now);
+          pg.gain.setValueAtTime(0.0001, now);
+          pg.gain.linearRampToValueAtTime(0.025 + intense * 0.025, now + 0.012);
+          pg.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+          ping.connect(pg);
+          pg.connect(masterGain);
+          ping.start(now);
+          ping.stop(now + 0.24);
+        }
+      }
+    }
+    const nextPulseMs = Math.round(740 - urgency * 545);
+    setTimeout(schedulePulseLoop, Math.max(185, nextPulseMs));
+  }
+
+  function applyUrgencyAudio() {
+    if (!audioCtx || !padFilter) return;
+    const now = audioCtx.currentTime;
+    padFilter.frequency.setTargetAtTime(580 + urgency * 1300, now, 0.25);
+    if (tensionGain) {
+      const droneVol = urgency > 0.32 ? Math.pow((urgency - 0.32) / 0.68, 1.4) * 0.12 : 0.0001;
+      tensionGain.gain.setTargetAtTime(Math.max(0.0001, droneVol), now, 0.25);
+    }
+  }
+
+  return {
+    start() {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      setupBus(ctx);
+      if (!running) {
+        running = true;
+        scheduleChordLoop();
+        schedulePulseLoop();
+      }
+      if (masterGain && musicEnabled) {
+        masterGain.gain.cancelScheduledValues(ctx.currentTime);
+        masterGain.gain.setTargetAtTime(0.32, ctx.currentTime, 0.6);
+      }
+      applyUrgencyAudio();
+    },
+    setUrgency(level) {
+      const clamped = Math.max(0, Math.min(1, level || 0));
+      if (Math.abs(clamped - urgency) < 0.02) return;
+      urgency = clamped;
+      applyUrgencyAudio();
+    },
+    setEnabled(flag) {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      if (flag) this.start();
+      else if (masterGain) {
+        masterGain.gain.cancelScheduledValues(ctx.currentTime);
+        masterGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.2);
+      }
+    }
+  };
+})();
+
+document.addEventListener('pointerdown', () => { if (musicEnabled) SpaceAmbient.start(); }, { once: true });
+
+function toggleMusic() {
+  musicEnabled = !musicEnabled;
+  const btn = document.getElementById('musicToggle');
+  btn.textContent = musicEnabled ? '🎵' : '🔇';
+  btn.classList.toggle('active', musicEnabled);
+  SpaceAmbient.setEnabled(musicEnabled);
+  showToast(musicEnabled ? '🎵 Музыка включена' : '🔇 Музыка выключена');
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById('soundToggle');
+  btn.textContent = soundEnabled ? '🔊' : '🔈';
+  btn.classList.toggle('active', soundEnabled);
+  showToast(soundEnabled ? '🔊 Звуки включены' : '🔈 Звуки выключены');
+}
+
+// === ЛЁГКИЙ ON-DEMAND FX CANVAS (0% CPU В ПРОСТОЕ, DPR=1) ===
+const beams = [];
+const sparks = [];
+let fxActive = false;
+let wakeFx = () => {};
+
+function buildBolt(x1, y1, x2, y2, segs = 8, jitter = 14) {
+  const pts = [{ x: x1, y: y1 }];
+  const dx = x2 - x1, dy = y2 - y1;
+  const dist = Math.hypot(dx, dy) || 1;
+  const nx = -dy / dist, ny = dx / dist;
+  for (let s = 1; s < segs; s++) {
+    const t = s / segs;
+    const off = (Math.random() - 0.5) * 2 * Math.sin(t * Math.PI) * jitter;
+    pts.push({ x: x1 + dx * t + nx * off, y: y1 + dy * t + ny * off });
+  }
+  pts.push({ x: x2, y: y2 });
+  return pts;
+}
+
+function fireMiniBeam(targetPlayerId, kind, color) {
+  const qEl = document.getElementById('quasarCore');
+  const pEl = document.getElementById(`pcard-${targetPlayerId}`);
+  if (!qEl || !pEl) return;
+  const qr = qEl.getBoundingClientRect();
+  const pr = pEl.getBoundingClientRect();
+  const x1 = qr.left + qr.width / 2;
+  const y1 = qr.top + qr.height / 2;
+  const x2 = Math.max(16, Math.min(window.innerWidth - 16, pr.left + pr.width / 2));
+  const y2 = pr.top + pr.height / 2;
+
+  beams.push({
+    kind, color, x1, y1, x2, y2,
+    life: 1.0,
+    decay: kind === 'laser' ? 0.045 : 0.06,
+    pts: buildBolt(x1, y1, x2, y2, 7, kind === 'laser' ? 8 : 14)
+  });
+
+  const cnt = kind === 'laser' ? 12 : 8;
+  for (let i = 0; i < cnt; i++) {
+    const ang = (Math.PI * 2 * i) / cnt + Math.random() * 0.4;
+    const sp = 2.5 + Math.random() * 4;
+    sparks.push({ x: x2, y: y2, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, life: 1, color });
+  }
+  wakeFx();
+}
+
+(function initLiteFx() {
+  const canvas = document.getElementById('fxCanvas');
+  const ctx = canvas.getContext('2d', { alpha: true });
+  let w = 0, h = 0;
+  function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function frame() {
+    ctx.clearRect(0, 0, w, h);
+    if (beams.length === 0 && sparks.length === 0) {
+      fxActive = false;
+      return;
+    }
+
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.globalCompositeOperation = 'lighter';
+
+    for (let i = beams.length - 1; i >= 0; i--) {
+      const b = beams[i];
+      b.life -= b.decay;
+      if (b.life <= 0) { beams.splice(i, 1); continue; }
+
+      if (b.kind === 'laser') {
+        ctx.globalAlpha = b.life * 0.45;
+        ctx.strokeStyle = b.color;
+        ctx.lineWidth = 14 * b.life + 3;
+        ctx.beginPath(); ctx.moveTo(b.x1, b.y1); ctx.lineTo(b.x2, b.y2); ctx.stroke();
+
+        ctx.globalAlpha = b.life;
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 3.5 * b.life + 1;
+        ctx.beginPath(); ctx.moveTo(b.x1, b.y1); ctx.lineTo(b.x2, b.y2); ctx.stroke();
+      } else {
+        ctx.globalAlpha = b.life * 0.55;
+        ctx.strokeStyle = b.color;
+        ctx.lineWidth = 7 * b.life + 2;
+        ctx.beginPath(); ctx.moveTo(b.pts[0].x, b.pts[0].y);
+        for (let k = 1; k < b.pts.length; k++) ctx.lineTo(b.pts[k].x, b.pts[k].y);
+        ctx.stroke();
+
+        ctx.globalAlpha = b.life;
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2 * b.life + 0.6;
+        ctx.beginPath(); ctx.moveTo(b.pts[0].x, b.pts[0].y);
+        for (let k = 1; k < b.pts.length; k++) ctx.lineTo(b.pts[k].x, b.pts[k].y);
+        ctx.stroke();
+      }
+    }
+
+    ctx.globalCompositeOperation = 'source-over';
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i];
+      p.x += p.vx; p.y += p.vy; p.vx *= 0.92; p.vy *= 0.92; p.life -= 0.055;
+      if (p.life <= 0) { sparks.splice(i, 1); continue; }
+      ctx.globalAlpha = p.life;
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x - 2, p.y - 2, 4, 4);
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+
+  wakeFx = () => {
+    if (!fxActive) { fxActive = true; requestAnimationFrame(frame); }
+  };
+})();
+
+// === ПОМОЩЬ ===
+let isHelpOpen = false;
+function openHelp() { isHelpOpen = true; document.getElementById('helpBackdrop').classList.add('open'); }
+function closeHelp() { isHelpOpen = false; document.getElementById('helpBackdrop').classList.remove('open'); }
+function handleBackdropClick(e) { if (e.target.id === 'helpBackdrop') closeHelp(); }
+
+// === SVG-ГРАФИКА ===
+const SUIT_COLORS = ['#e2e8f0', '#ff4d6d', '#10b981', '#f59e0b', '#a855f7', '#38bdf8', '#fb7185', '#a3e635'];
+const VISOR_COLORS = ['#00f0ff', '#fbbf24', '#ff2a55', '#4ade80', '#e879f9', '#fb923c', '#ffffff', '#818cf8'];
+let customizer = { suit: SUIT_COLORS[0], visor: VISOR_COLORS[0] };
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+}
+
+function renderAstronaut(suit, visor, size = 48) {
+  return `
+    <svg width="${size}" height="${size}" viewBox="0 0 100 100">
+      <rect x="20" y="45" width="60" height="36" rx="11" fill="${suit}" opacity="0.65"/>
+      <rect x="28" y="50" width="44" height="38" rx="12" fill="${suit}"/>
+      <rect x="38" y="61" width="24" height="10" rx="4" fill="#0a0f20" opacity="0.7"/>
+      <circle cx="44" cy="66" r="2.2" fill="${visor}"/>
+      <circle cx="56" cy="66" r="2.2" fill="#ff2a55"/>
+      <line x1="50" y1="16" x2="50" y2="6" stroke="${suit}" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="50" cy="6" r="4" fill="${visor}"/>
+      <circle cx="50" cy="35" r="22" fill="${suit}"/>
+      <rect x="33" y="25" width="34" height="19" rx="9.5" fill="${visor}"/>
+      <path d="M 39 29 Q 46 27 54 29" stroke="rgba(255,255,255,0.75)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </svg>
+  `;
+}
+
+function renderMiniQuasar(mood = 'normal') {
+  const c1 = mood === 'danger' ? '#ff2a55' : mood === 'gold' ? '#fbbf24' : mood === 'rare' ? '#a855f7' : '#00f0ff';
+  const c2 = mood === 'danger' ? '#ff8fa3' : mood === 'gold' ? '#fef08a' : '#7c3aed';
+  return `
+    <svg width="38" height="38" viewBox="0 0 96 96">
+      <circle cx="48" cy="48" r="40" fill="none" stroke="${c2}" stroke-width="2.5" stroke-dasharray="14 8"/>
+      <ellipse cx="48" cy="48" rx="34" ry="15" transform="rotate(30 48 48)" fill="none" stroke="${c1}" stroke-width="2.2"/>
+      <polygon points="48,24 68,36 68,60 48,72 28,60 28,36" fill="#070b18" stroke="${c1}" stroke-width="3"/>
+      <circle cx="48" cy="48" r="8" fill="${c1}"/>
+      <circle cx="48" cy="48" r="3.5" fill="#ffffff"/>
+    </svg>
+  `;
+}
+
+// === ЛОББИ И ПРОФИЛЬ ===
+let selectedMode = 'online';
+let crewDraft = [];
+
+function getSavedPilotName(fallback = 'Командор') {
+  const inp = document.getElementById('pilotNameInput');
+  return (inp ? inp.value : '').trim() || fallback;
+}
+
+function saveProfilePrefs() {
+  try {
+    const nick = document.getElementById('pilotNameInput')?.value.trim();
+    if (nick) localStorage.setItem('orbita_pilot_name', nick);
+    localStorage.setItem('orbita_suit', customizer.suit);
+    localStorage.setItem('orbita_visor', customizer.visor);
+  } catch (e) {}
+}
+
+function initLobby() {
+  try {
+    const savedName = localStorage.getItem('orbita_pilot_name');
+    const savedSuit = localStorage.getItem('orbita_suit');
+    const savedVisor = localStorage.getItem('orbita_visor');
+    if (savedName) document.getElementById('pilotNameInput').value = savedName;
+    if (savedSuit && SUIT_COLORS.includes(savedSuit)) customizer.suit = savedSuit;
+    if (savedVisor && VISOR_COLORS.includes(savedVisor)) customizer.visor = savedVisor;
+  } catch (e) {}
+
+  document.getElementById('pilotNameInput').addEventListener('input', saveProfilePrefs);
+
+  const sBox = document.getElementById('suitSwatches');
+  const vBox = document.getElementById('visorSwatches');
+  const rsBox = document.getElementById('roomSuitSwatches');
+  const rvBox = document.getElementById('roomVisorSwatches');
+
+  SUIT_COLORS.forEach(col => {
+    const el = document.createElement('div');
+    el.className = 'swatch';
+    el.style.background = col;
+    el.onclick = () => { customizer.suit = col; saveProfilePrefs(); updateAstroPreview(); };
+    sBox.appendChild(el);
+
+    const rel = document.createElement('div');
+    rel.className = 'swatch';
+    rel.style.background = col;
+    rel.onclick = () => { customizer.suit = col; saveProfilePrefs(); updateAstroPreview(); syncMyProfileInRoom(false); };
+    rsBox.appendChild(rel);
+  });
+
+  VISOR_COLORS.forEach(col => {
+    const el = document.createElement('div');
+    el.className = 'swatch';
+    el.style.background = col;
+    el.onclick = () => { customizer.visor = col; saveProfilePrefs(); updateAstroPreview(); };
+    vBox.appendChild(el);
+
+    const rel = document.createElement('div');
+    rel.className = 'swatch';
+    rel.style.background = col;
+    rel.onclick = () => { customizer.visor = col; saveProfilePrefs(); updateAstroPreview(); syncMyProfileInRoom(false); };
+    rvBox.appendChild(rel);
+  });
+
+  document.getElementById('bestScoreVal').textContent = localStorage.getItem('orbita_best_score') || '0';
+  updateAstroPreview();
+  loadManifest();
+
+  const params = new URLSearchParams(window.location.search);
+  const roomParam = params.get('room');
+  if (roomParam) {
+    const norm = normalizeRoomCode(roomParam) || roomParam.trim().toUpperCase();
+    selectMode('online');
+    document.getElementById('joinCodeInput').value = norm;
+    setP2PStatus(`🔗 Код ${norm} подставлен! Введи ник сверху и жми «Войти».`, 'var(--cyan)');
+  } else {
+    selectMode('online');
+  }
+
+  // Живая печать по сети
+  const ansInput = document.getElementById('answerInput');
+  let lastTypingSent = 0;
+  ansInput.addEventListener('input', () => {
+    if (!net.active || !isMyTurnNow()) return;
+    const now = Date.now();
+    if (now - lastTypingSent < 140) return;
+    lastTypingSent = now;
+    const txt = ansInput.value.slice(0, 32);
+    if (net.role === 'host') {
+      broadcastToClients({ type: 'typing_update', playerId: net.myId, text: txt });
+    } else if (net.hostConn && net.hostConn.open) {
+      net.hostConn.send({ type: 'typing', text: txt });
+    }
+  });
+}
+
+function updateAstroPreview() {
+  document.getElementById('astroPreview').innerHTML = renderAstronaut(customizer.suit, customizer.visor, 54);
+  document.querySelectorAll('#suitSwatches .swatch').forEach((e, i) => e.classList.toggle('selected', SUIT_COLORS[i] === customizer.suit));
+  document.querySelectorAll('#visorSwatches .swatch').forEach((e, i) => e.classList.toggle('selected', VISOR_COLORS[i] === customizer.visor));
+}
+
+function selectMode(mode) {
+  selectedMode = mode === 'hotseat' ? 'hotseat' : 'online';
+  document.getElementById('tabOnline').classList.toggle('active', selectedMode === 'online');
+  document.getElementById('tabHotseat').classList.toggle('active', selectedMode === 'hotseat');
+  document.getElementById('onlineSetupPanel').style.display = selectedMode === 'online' ? 'block' : 'none';
+  document.getElementById('localSetupPanel').style.display = selectedMode === 'hotseat' ? 'block' : 'none';
+
+  if (selectedMode === 'hotseat' && crewDraft.length === 0) {
+    crewDraft = [
+      { name: getSavedPilotName('Пилот 1'), suit: customizer.suit, visor: customizer.visor },
+      { name: 'Пилот 2', suit: SUIT_COLORS[1], visor: VISOR_COLORS[1] }
+    ];
+    renderCrewDraft();
+  }
+}
+
+function addCrewMember() {
+  if (crewDraft.length >= 8) return showToast('Максимум 8 пилотов!');
+  const idx = crewDraft.length;
+  crewDraft.push({
+    name: `Пилот ${idx + 1}`,
+    suit: SUIT_COLORS[idx % SUIT_COLORS.length],
+    visor: VISOR_COLORS[idx % VISOR_COLORS.length]
+  });
+  renderCrewDraft();
+}
+
+function removeCrewMember(idx) {
+  crewDraft.splice(idx, 1);
+  renderCrewDraft();
+}
+
+function renameCrewMember(idx, val) {
+  if (!crewDraft[idx]) return;
+  crewDraft[idx].name = String(val || '').trim().slice(0, 16) || `Пилот ${idx + 1}`;
+}
+
+function renderCrewDraft() {
+  document.getElementById('crewCount').textContent = crewDraft.length;
+  document.getElementById('crewList').innerHTML = crewDraft.map((p, i) => `
+    <div class="crew-row">
+      ${renderAstronaut(p.suit, p.visor, 30)}
+      <input type="text" value="${escapeHtml(p.name)}" maxlength="16" oninput="renameCrewMember(${i}, this.value)">
+      <button type="button" class="crew-del" onclick="removeCrewMember(${i})">×</button>
+    </div>
+  `).join('');
+}
+
+// === НЕЧЁТКИЙ ПОИСК ===
+function normalize(s) {
+  return s.toLowerCase().replace(/ё/g, 'е').replace(/[^а-яa-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function levenshtein(a, b) {
+  const m = a.length, n = b.length;
+  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+    }
+  }
+  return dp[m][n];
+}
+
+function findAnswerMatch(rawInput, answersObj) {
+  const clean = normalize(rawInput);
+  if (!clean) return null;
+  for (const [canonical, data] of Object.entries(answersObj)) {
+    for (const c of [canonical, ...(data.aliases || [])]) {
+      if (normalize(c) === clean) return { canonical, rarity: data.rarity, fuzzy: false };
+    }
+  }
+  let best = null, bestDist = 99;
+  for (const [canonical, data] of Object.entries(answersObj)) {
+    for (const c of [canonical, ...(data.aliases || [])]) {
+      const normC = normalize(c);
+      if (normC.length < 4) continue;
+      const maxErr = normC.length >= 8 ? 2 : 1;
+      const d = levenshtein(clean, normC);
+      if (d <= maxErr && d < bestDist) {
+        bestDist = d;
+        best = { canonical, rarity: data.rarity, fuzzy: true };
+      }
+    }
+  }
+  return best;
+}
+
+// =========================================================================
+// === СЕТЕВОЙ СЛОЙ P2P (100% СОВМЕСТИМ С ПК-ВЕРСИЕЙ index.html) ===
+// =========================================================================
+const PEER_PREFIX = 'orbita-reactor-v7-';
+const PEER_CONFIG = {
+  config: {
+    iceServers: [
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:stun1.l.google.com:19302' },
+      { urls: 'stun:stun.cloudflare.com:3478' }
+    ]
+  }
+};
+
+const net = {
+  active: false,
+  role: null,
+  peer: null,
+  roomCode: null,
+  myId: null,
+  hostConn: null,
+  clients: new Map(),
+  lobbyPlayers: [],
+  inGame: false,
+  clientTimerId: null
+};
+
+function setP2PStatus(msg, color = 'var(--gold)') {
+  const el = document.getElementById('p2pStatusMsg');
+  if (el) { el.textContent = msg; el.style.color = color; }
+}
+
+function generateRoomCode() {
+  return `ORB-${Math.floor(1000 + Math.random() * 9000)}`;
+}
+
+function normalizeRoomCode(raw) {
+  let s = String(raw || '').trim();
+  if (!s) return null;
+  const urlMatch = s.match(/[?&]room=([^&#\s]+)/i);
+  if (urlMatch) {
+    try { s = decodeURIComponent(urlMatch[1]); } catch (e) { s = urlMatch[1]; }
+  }
+  s = s.toUpperCase()
+    .replace(/О/g, 'O')
+    .replace(/Р/g, 'R')
+    .replace(/Б/g, 'B')
+    .replace(/В/g, 'B')
+    .replace(/[\u2010-\u2015\u2212]/g, '-');
+  const digitsMatch = s.match(/(\d{4})/);
+  if (digitsMatch) return `ORB-${digitsMatch[1]}`;
+  const alnum = s.replace(/[^A-Z0-9]/g, '');
+  if (alnum.length < 4) return null;
+  return alnum.startsWith('ORB') ? `ORB-${alnum.slice(3)}` : `ORB-${alnum}`;
+}
+
+function codeToPeerId(code) {
+  const norm = normalizeRoomCode(code) || String(code || '');
+  return PEER_PREFIX + norm.toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+function destroyPeer() {
+  clearInterval(state.timerId);
+  clearInterval(net.clientTimerId);
+  if (net.hostConn) { try { net.hostConn.close(); } catch (e) {} }
+  net.clients.forEach(c => { try { c.close(); } catch (e) {} });
+  net.clients.clear();
+  if (net.peer) { try { net.peer.destroy(); } catch (e) {} }
+  net.active = false;
+  net.role = null;
+  net.peer = null;
+  net.roomCode = null;
+  net.myId = null;
+  net.hostConn = null;
+  net.lobbyPlayers = [];
+  net.inGame = false;
+}
+
+function createP2PRoom() {
+  if (!PACK_MANIFEST) { document.getElementById('corsAlert').style.display = 'block'; return; }
+  if (typeof Peer === 'undefined') return setP2PStatus('❌ PeerJS не загрузился (проверь интернет).', 'var(--danger)');
+
+  ensureAudio();
+  const btn = document.getElementById('createRoomBtn');
+  btn.disabled = true;
+  setP2PStatus('⏳ Создаём станцию...', 'var(--cyan)');
+
+  destroyPeer();
+  const code = generateRoomCode();
+  saveProfilePrefs();
+  const peerId = codeToPeerId(code);
+  const myName = getSavedPilotName('Капитан');
+
+  const peer = new Peer(peerId, PEER_CONFIG);
+  net.peer = peer;
+
+  peer.on('open', (id) => {
+    btn.disabled = false;
+    net.active = true;
+    net.role = 'host';
+    net.roomCode = code;
+    net.myId = id;
+    net.inGame = false;
+    net.lobbyPlayers = [{ id, name: myName, suit: customizer.suit, visor: customizer.visor, isHost: true }];
+    setP2PStatus('');
+    SFX.join();
+    haptic(20);
+    enterOnlineRoomScreen();
+  });
+
+  peer.on('connection', handleIncomingClient);
+
+  peer.on('error', (err) => {
+    btn.disabled = false;
+    if (err.type === 'unavailable-id') setTimeout(createP2PRoom, 300);
+    else setP2PStatus(`❌ Ошибка P2P: ${err.message || err.type}`, 'var(--danger)');
+  });
+}
+
+function handleIncomingClient(conn) {
+  conn.on('open', () => {
+    try { conn.send({ type: 'host_ready' }); } catch (e) {}
+  });
+
+  conn.on('data', (msg) => {
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'join') {
+      if (net.inGame) {
+        conn.send({ type: 'rejected', reason: 'Полёт уже начался! Подождите окончания раунда.' });
+        setTimeout(() => conn.close(), 400);
+        return;
+      }
+      const alreadyIn = net.lobbyPlayers.some(p => p.id === conn.peer);
+      if (!alreadyIn && net.lobbyPlayers.length >= 8) {
+        conn.send({ type: 'rejected', reason: 'Станция переполнена (макс. 8 пилотов).' });
+        setTimeout(() => conn.close(), 400);
+        return;
+      }
+      const cleanName = String(msg.name || 'Пилот').trim().slice(0, 16) || 'Пилот';
+      net.clients.set(conn.peer, conn);
+      net.lobbyPlayers = net.lobbyPlayers.filter(p => p.id !== conn.peer);
+      net.lobbyPlayers.push({
+        id: conn.peer,
+        name: cleanName,
+        suit: msg.suit || SUIT_COLORS[net.lobbyPlayers.length % SUIT_COLORS.length],
+        visor: msg.visor || VISOR_COLORS[net.lobbyPlayers.length % VISOR_COLORS.length],
+        isHost: false
+      });
+      if (!alreadyIn) {
+        SFX.join();
+        showToast(`🚀 ${cleanName} на борту!`);
+      }
+      broadcastLobbyState();
+      renderOnlineRoomUI();
+    } else if (msg.type === 'update_profile' && !net.inGame) {
+      const target = net.lobbyPlayers.find(p => p.id === conn.peer);
+      if (target) {
+        target.name = String(msg.name || target.name).trim().slice(0, 16) || target.name;
+        if (msg.suit) target.suit = msg.suit;
+        if (msg.visor) target.visor = msg.visor;
+        broadcastLobbyState();
+        renderOnlineRoomUI();
+      }
+    } else if (msg.type === 'submit_answer' && net.inGame) {
+      hostProcessAnswer(conn.peer, String(msg.text || ''));
+    } else if (msg.type === 'use_module' && net.inGame) {
+      hostProcessModule(conn.peer, msg.module);
+    } else if (msg.type === 'typing' && net.inGame) {
+      const cur = state.players[state.activeIdx];
+      if (cur && cur.id === conn.peer) {
+        const txt = String(msg.text || '').slice(0, 32);
+        updateLiveTypingUI(cur.name, txt, false);
+        broadcastToClients({ type: 'typing_update', playerId: conn.peer, text: txt }, conn.peer);
+      }
+    }
+  });
+
+  conn.on('close', () => handleClientDisconnect(conn.peer));
+  conn.on('error', () => handleClientDisconnect(conn.peer));
+}
+
+function handleClientDisconnect(peerId) {
+  if (!net.active || net.role !== 'host') return;
+  const leaving = net.lobbyPlayers.find(p => p.id === peerId);
+  net.clients.delete(peerId);
+  net.lobbyPlayers = net.lobbyPlayers.filter(p => p.id !== peerId);
+  if (leaving) showToast(`📡 ${leaving.name} отключился`);
+
+  if (!net.inGame) {
+    renderOnlineRoomUI();
+    broadcastLobbyState();
+    return;
+  }
+
+  const idx = state.players.findIndex(p => p.id === peerId);
+  if (idx !== -1 && state.players[idx].o2 > 0) {
+    state.players[idx].o2 = 0;
+    const wasActive = idx === state.activeIdx;
+    const alive = state.players.filter(p => p.o2 > 0);
+    if (alive.length <= 1) hostFinishOnlineGame();
+    else if (wasActive) { clearInterval(state.timerId); advanceTurnAuthoritative(); }
+    else { broadcastGameState(); renderPlayers(); }
+  }
+}
+
+function kickPlayer(peerId) {
+  if (net.role !== 'host' || peerId === net.myId) return;
+  const conn = net.clients.get(peerId);
+  if (conn) {
+    try { conn.send({ type: 'rejected', reason: 'Капитан исключил вас из комнаты.' }); } catch (e) {}
+    setTimeout(() => { try { conn.close(); } catch (e) {} }, 200);
+  }
+  net.clients.delete(peerId);
+  net.lobbyPlayers = net.lobbyPlayers.filter(p => p.id !== peerId);
+  renderOnlineRoomUI();
+  broadcastLobbyState();
+}
+
+function handleJoinSubmit(e) {
+  if (e) e.preventDefault();
+  joinP2PRoom();
+}
+
+function sendJoinPacket(conn) {
+  if (!conn || !conn.open) return;
+  try {
+    conn.send({ type: 'join', name: getSavedPilotName('Пилот'), suit: customizer.suit, visor: customizer.visor });
+  } catch (e) {}
+}
+
+function joinP2PRoom() {
+  if (typeof Peer === 'undefined') return setP2PStatus('❌ PeerJS не загрузился.', 'var(--danger)');
+  const inputEl = document.getElementById('joinCodeInput');
+  const normCode = normalizeRoomCode(inputEl.value);
+  if (!normCode) return setP2PStatus('⚠️ Введи 4 цифры кода (например, 4821).', 'var(--danger)');
+  inputEl.value = normCode;
+
+  ensureAudio();
+  saveProfilePrefs();
+  const btn = document.getElementById('joinRoomBtn');
+  btn.disabled = true;
+  setP2PStatus(`⏳ Подключаемся к ${normCode}...`, 'var(--cyan)');
+
+  destroyPeer();
+  const hostPeerId = codeToPeerId(normCode);
+  const peer = new Peer(PEER_CONFIG);
+  net.peer = peer;
+
+  let connectedFlag = false;
+  let receivedLobby = false;
+  const connTimeout = setTimeout(() => {
+    if (!connectedFlag) {
+      btn.disabled = false;
+      destroyPeer();
+      setP2PStatus(`❌ Станция ${normCode} не найдена. Проверь код!`, 'var(--danger)');
+    }
+  }, 15000);
+
+  peer.on('open', (id) => {
+    net.myId = id;
+    const conn = peer.connect(hostPeerId, { reliable: true });
+    net.hostConn = conn;
+
+    conn.on('open', () => {
+      connectedFlag = true;
+      clearTimeout(connTimeout);
+      btn.disabled = false;
+      net.active = true;
+      net.role = 'client';
+      net.roomCode = normCode;
+
+      sendJoinPacket(conn);
+      setTimeout(() => {
+        if (net.active && net.role === 'client' && !receivedLobby && conn.open) sendJoinPacket(conn);
+      }, 1200);
+
+      setP2PStatus('');
+      SFX.join();
+      haptic(20);
+      enterOnlineRoomScreen();
+    });
+
+    conn.on('data', (msg) => {
+      if (msg && msg.type === 'lobby_state') receivedLobby = true;
+      if (msg && msg.type === 'host_ready' && !receivedLobby) { sendJoinPacket(conn); return; }
+      handleHostMessage(msg);
+    });
+
+    conn.on('close', () => {
+      clearTimeout(connTimeout);
+      btn.disabled = false;
+      if (net.active) {
+        showToast('📡 Связь с хостом потеряна');
+        leaveP2PRoom(true);
+      }
+    });
+  });
+
+  peer.on('error', (err) => {
+    clearTimeout(connTimeout);
+    btn.disabled = false;
+    const reason = err.type === 'peer-unavailable' ? `станция ${normCode} не найдена` : (err.message || err.type);
+    setP2PStatus(`❌ ${reason}`, 'var(--danger)');
+    destroyPeer();
+  });
+}
+
+function broadcastToClients(payload, excludePeerId = null) {
+  net.clients.forEach((conn, pid) => {
+    if (pid === excludePeerId) return;
+    if (conn && conn.open) { try { conn.send(payload); } catch (e) {} }
+  });
+}
+
+function broadcastLobbyState() {
+  if (net.role !== 'host') return;
+  broadcastToClients({
+    type: 'lobby_state',
+    roomCode: net.roomCode,
+    players: net.lobbyPlayers,
+    selectedPacks: [...selectedPackIds],
+    manifest: PACK_MANIFEST
+  });
+}
+
+function renderRoomMyProfileBar() {
+  const nickInp = document.getElementById('roomNickInput');
+  if (nickInp && document.activeElement !== nickInp) {
+    const me = net.lobbyPlayers.find(p => p.id === net.myId);
+    nickInp.value = me ? me.name : getSavedPilotName('Пилот');
+  }
+  document.querySelectorAll('#roomSuitSwatches .swatch').forEach((e, i) =>
+    e.classList.toggle('selected', SUIT_COLORS[i] === customizer.suit)
+  );
+  document.querySelectorAll('#roomVisorSwatches .swatch').forEach((e, i) =>
+    e.classList.toggle('selected', VISOR_COLORS[i] === customizer.visor)
+  );
+}
+
+function applyRoomProfileChange(e) {
+  if (e) e.preventDefault();
+  syncMyProfileInRoom(true);
+}
+
+function syncMyProfileInRoom(notifyToast = false) {
+  const nickInp = document.getElementById('roomNickInput');
+  const rawName = (nickInp ? nickInp.value : getSavedPilotName('Пилот')).trim().slice(0, 16);
+  const finalName = rawName || (net.role === 'host' ? 'Капитан' : 'Пилот');
+
+  if (nickInp) nickInp.value = finalName;
+  const lobbyInp = document.getElementById('pilotNameInput');
+  if (lobbyInp) lobbyInp.value = finalName;
+  saveProfilePrefs();
+  renderRoomMyProfileBar();
+
+  if (!net.active || net.inGame) return;
+
+  if (net.role === 'host') {
+    const me = net.lobbyPlayers.find(p => p.id === net.myId);
+    if (me) {
+      me.name = finalName;
+      me.suit = customizer.suit;
+      me.visor = customizer.visor;
+      broadcastLobbyState();
+      renderOnlineRoomUI();
+    }
+  } else if (net.hostConn && net.hostConn.open) {
+    net.hostConn.send({ type: 'update_profile', name: finalName, suit: customizer.suit, visor: customizer.visor });
+  }
+  if (notifyToast) showToast(`✅ Ник обновлён: ${finalName}`);
+}
+
+function enterOnlineRoomScreen() {
+  document.getElementById('displayRoomCode').textContent = net.roomCode;
+  document.getElementById('roomRoleBadge').textContent =
+    net.role === 'host' ? 'ТЫ ХОСТ • P2P ОНЛАЙН' : 'ПОДКЛЮЧЕНО • P2P ОНЛАЙН';
+  document.getElementById('hostStartControls').style.display = net.role === 'host' ? 'block' : 'none';
+  document.getElementById('clientWaitControls').style.display = net.role === 'client' ? 'block' : 'none';
+  document.getElementById('roomPacksTitle').textContent =
+    net.role === 'host' ? 'Сектора полёта (выбери)' : 'Сектора (выбирает хост)';
+
+  const nickInp = document.getElementById('roomNickInput');
+  if (nickInp) nickInp.value = getSavedPilotName(net.role === 'host' ? 'Капитан' : 'Пилот');
+
+  switchScreen('onlineRoomScreen');
+  renderRoomMyProfileBar();
+  renderOnlineRoomUI();
+  renderPackSelectors();
+}
+
+function renderOnlineRoomUI() {
+  renderRoomMyProfileBar();
+  document.getElementById('onlineCrewCount').textContent = net.lobbyPlayers.length;
+  document.getElementById('onlineCrewGrid').innerHTML = net.lobbyPlayers.map(p => `
+    <div class="online-pilot-card ${p.id === net.myId ? 'is-me' : ''}">
+      <div class="pilot-meta">
+        ${renderAstronaut(p.suit, p.visor, 32)}
+        <div style="min-width:0;">
+          <div class="pilot-name-wrap">${escapeHtml(p.name)}${p.id === net.myId ? ' <small style="color:var(--cyan);">(Ты)</small>' : ''}</div>
+          <div class="pilot-role-tag">${p.isHost ? '👑 Хост' : '🧑‍🚀 Пилот'}</div>
+        </div>
+      </div>
+      ${(net.role === 'host' && !p.isHost) ? `<button class="crew-del" style="width:24px;height:24px;font-size:16px;" onclick="kickPlayer('${p.id}')">×</button>` : ''}
+    </div>
+  `).join('');
+
+  if (net.role === 'host') {
+    const startBtn = document.getElementById('hostLaunchBtn');
+    const note = document.getElementById('hostMinNote');
+    const count = net.lobbyPlayers.length;
+    startBtn.disabled = count < 1;
+    startBtn.textContent = count < 2 ? 'Тест-старт (1 пилот) 🚀' : `Начать игру! (${count} пил.) 🚀`;
+    note.textContent = count < 2 ? 'Отправь код или ссылку друзьям!' : 'Все готовы — жми старт!';
+  }
+}
+
+function getUniversalInviteUrl() {
+  // Всегда даём ссылку на корень / index.html, чтобы ПК открыл ПК-версию, а смартфон — мобильную!
+  const target = window.location.protocol === 'file:'
+    ? new URL('index.html', window.location.href)
+    : new URL('./', window.location.href);
+  target.search = '?room=' + encodeURIComponent(net.roomCode);
+  return target.toString();
+}
+
+function copyTextSafe(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  ta.remove();
+}
+
+function copyRoomCode() {
+  if (!net.roomCode) return;
+  copyTextSafe(net.roomCode);
+  haptic(15);
+  showToast(`📋 Код ${net.roomCode} скопирован!`);
+}
+
+function shareInviteLink() {
+  if (!net.roomCode) return;
+  const url = getUniversalInviteUrl();
+  if (navigator.share) {
+    navigator.share({
+      title: 'ОРБИТА — Космическая викторина',
+      text: `Залетай в комнату ${net.roomCode}!`,
+      url
+    }).catch(() => {
+      copyTextSafe(url);
+      showToast('🔗 Ссылка скопирована!');
+    });
+  } else {
+    copyTextSafe(url);
+    showToast('🔗 Ссылка-приглашение скопирована!');
+  }
+}
+
+function leaveP2PRoom(silent = false) {
+  destroyPeer();
+  updateLiveTypingUI('', '', true);
+  switchScreen('lobbyScreen');
+  renderPackSelectors();
+  if (!silent) showToast('Вы покинули станцию');
+}
+
+function handleHostMessage(msg) {
+  if (!msg || typeof msg !== 'object') return;
+  if (msg.type === 'rejected') { alert(msg.reason || 'Отказ во входе.'); leaveP2PRoom(true); return; }
+  if (msg.type === 'lobby_state') {
+    net.lobbyPlayers = msg.players || [];
+    if (msg.manifest && !PACK_MANIFEST) {
+      PACK_MANIFEST = msg.manifest;
+      document.getElementById('dbStatsBadge').textContent = `${PACK_MANIFEST.totalTopics} ТЕМ`;
+    }
+    selectedPackIds = new Set(msg.selectedPacks || []);
+    renderOnlineRoomUI();
+    renderPackSelectors();
+    return;
+  }
+  if (msg.type === 'back_to_room') {
+    clearInterval(net.clientTimerId);
+    net.inGame = false;
+    updateLiveTypingUI('', '', true);
+    enterOnlineRoomScreen();
+    return;
+  }
+  if (msg.type === 'game_state') {
+    net.inGame = true;
+    applyRemoteGameState(msg);
+    return;
+  }
+  if (msg.type === 'timer_sync') {
+    state.timeLeftMs = msg.timeLeftMs;
+    state.turnMaxMs = msg.turnMaxMs;
+    updateTimerVisual();
+    return;
+  }
+  if (msg.type === 'typing_update') {
+    const p = state.players.find(pl => pl.id === msg.playerId);
+    if (p && msg.playerId !== net.myId) updateLiveTypingUI(p.name, msg.text || '', false);
+    return;
+  }
+  if (msg.type === 'fx_event') { playFxEvent(msg); return; }
+  if (msg.type === 'game_over') {
+    clearInterval(net.clientTimerId);
+    net.inGame = false;
+    state.players = msg.players;
+    renderFinalResults();
+  }
+}
+
+// =========================================================================
+// === ИГРОВОЙ ДВИЖОК + ЧЕСТНАЯ КОЛОДА ТЕМ БЕЗ ПОВТОРОВ ===
+// =========================================================================
+const SEEN_TOPICS_KEY = 'orbita_seen_topics_v1';
+
+let state = {
+  players: [],
+  activeIdx: 0,
+  basePool: [],
+  pool: [],
+  qIdx: 0,
+  currentQ: null,
+  used: new Set(),
+  usedList: [],
+  streak: 0,
+  turnMaxMs: 15000,
+  timeLeftMs: 15000,
+  timerId: null,
+  lastTickSec: -1,
+  dangerMode: false,
+  currentHint: '',
+  quasarMood: 'normal',
+  quasarSpeech: '',
+  feedbackMsg: '',
+  feedbackColor: 'var(--cyan)',
+  lastQuestionTitle: '',
+  rosterKey: ''
+};
+
+function getTopicKey(q) { return q.id ? String(q.id) : String(q.question || ''); }
+
+function loadSeenTopicList() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(SEEN_TOPICS_KEY) || '[]');
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) { return []; }
+}
+
+function saveSeenTopicList(list) {
+  try { localStorage.setItem(SEEN_TOPICS_KEY, JSON.stringify(list)); } catch (e) {}
+}
+
+function markTopicSeen(q) {
+  if (!q) return;
+  const key = getTopicKey(q);
+  const list = loadSeenTopicList().filter(k => k !== key);
+  list.push(key);
+  if (list.length > 500) list.splice(0, list.length - 500);
+  saveSeenTopicList(list);
+}
+
+function randomInt(maxExclusive) {
+  if (maxExclusive <= 1) return 0;
+  if (window.crypto && window.crypto.getRandomValues) {
+    const buf = new Uint32Array(1);
+    const limit = Math.floor(0x100000000 / maxExclusive) * maxExclusive;
+    let val;
+    do { window.crypto.getRandomValues(buf); val = buf[0]; } while (val >= limit);
+    return val % maxExclusive;
+  }
+  return Math.floor(Math.random() * maxExclusive);
+}
+
+function shuffleFisherYates(items) {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = randomInt(i + 1);
+    const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+  }
+  return arr;
+}
+
+function spreadCategories(shuffled) {
+  const arr = [...shuffled];
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i].category === arr[i - 1].category) {
+      for (let j = i + 1; j < arr.length; j++) {
+        if (arr[j].category !== arr[i - 1].category) {
+          const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+          break;
+        }
+      }
+    }
+  }
+  return arr;
+}
+
+function buildRandomTopicDeck(basePool, lastPlayedKey = null) {
+  if (!basePool || basePool.length === 0) return [];
+  const seenList = loadSeenTopicList();
+  const seenSet = new Set(seenList);
+
+  let fresh = basePool.filter(q => !seenSet.has(getTopicKey(q)));
+  let played = basePool.filter(q => seenSet.has(getTopicKey(q)));
+
+  if (fresh.length === 0) {
+    const poolKeys = new Set(basePool.map(getTopicKey));
+    const recentInPool = seenList.filter(k => poolKeys.has(k));
+    const keepRecentCount = Math.min(5, Math.max(0, basePool.length - 1));
+    const recentTail = new Set(recentInPool.slice(-keepRecentCount));
+    saveSeenTopicList(seenList.filter(k => !poolKeys.has(k) || recentTail.has(k)));
+    fresh = basePool.filter(q => !recentTail.has(getTopicKey(q)));
+    played = basePool.filter(q => recentTail.has(getTopicKey(q)));
+  }
+
+  const deck = [...spreadCategories(shuffleFisherYates(fresh)), ...spreadCategories(shuffleFisherYates(played))];
+  if (lastPlayedKey && deck.length > 1 && getTopicKey(deck[0]) === lastPlayedKey) {
+    const swapIdx = 1 + randomInt(deck.length - 1);
+    const tmp = deck[0]; deck[0] = deck[swapIdx]; deck[swapIdx] = tmp;
+  }
+  return deck;
+}
+
+function switchScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const inGame = id === 'gameScreen';
+  document.body.classList.toggle('in-game', inGame);
+  if (!inGame) {
+    SpaceAmbient.setUrgency(0);
+    window.scrollTo(0, 0);
+  }
+}
+
+function isMyTurnNow() {
+  const cur = state.players[state.activeIdx];
+  if (!cur || cur.o2 <= 0) return false;
+  if (!net.active) return true;
+  return cur.id === net.myId;
+}
+
+function setQuasarUI(mood, speech) {
+  state.quasarMood = mood;
+  state.quasarSpeech = speech;
+  document.getElementById('quasarCore').innerHTML = renderMiniQuasar(mood);
+  const bar = document.getElementById('quasarBar');
+  bar.className = 'quasar-bar' + (mood === 'danger' ? ' danger' : mood === 'gold' ? ' gold' : '');
+  document.getElementById('quasarSpeech').textContent = speech;
+}
+
+function updateLiveTypingUI(name, text, hide) {
+  const el = document.getElementById('liveTypingLine');
+  if (hide || !net.active || isMyTurnNow() || !text) {
+    el.textContent = '';
+  } else {
+    el.textContent = `⌨️ ${name}: «${text}»`;
+  }
+}
+
+async function launchLocalMission() {
+  if (!PACK_MANIFEST) { document.getElementById('corsAlert').style.display = 'block'; return; }
+  if (selectedPackIds.size === 0) return showToast('Выбери хотя бы один пакет тем!');
+  if (crewDraft.length < 2) return showToast('Нужно минимум 2 игрока!');
+
+  const btn = document.getElementById('launchBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ Загрузка...'; }
+  let basePool = [];
+  try {
+    basePool = await fetchSelectedPacks();
+  } catch (err) {
+    alert('Ошибка загрузки: ' + err.message);
+    return;
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'Начать приключение! 🚀'; }
+  }
+
+  destroyPeer();
+  ensureAudio();
+  SFX.warp();
+  state.basePool = basePool;
+  state.pool = buildRandomTopicDeck(basePool);
+  state.qIdx = 0;
+  state.streak = 0;
+  state.activeIdx = 0;
+  state.rosterKey = '';
+  state.players = crewDraft.map((p, idx) => ({
+    id: `local-${idx}`, name: p.name, suit: p.suit, visor: p.visor,
+    o2: 3, score: 0, modules: { cryo: 1, scan: 1, jump: 1 }
+  }));
+  state.turnMaxMs = 15000;
+  switchScreen('gameScreen');
+  loadQuestionAuthoritative();
+  startTurnAuthoritative();
+}
+
+async function hostStartOnlineGame() {
+  if (net.role !== 'host') return;
+  if (selectedPackIds.size === 0) return showToast('Выбери хотя бы один пакет!');
+
+  const btn = document.getElementById('hostLaunchBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Загрузка...';
+  let basePool = [];
+  try {
+    basePool = await fetchSelectedPacks();
+  } catch (err) {
+    alert('Ошибка загрузки: ' + err.message);
+    btn.disabled = false;
+    return;
+  }
+
+  ensureAudio();
+  SFX.warp();
+  net.inGame = true;
+  state.basePool = basePool;
+  state.pool = buildRandomTopicDeck(basePool);
+  state.qIdx = 0;
+  state.streak = 0;
+  state.activeIdx = 0;
+  state.rosterKey = '';
+  state.players = net.lobbyPlayers.map(p => ({
+    id: p.id, name: p.name, suit: p.suit, visor: p.visor,
+    o2: 3, score: 0, modules: { cryo: 1, scan: 1, jump: 1 }
+  }));
+  state.turnMaxMs = 15000;
+  switchScreen('gameScreen');
+  loadQuestionAuthoritative();
+  startTurnAuthoritative();
+}
+
+function hostReturnToRoom() {
+  if (net.role !== 'host') return;
+  clearInterval(state.timerId);
+  net.inGame = false;
+  broadcastToClients({ type: 'back_to_room' });
+  broadcastLobbyState();
+  enterOnlineRoomScreen();
+}
+
+function loadQuestionAuthoritative() {
+  if (!state.pool || state.pool.length === 0) return;
+  if (state.qIdx >= state.pool.length) {
+    const prevKey = state.currentQ ? getTopicKey(state.currentQ) : null;
+    state.pool = buildRandomTopicDeck(state.basePool || state.pool, prevKey);
+    state.qIdx = 0;
+  }
+  const q = state.pool[state.qIdx];
+  state.currentQ = q;
+  markTopicSeen(q);
+  state.used.clear();
+  state.usedList = [];
+  state.currentHint = '';
+  renderQuestionUI(q.category, q.question, Object.keys(q.answers).length);
+  renderUsedChipsUI();
+  renderHintUI('');
+}
+
+function renderQuestionUI(category, questionText, totalCount) {
+  document.getElementById('qCategory').textContent = category;
+  document.getElementById('totalCount').textContent = totalCount;
+  state.lastQuestionTitle = questionText;
+  document.getElementById('qTitle').textContent = questionText;
+}
+
+function renderHintUI(hintText) {
+  const banner = document.getElementById('hintBanner');
+  if (hintText) { banner.textContent = hintText; banner.style.display = 'block'; }
+  else banner.style.display = 'none';
+}
+
+function renderUsedChipsUI() {
+  const wrap = document.getElementById('chipsWrap');
+  if (state.usedList.length === 0) {
+    wrap.innerHTML = '<span class="chips-empty">Названные варианты появятся здесь...</span>';
+  } else {
+    wrap.innerHTML = state.usedList.map(item => {
+      const cls = item.rarity === 3 ? 'legend' : item.rarity === 2 ? 'rare' : '';
+      const ico = item.rarity === 3 ? '👑' : item.rarity === 2 ? '💎' : '⚡';
+      return `<div class="ans-chip ${cls}">${ico} <strong>${escapeHtml(item.canonical)}</strong></div>`;
+    }).join('');
+  }
+  document.getElementById('usedCount').textContent = state.usedList.length;
+}
+
+function getComboMultiplier() {
+  if (state.streak >= 10) return 3.0;
+  if (state.streak >= 6) return 2.0;
+  if (state.streak >= 3) return 1.5;
+  return 1.0;
+}
+
+function updateComboUI() {
+  const mult = getComboMultiplier();
+  const pill = document.getElementById('comboPill');
+  pill.textContent = `x${mult.toFixed(1)}`;
+  pill.classList.toggle('hot', mult >= 2.0);
+  document.getElementById('streakCount').textContent = state.streak;
+}
+
+function renderPlayers() {
+  const key = state.players.map(p => p.id).join('|');
+  const strip = document.getElementById('playersStrip');
+
+  if (state.rosterKey !== key || strip.children.length !== state.players.length) {
+    state.rosterKey = key;
+    strip.innerHTML = state.players.map(p => {
+      const isMe = net.active && p.id === net.myId;
+      return `
+        <div class="m-pilot" id="pcard-${p.id}">
+          ${renderAstronaut(p.suit, p.visor, 34)}
+          <div class="m-pilot-info">
+            <div class="m-pilot-name">${escapeHtml(p.name)}${isMe ? ' •' : ''}</div>
+            <div class="m-pilot-sub">
+              <span class="m-pilot-score" id="pscore-${p.id}">${p.score}</span>
+              <div class="o2-cells" id="po2-${p.id}">
+                <div class="o2-cell"></div>
+                <div class="o2-cell"></div>
+                <div class="o2-cell"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  let activeCard = null;
+  state.players.forEach((p, i) => {
+    const isAct = i === state.activeIdx && p.o2 > 0;
+    const card = document.getElementById(`pcard-${p.id}`);
+    if (!card) return;
+    card.classList.toggle('active', isAct);
+    card.classList.toggle('eliminated', p.o2 <= 0);
+    if (isAct) activeCard = card;
+
+    const scoreEl = document.getElementById(`pscore-${p.id}`);
+    if (scoreEl) scoreEl.textContent = p.score;
+    const o2El = document.getElementById(`po2-${p.id}`);
+    if (o2El) {
+      o2El.querySelectorAll('.o2-cell').forEach((d, idx) => d.classList.toggle('lost', idx >= p.o2));
+    }
+  });
+
+  if (activeCard) {
+    try { activeCard.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
+  }
+
+  const myTurn = isMyTurnNow();
+  const owner = net.active ? state.players.find(p => p.id === net.myId) : state.players[state.activeIdx];
+  if (owner) {
+    document.getElementById('chgCryo').textContent = owner.modules.cryo;
+    document.getElementById('chgScan').textContent = owner.modules.scan;
+    document.getElementById('chgJump').textContent = owner.modules.jump;
+    document.getElementById('modCryo').disabled = !myTurn || owner.modules.cryo <= 0;
+    document.getElementById('modScan').disabled = !myTurn || owner.modules.scan <= 0;
+    document.getElementById('modJump').disabled = !myTurn || owner.modules.jump <= 0;
+  }
+
+  const input = document.getElementById('answerInput');
+  const sendBtn = document.getElementById('sendBtn');
+  const activePlayer = state.players[state.activeIdx];
+
+  if (myTurn) {
+    input.disabled = false;
+    sendBtn.disabled = false;
+    input.classList.add('my-turn');
+    input.placeholder = net.active ? 'ТВОЙ ХОД! Введи ответ...' : `Ход: ${activePlayer ? activePlayer.name : ''}`;
+    updateLiveTypingUI('', '', true);
+  } else {
+    input.disabled = true;
+    sendBtn.disabled = true;
+    input.classList.remove('my-turn');
+    input.value = '';
+    input.placeholder = activePlayer ? `⏳ Отвечает ${activePlayer.name}...` : 'Ожидание...';
+  }
+}
+
+function broadcastGameState() {
+  if (!net.active || net.role !== 'host' || !state.currentQ) return;
+  broadcastToClients({
+    type: 'game_state',
+    players: state.players,
+    activeIdx: state.activeIdx,
+    question: {
+      category: state.currentQ.category,
+      question: state.currentQ.question,
+      totalAnswers: Object.keys(state.currentQ.answers).length
+    },
+    usedList: state.usedList,
+    streak: state.streak,
+    turnMaxMs: state.turnMaxMs,
+    timeLeftMs: state.timeLeftMs,
+    hintText: state.currentHint,
+    quasar: { mood: state.quasarMood, speech: state.quasarSpeech },
+    feedback: { msg: state.feedbackMsg, color: state.feedbackColor }
+  });
+}
+
+function applyRemoteGameState(msg) {
+  const prevActiveId = state.players[state.activeIdx]?.id;
+  state.players = msg.players;
+  state.activeIdx = msg.activeIdx;
+  state.usedList = msg.usedList || [];
+  state.streak = msg.streak || 0;
+  state.turnMaxMs = msg.turnMaxMs || 15000;
+  state.timeLeftMs = msg.timeLeftMs || 15000;
+  state.currentHint = msg.hintText || '';
+
+  if (!document.getElementById('gameScreen').classList.contains('active')) switchScreen('gameScreen');
+
+  renderQuestionUI(msg.question.category, msg.question.question, msg.question.totalAnswers);
+  renderHintUI(state.currentHint);
+  renderUsedChipsUI();
+  updateComboUI();
+  renderPlayers();
+  updateTimerVisual();
+  if (msg.quasar) setQuasarUI(msg.quasar.mood, msg.quasar.speech);
+  if (msg.feedback) setFeedbackUI(msg.feedback.msg, msg.feedback.color);
+
+  const cur = state.players[state.activeIdx];
+  if (cur && cur.id === net.myId && prevActiveId !== net.myId) {
+    haptic(25);
+    const inp = document.getElementById('answerInput');
+    inp.value = '';
+    inp.focus();
+  }
+  if (!cur || cur.id !== prevActiveId) updateLiveTypingUI('', '', true);
+
+  clearInterval(net.clientTimerId);
+  let lastTick = -1;
+  net.clientTimerId = setInterval(() => {
+    state.timeLeftMs = Math.max(0, state.timeLeftMs - 100);
+    updateTimerVisual();
+    const pct = state.timeLeftMs / state.turnMaxMs;
+    const sec = Math.ceil(state.timeLeftMs / 1000);
+    if (pct <= 0.35 && sec > 0 && sec !== lastTick) {
+      lastTick = sec;
+      SFX.tick();
+    }
+  }, 100);
+}
+
+function startTurnAuthoritative() {
+  clearInterval(state.timerId);
+  state.dangerMode = false;
+  state.lastTickSec = -1;
+  state.timeLeftMs = state.turnMaxMs;
+
+  const cur = state.players[state.activeIdx];
+  updateComboUI();
+  renderPlayers();
+  updateLiveTypingUI('', '', true);
+
+  if (isMyTurnNow()) {
+    haptic(20);
+    const inp = document.getElementById('answerInput');
+    inp.value = '';
+    inp.focus();
+  }
+
+  setQuasarUI('normal', `Ход: ${cur.name}`);
+  updateTimerVisual();
+  broadcastGameState();
+
+  let syncCounter = 0;
+  state.timerId = setInterval(() => {
+    if (isHelpOpen && !net.active) return;
+
+    state.timeLeftMs -= 100;
+    updateTimerVisual();
+
+    syncCounter++;
+    if (net.active && net.role === 'host' && syncCounter % 10 === 0) {
+      broadcastToClients({ type: 'timer_sync', timeLeftMs: state.timeLeftMs, turnMaxMs: state.turnMaxMs });
+    }
+
+    const pct = state.timeLeftMs / state.turnMaxMs;
+    if (pct <= 0.32 && !state.dangerMode) {
+      state.dangerMode = true;
+      setQuasarUI('danger', `ПЕРЕГРЕВ! ${cur.name}, быстрее!`);
+      broadcastGameState();
+    }
+
+    const secLeft = Math.ceil(state.timeLeftMs / 1000);
+    if (pct <= 0.35 && secLeft > 0 && secLeft !== state.lastTickSec) {
+      state.lastTickSec = secLeft;
+      SFX.tick();
+    }
+
+    if (state.timeLeftMs <= 0) {
+      clearInterval(state.timerId);
+      handleHullDamageAuthoritative();
+    }
+  }, 100);
+}
+
+function updateTimerVisual() {
+  const ratio = Math.max(0, Math.min(1, state.timeLeftMs / Math.max(1, state.turnMaxMs)));
+  const fill = document.getElementById('timerFill');
+  const digits = document.getElementById('timerDigits');
+  const color = ratio <= 0.32 ? 'var(--danger)' : ratio <= 0.55 ? 'var(--gold)' : 'var(--cyan)';
+  fill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  fill.style.backgroundColor = color;
+  digits.style.color = color;
+  digits.textContent = Math.max(0, state.timeLeftMs / 1000).toFixed(1) + 'с';
+
+  if (document.getElementById('gameScreen').classList.contains('active')) {
+    const urgency = ratio >= 0.72 ? 0.05 : Math.pow((0.72 - ratio) / 0.72, 1.35);
+    SpaceAmbient.setUrgency(urgency);
+  }
+}
+
+function flashTitle(cls) {
+  const el = document.getElementById('qTitle');
+  el.classList.remove('flash-ok', 'flash-rare', 'flash-legend', 'flash-danger');
+  el.classList.add(cls);
+  setTimeout(() => el.classList.remove(cls), 460);
+}
+
+function popOnCard(playerId, text, color) {
+  const card = document.getElementById(`pcard-${playerId}`);
+  if (!card) return;
+  const pop = document.createElement('div');
+  pop.className = 'float-pop';
+  pop.style.color = color;
+  pop.textContent = text;
+  card.appendChild(pop);
+  setTimeout(() => pop.remove(), 900);
+}
+
+function setFeedbackUI(msg, color) {
+  state.feedbackMsg = msg;
+  state.feedbackColor = color;
+  const el = document.getElementById('feedbackLine');
+  el.textContent = msg;
+  el.style.color = color;
+}
+
+function emitAndPlayFx(ev) {
+  playFxEvent(ev);
+  if (net.active && net.role === 'host') broadcastToClients({ type: 'fx_event', ...ev });
+}
+
+function playFxEvent(ev) {
+  const bar = document.getElementById('quasarBar');
+  if (ev.kind === 'answer_err') {
+    SFX.err();
+    haptic(35);
+    flashTitle('flash-danger');
+    fireMiniBeam(ev.playerId, 'lightning', ev.duplicate ? '#fbbf24' : '#a855f7');
+    const card = document.getElementById(`pcard-${ev.playerId}`);
+    if (card) {
+      card.classList.add('zap-hit');
+      setTimeout(() => card.classList.remove('zap-hit'), 380);
+    }
+    popOnCard(ev.playerId, ev.duplicate ? '⚡ ПОВТОР' : '⚡ ОШИБКА', '#e9d5ff');
+    if (!net.active || ev.playerId === net.myId) {
+      const inp = document.getElementById('answerInput');
+      inp.classList.add('input-error');
+      setTimeout(() => inp.classList.remove('input-error'), 300);
+      inp.select();
+    }
+  } else if (ev.kind === 'answer_ok' || ev.kind === 'answer_rare' || ev.kind === 'answer_legend') {
+    const isLeg = ev.kind === 'answer_legend';
+    const isRare = ev.kind === 'answer_rare';
+    if (isLeg) SFX.legend(); else if (isRare) SFX.rare(); else SFX.ok();
+    haptic(18);
+    flashTitle(isLeg ? 'flash-legend' : isRare ? 'flash-rare' : 'flash-ok');
+    popOnCard(ev.playerId, `+${ev.earned}`, isLeg ? '#fbbf24' : isRare ? '#d8b4fe' : '#10b981');
+    updateComboUI();
+  } else if (ev.kind === 'sector_clear') {
+    SFX.warp();
+  } else if (ev.kind === 'module_cryo') {
+    SFX.module();
+    haptic(20);
+    const frost = document.getElementById('frostVignette');
+    frost.classList.add('freeze');
+    setTimeout(() => frost.classList.remove('freeze'), 520);
+  } else if (ev.kind === 'module_scan') {
+    SFX.module();
+    haptic(18);
+  } else if (ev.kind === 'module_jump') {
+    SFX.warp();
+    haptic(25);
+  } else if (ev.kind === 'damage') {
+    SFX.damage();
+    haptic([45, 30, 85]);
+    fireMiniBeam(ev.playerId, 'laser', '#ff2a55');
+    bar.classList.add('firing');
+    setTimeout(() => bar.classList.remove('firing'), 280);
+
+    if (!net.active || ev.playerId === net.myId) {
+      const vig = document.getElementById('damageVignette');
+      vig.classList.add('hit');
+      setTimeout(() => vig.classList.remove('hit'), 400);
+    }
+
+    const card = document.getElementById(`pcard-${ev.playerId}`);
+    if (card) {
+      card.classList.add('hit-anim');
+      setTimeout(() => card.classList.remove('hit-anim'), 450);
+    }
+    popOnCard(ev.playerId, ev.eliminated ? '💀 ВЫБЫЛ' : '💥 -1 O₂', '#ff2a55');
+    flashTitle('flash-danger');
+  }
+}
+
+function handleAnswerSubmit(e) {
+  e.preventDefault();
+  if (!isMyTurnNow()) return;
+  const input = document.getElementById('answerInput');
+  const raw = input.value.trim();
+  if (!raw) return;
+
+  if (net.active && net.role === 'client') {
+    if (net.hostConn && net.hostConn.open) net.hostConn.send({ type: 'submit_answer', text: raw });
+    return;
+  }
+  const cur = state.players[state.activeIdx];
+  hostProcessAnswer(cur.id, raw);
+}
+
+function hostProcessAnswer(playerId, raw) {
+  const cur = state.players[state.activeIdx];
+  if (!cur || cur.id !== playerId || cur.o2 <= 0) return;
+
+  const match = findAnswerMatch(raw, state.currentQ.answers);
+  if (!match) {
+    setFeedbackUI(`❌ «${raw}» не подходит!`, 'var(--danger)');
+    setQuasarUI('danger', `Отклонено: «${raw}»`);
+    broadcastGameState();
+    emitAndPlayFx({ kind: 'answer_err', playerId });
+    return;
+  }
+  if (state.used.has(match.canonical)) {
+    setFeedbackUI(`⚠️ «${match.canonical}» уже было!`, 'var(--gold)');
+    setQuasarUI('danger', `Повтор: «${match.canonical}»`);
+    broadcastGameState();
+    emitAndPlayFx({ kind: 'answer_err', playerId, duplicate: true });
+    return;
+  }
+
+  state.used.add(match.canonical);
+  state.usedList.unshift({ canonical: match.canonical, rarity: match.rarity, byName: cur.name });
+  state.streak++;
+  const basePts = match.rarity === 3 ? 350 : match.rarity === 2 ? 200 : 100;
+  const earned = Math.round(basePts * getComboMultiplier());
+  cur.score += earned;
+  state.currentHint = '';
+
+  const mood = match.rarity === 3 ? 'gold' : match.rarity === 2 ? 'rare' : 'normal';
+  setQuasarUI(mood, `${cur.name}: «${match.canonical}» (+${earned})`);
+  setFeedbackUI(`✅ +${earned} (${match.canonical})${match.fuzzy ? ' [опечатка]' : ''}`, 'var(--success)');
+
+  renderHintUI('');
+  renderUsedChipsUI();
+  renderPlayers();
+
+  const fxKind = match.rarity === 3 ? 'answer_legend' : match.rarity === 2 ? 'answer_rare' : 'answer_ok';
+  emitAndPlayFx({ kind: fxKind, playerId: cur.id, earned, rarity: match.rarity });
+
+  state.turnMaxMs = Math.max(6500, state.turnMaxMs - 450);
+
+  if (state.used.size >= Object.keys(state.currentQ.answers).length) {
+    state.qIdx++;
+    state.turnMaxMs = Math.min(14000, state.turnMaxMs + 1500);
+    setFeedbackUI('🚀 Сектор пройден! Новая тема...', 'var(--cyan)');
+    emitAndPlayFx({ kind: 'sector_clear' });
+    loadQuestionAuthoritative();
+  }
+  advanceTurnAuthoritative();
+}
+
+function advanceTurnAuthoritative() {
+  if (state.players.length > 1) {
+    const alive = state.players.filter(p => p.o2 > 0);
+    if (alive.length <= 1) { hostFinishOnlineGame(); return; }
+    do {
+      state.activeIdx = (state.activeIdx + 1) % state.players.length;
+    } while (state.players[state.activeIdx].o2 <= 0);
+  }
+  startTurnAuthoritative();
+}
+
+function requestUseModule(type) {
+  if (!isMyTurnNow()) return;
+  if (net.active && net.role === 'client') {
+    if (net.hostConn && net.hostConn.open) net.hostConn.send({ type: 'use_module', module: type });
+    return;
+  }
+  hostProcessModule(state.players[state.activeIdx].id, type);
+}
+
+function hostProcessModule(playerId, type) {
+  const cur = state.players[state.activeIdx];
+  if (!cur || cur.id !== playerId || cur.o2 <= 0 || !cur.modules || cur.modules[type] <= 0) return;
+
+  cur.modules[type]--;
+  if (type === 'cryo') {
+    state.timeLeftMs = Math.min(state.turnMaxMs + 6000, state.timeLeftMs + 6000);
+    state.dangerMode = false;
+    setQuasarUI('normal', `❄️ ${cur.name}: Криостаз (+6с)`);
+    setFeedbackUI('❄️ Таймер охлаждён (+6 сек)', 'var(--cyan)');
+    updateTimerVisual();
+    emitAndPlayFx({ kind: 'module_cryo', playerId });
+  } else if (type === 'scan') {
+    const unused = Object.keys(state.currentQ.answers).filter(k => !state.used.has(k));
+    if (unused.length > 0) {
+      const target = unused[Math.floor(Math.random() * unused.length)];
+      const masked = target.split(' ').map(w => w.length <= 2 ? w[0] + '_' : w[0] + ' _ '.repeat(w.length - 2).trim() + ' ' + w[w.length - 1]).join(' / ');
+      state.currentHint = `📡 ${masked} (${target.length} симв.)`;
+      renderHintUI(state.currentHint);
+      setQuasarUI('gold', `📡 ${cur.name} запустил Дешифратор`);
+      emitAndPlayFx({ kind: 'module_scan', playerId });
+    }
+  } else if (type === 'jump') {
+    state.qIdx++;
+    loadQuestionAuthoritative();
+    state.timeLeftMs = state.turnMaxMs;
+    state.dangerMode = false;
+    setQuasarUI('normal', `🔀 ${cur.name} сменил тему`);
+    setFeedbackUI('🔀 Тема заменена!', 'var(--violet)');
+    emitAndPlayFx({ kind: 'module_jump', playerId });
+  }
+  renderPlayers();
+  broadcastGameState();
+}
+
+function handleHullDamageAuthoritative() {
+  const loser = state.players[state.activeIdx];
+  loser.o2 -= 1;
+  state.streak = 0;
+
+  const eliminated = loser.o2 <= 0;
+  updateComboUI();
+  renderPlayers();
+  setFeedbackUI(eliminated ? `💀 ${loser.name} выбыл!` : `💥 ${loser.name} теряет -1 O₂!`, 'var(--danger)');
+  setQuasarUI('danger', eliminated ? `ПОТЕРЯ СВЯЗИ: ${loser.name}` : `ПРОБОИНА у ${loser.name}!`);
+  broadcastGameState();
+  SpaceAmbient.setUrgency(0.15);
+  emitAndPlayFx({ kind: 'damage', playerId: loser.id, eliminated });
+
+  const alive = state.players.filter(p => p.o2 > 0);
+  const isOver = state.players.length === 1 ? alive.length === 0 : alive.length <= 1;
+
+  setTimeout(() => {
+    if (isOver) hostFinishOnlineGame();
+    else {
+      state.qIdx++;
+      state.turnMaxMs = 14000;
+      loadQuestionAuthoritative();
+      advanceTurnAuthoritative();
+    }
+  }, isOver ? 2000 : 1450);
+}
+
+function hostFinishOnlineGame() {
+  clearInterval(state.timerId);
+  if (net.active && net.role === 'host') {
+    net.inGame = false;
+    broadcastToClients({ type: 'game_over', players: state.players });
+  }
+  renderFinalResults();
+}
+
+function renderFinalResults() {
+  clearInterval(state.timerId);
+  clearInterval(net.clientTimerId);
+  updateLiveTypingUI('', '', true);
+  switchScreen('resultScreen');
+
+  const sorted = [...state.players].sort((a, b) => (b.o2 * 10000 + b.score) - (a.o2 * 10000 + a.score));
+  const top = sorted[0];
+
+  const myScore = net.active ? (state.players.find(p => p.id === net.myId)?.score || 0) : (top ? top.score : 0);
+  const prevBest = parseInt(localStorage.getItem('orbita_best_score') || '0', 10);
+  if (myScore > prevBest) {
+    localStorage.setItem('orbita_best_score', String(myScore));
+    document.getElementById('bestScoreVal').textContent = myScore;
+  }
+
+  document.getElementById('resultHeading').textContent = `${top.name} победил!`;
+  document.getElementById('resultSub').textContent = net.active ? 'Итоги сетевой партии' : 'Итоги локальной партии';
+
+  document.getElementById('resultBoard').innerHTML = sorted.map((p, idx) => `
+    <div class="result-row">
+      <div style="display:flex; align-items:center; gap:9px;">
+        <strong>#${idx + 1}</strong>
+        ${renderAstronaut(p.suit, p.visor, 28)}
+        <span>${escapeHtml(p.name)}${(net.active && p.id === net.myId) ? ' <small style="color:var(--cyan);">(Ты)</small>' : ''}</span>
+      </div>
+      <span style="color:var(--cyan); font-weight:800;">${p.score} ${p.o2 <= 0 ? '💀' : '🚀'}</span>
+    </div>
+  `).join('');
+
+  document.getElementById('resultActionsLocal').style.display = net.active ? 'none' : 'flex';
+  document.getElementById('resultActionsOnline').style.display = net.active ? 'flex' : 'none';
+  if (net.active) {
+    document.getElementById('onlinePlayAgainBtn').style.display = net.role === 'host' ? 'block' : 'none';
+    document.getElementById('clientResultWait').style.display = net.role === 'client' ? 'block' : 'none';
+  }
+}
+
+function abortGame() {
+  if (net.active) {
+    if (net.role === 'host') hostReturnToRoom();
+    else leaveP2PRoom();
+    return;
+  }
+  clearInterval(state.timerId);
+  switchScreen('lobbyScreen');
+}
+
+initLobby();
+</script>
+</body>
+</html>
