@@ -1,61 +1,108 @@
 {
-  "version": "2.0",
-  "totalTopics": 105,
-  "totalAnswers": 2609,
+  "version": "3.1",
+  "totalTopics": 143,
+  "totalAnswers": 3880,
   "packs": [
+    {
+      "id": "memes",
+      "title": "Мемы (мировые и СНГ)",
+      "icon": "🐸",
+      "file": "memes.json",
+      "files": [
+        "memes.json"
+      ],
+      "topicsCount": 12,
+      "answersCount": 412
+    },
     {
       "id": "cinema",
       "title": "Кино и сериалы",
       "icon": "🎬",
       "file": "cinema.json",
-      "topicsCount": 13,
-      "answersCount": 322
+      "files": [
+        "cinema.json",
+        "cinema_addon_1.json"
+      ],
+      "topicsCount": 17,
+      "answersCount": 449
     },
     {
       "id": "music",
       "title": "Музыка",
       "icon": "🎵",
       "file": "music.json",
-      "topicsCount": 12,
-      "answersCount": 292
-    },
-    {
-      "id": "food",
-      "title": "Еда и напитки",
-      "icon": "🍕",
-      "file": "food.json",
-      "topicsCount": 14,
-      "answersCount": 346
-    },
-    {
-      "id": "history_science",
-      "title": "История, наука, искусство",
-      "icon": "🏛️",
-      "file": "history_science.json",
+      "files": [
+        "music.json",
+        "music_addon_1.json"
+      ],
       "topicsCount": 15,
-      "answersCount": 321
-    },
-    {
-      "id": "geography",
-      "title": "География",
-      "icon": "🌍",
-      "file": "geography.json",
-      "topicsCount": 14,
-      "answersCount": 368
+      "answersCount": 391
     },
     {
       "id": "games_anime",
       "title": "Игры, аниме и комиксы",
       "icon": "🎮",
       "file": "games_anime.json",
-      "topicsCount": 12,
-      "answersCount": 315
+      "files": [
+        "games_anime.json",
+        "games_anime_addon_1.json"
+      ],
+      "topicsCount": 15,
+      "answersCount": 415
+    },
+    {
+      "id": "food",
+      "title": "Еда и напитки",
+      "icon": "🍕",
+      "file": "food.json",
+      "files": [
+        "food.json",
+        "food_addon_1.json"
+      ],
+      "topicsCount": 17,
+      "answersCount": 444
+    },
+    {
+      "id": "nature_space",
+      "title": "Природа, космос и животные",
+      "icon": "🌌",
+      "file": "nature_space.json",
+      "files": [
+        "nature_space.json"
+      ],
+      "topicsCount": 10,
+      "answersCount": 331
+    },
+    {
+      "id": "geography",
+      "title": "География",
+      "icon": "🌍",
+      "file": "geography.json",
+      "files": [
+        "geography.json"
+      ],
+      "topicsCount": 14,
+      "answersCount": 368
+    },
+    {
+      "id": "history_science",
+      "title": "История, наука, искусство",
+      "icon": "🏛️",
+      "file": "history_science.json",
+      "files": [
+        "history_science.json"
+      ],
+      "topicsCount": 15,
+      "answersCount": 321
     },
     {
       "id": "sport",
       "title": "Спорт",
       "icon": "⚽",
       "file": "sport.json",
+      "files": [
+        "sport.json"
+      ],
       "topicsCount": 11,
       "answersCount": 286
     },
@@ -64,8 +111,12 @@
       "title": "СНГ, бренды и быт",
       "icon": "🚀",
       "file": "cis_life.json",
-      "topicsCount": 14,
-      "answersCount": 359
+      "files": [
+        "cis_life.json",
+        "cis_life_addon_1.json"
+      ],
+      "topicsCount": 17,
+      "answersCount": 463
     }
   ]
 }
