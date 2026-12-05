@@ -121,6 +121,526 @@
           "lumen",
           "люмен"
         ]
+      },
+      "Машина времени": {
+        "rarity": 1,
+        "aliases": [
+          "машина времени"
+        ]
+      },
+      "Аквариум": {
+        "rarity": 1,
+        "aliases": [
+          "аквариум",
+          "бг"
+        ]
+      },
+      "Ночные Снайперы": {
+        "rarity": 1,
+        "aliases": [
+          "ночные снайперы",
+          "диана арбенина"
+        ]
+      },
+      "Ленинград": {
+        "rarity": 1,
+        "aliases": [
+          "ленинград",
+          "шнур",
+          "сергей шнуров"
+        ]
+      },
+      "Кипелов": {
+        "rarity": 1,
+        "aliases": [
+          "кипелов"
+        ]
+      },
+      "Смысловые Галлюцинации": {
+        "rarity": 1,
+        "aliases": [
+          "смысловые галлюцинации"
+        ]
+      },
+      "Чиж & Co": {
+        "rarity": 1,
+        "aliases": [
+          "чиж & co",
+          "чиж",
+          "чиж и ко"
+        ]
+      },
+      "Танцы Минус": {
+        "rarity": 1,
+        "aliases": [
+          "танцы минус"
+        ]
+      },
+      "Ногу свело!": {
+        "rarity": 1,
+        "aliases": [
+          "ногу свело!"
+        ]
+      },
+      "Крематорий": {
+        "rarity": 1,
+        "aliases": [
+          "крематорий"
+        ]
+      },
+      "Бригада С": {
+        "rarity": 2,
+        "aliases": [
+          "бригада с"
+        ]
+      },
+      "Неприкасаемые": {
+        "rarity": 2,
+        "aliases": [
+          "неприкасаемые",
+          "гарик сукачев"
+        ]
+      },
+      "Браво": {
+        "rarity": 1,
+        "aliases": [
+          "браво"
+        ]
+      },
+      "Секрет": {
+        "rarity": 2,
+        "aliases": [
+          "секрет",
+          "бит квартет секрет"
+        ]
+      },
+      "Воскресение": {
+        "rarity": 2,
+        "aliases": [
+          "воскресение"
+        ]
+      },
+      "Парк Горького": {
+        "rarity": 1,
+        "aliases": [
+          "парк горького",
+          "gorky park"
+        ]
+      },
+      "Чёрный Кофе": {
+        "rarity": 2,
+        "aliases": [
+          "чёрный кофе"
+        ]
+      },
+      "Чёрный Обелиск": {
+        "rarity": 2,
+        "aliases": [
+          "чёрный обелиск"
+        ]
+      },
+      "Мастер": {
+        "rarity": 3,
+        "aliases": [
+          "мастер",
+          "группа мастер"
+        ]
+      },
+      "Эпидемия": {
+        "rarity": 2,
+        "aliases": [
+          "эпидемия"
+        ]
+      },
+      "Мельница": {
+        "rarity": 1,
+        "aliases": [
+          "мельница",
+          "хелависа"
+        ]
+      },
+      "Кукрыниксы": {
+        "rarity": 1,
+        "aliases": [
+          "кукрыниксы"
+        ]
+      },
+      "КняZz": {
+        "rarity": 1,
+        "aliases": [
+          "княzz",
+          "князь",
+          "андрей князев"
+        ]
+      },
+      "Северный Флот": {
+        "rarity": 2,
+        "aliases": [
+          "северный флот"
+        ]
+      },
+      "Тараканы!": {
+        "rarity": 2,
+        "aliases": [
+          "тараканы!"
+        ]
+      },
+      "Наив": {
+        "rarity": 2,
+        "aliases": [
+          "наив"
+        ]
+      },
+      "Порнофильмы": {
+        "rarity": 1,
+        "aliases": [
+          "порнофильмы"
+        ]
+      },
+      "Пурген": {
+        "rarity": 3,
+        "aliases": [
+          "пурген"
+        ]
+      },
+      "Бригадный Подряд": {
+        "rarity": 2,
+        "aliases": [
+          "бригадный подряд"
+        ]
+      },
+      "Пилот": {
+        "rarity": 1,
+        "aliases": [
+          "пилот"
+        ]
+      },
+      "Louna": {
+        "rarity": 1,
+        "aliases": [
+          "louna",
+          "луна"
+        ]
+      },
+      "Слот": {
+        "rarity": 1,
+        "aliases": [
+          "слот",
+          "slot"
+        ]
+      },
+      "Amatory": {
+        "rarity": 1,
+        "aliases": [
+          "amatory",
+          "аматори"
+        ]
+      },
+      "Stigmata": {
+        "rarity": 1,
+        "aliases": [
+          "stigmata",
+          "стигмата"
+        ]
+      },
+      "Animal ДжаZ": {
+        "rarity": 1,
+        "aliases": [
+          "animal джаz",
+          "animal джаз",
+          "энимал джаз",
+          "animal jazz"
+        ]
+      },
+      "Jane Air": {
+        "rarity": 2,
+        "aliases": [
+          "jane air",
+          "джейн эйр"
+        ]
+      },
+      "Психея": {
+        "rarity": 2,
+        "aliases": [
+          "психея"
+        ]
+      },
+      "Операция Пластилин": {
+        "rarity": 2,
+        "aliases": [
+          "операция пластилин"
+        ]
+      },
+      "Дайте танк (!)": {
+        "rarity": 1,
+        "aliases": [
+          "дайте танк (!)"
+        ]
+      },
+      "Нервы": {
+        "rarity": 1,
+        "aliases": [
+          "нервы"
+        ]
+      },
+      "Пошлая Молли": {
+        "rarity": 1,
+        "aliases": [
+          "пошлая молли"
+        ]
+      },
+      "Три дня дождя": {
+        "rarity": 1,
+        "aliases": [
+          "три дня дождя",
+          "тдд"
+        ]
+      },
+      "Молчат Дома": {
+        "rarity": 1,
+        "aliases": [
+          "молчат дома",
+          "molchat doma"
+        ]
+      },
+      "Буерак": {
+        "rarity": 2,
+        "aliases": [
+          "буерак"
+        ]
+      },
+      "Перемотка": {
+        "rarity": 2,
+        "aliases": [
+          "перемотка"
+        ]
+      },
+      "Конец солнечных дней": {
+        "rarity": 3,
+        "aliases": [
+          "конец солнечных дней"
+        ]
+      },
+      "Щенки": {
+        "rarity": 2,
+        "aliases": [
+          "щенки"
+        ]
+      },
+      "Кис-Кис": {
+        "rarity": 1,
+        "aliases": [
+          "кис-кис"
+        ]
+      },
+      "Мукка": {
+        "rarity": 2,
+        "aliases": [
+          "мукка"
+        ]
+      },
+      "Комсомольск": {
+        "rarity": 3,
+        "aliases": [
+          "комсомольск"
+        ]
+      },
+      "Океан Ельзи": {
+        "rarity": 1,
+        "aliases": [
+          "океан ельзи",
+          "океан эльзы"
+        ]
+      },
+      "Вопли Видоплясова": {
+        "rarity": 2,
+        "aliases": [
+          "вопли видоплясова",
+          "вв"
+        ]
+      },
+      "Бумбокс": {
+        "rarity": 1,
+        "aliases": [
+          "бумбокс"
+        ]
+      },
+      "5’nizza": {
+        "rarity": 1,
+        "aliases": [
+          "5’nizza",
+          "пятница",
+          "5nizza"
+        ]
+      },
+      "Нейромонах Феофан": {
+        "rarity": 2,
+        "aliases": [
+          "нейромонах феофан",
+          "феофан"
+        ]
+      },
+      "Пневмослон": {
+        "rarity": 2,
+        "aliases": [
+          "пневмослон"
+        ]
+      },
+      "Заточка": {
+        "rarity": 2,
+        "aliases": [
+          "заточка"
+        ]
+      },
+      "Аффинаж": {
+        "rarity": 2,
+        "aliases": [
+          "аффинаж"
+        ]
+      },
+      "Колибри": {
+        "rarity": 3,
+        "aliases": [
+          "колибри"
+        ]
+      },
+      "Зоопарк": {
+        "rarity": 2,
+        "aliases": [
+          "зоопарк",
+          "майк науменко"
+        ]
+      },
+      "АукцЫон": {
+        "rarity": 2,
+        "aliases": [
+          "аукцыон",
+          "аукцион"
+        ]
+      },
+      "Звуки Му": {
+        "rarity": 2,
+        "aliases": [
+          "звуки му",
+          "петр мамонов"
+        ]
+      },
+      "Ноль": {
+        "rarity": 2,
+        "aliases": [
+          "ноль",
+          "группа ноль",
+          "федор чистяков"
+        ]
+      },
+      "Калинов Мост": {
+        "rarity": 2,
+        "aliases": [
+          "калинов мост"
+        ]
+      },
+      "Ундервуд": {
+        "rarity": 2,
+        "aliases": [
+          "ундервуд"
+        ]
+      },
+      "Мара": {
+        "rarity": 3,
+        "aliases": [
+          "мара"
+        ]
+      },
+      "Чичерина": {
+        "rarity": 1,
+        "aliases": [
+          "чичерина"
+        ]
+      },
+      "Юта": {
+        "rarity": 2,
+        "aliases": [
+          "юта"
+        ]
+      },
+      "7Б": {
+        "rarity": 2,
+        "aliases": [
+          "7б",
+          "семь б"
+        ]
+      },
+      "Торба-на-Круче": {
+        "rarity": 3,
+        "aliases": [
+          "торба-на-круче"
+        ]
+      },
+      "Мураками": {
+        "rarity": 2,
+        "aliases": [
+          "мураками"
+        ]
+      },
+      "Сказки Чёрного Города": {
+        "rarity": 3,
+        "aliases": [
+          "сказки чёрного города"
+        ]
+      },
+      "Гудтаймс": {
+        "rarity": 2,
+        "aliases": [
+          "гудтаймс",
+          "goodtimes"
+        ]
+      },
+      "Йорш": {
+        "rarity": 2,
+        "aliases": [
+          "йорш"
+        ]
+      },
+      "Смех": {
+        "rarity": 3,
+        "aliases": [
+          "смех",
+          "группа смех"
+        ]
+      },
+      "F.P.G.": {
+        "rarity": 2,
+        "aliases": [
+          "f.p.g.",
+          "fpg",
+          "фпг"
+        ]
+      },
+      "Wildways": {
+        "rarity": 2,
+        "aliases": [
+          "wildways",
+          "вайлдвейс"
+        ]
+      },
+      "Таймсквер": {
+        "rarity": 3,
+        "aliases": [
+          "таймсквер"
+        ]
+      },
+      "Электрофорез": {
+        "rarity": 2,
+        "aliases": [
+          "электрофорез"
+        ]
+      },
+      "Shortparis": {
+        "rarity": 2,
+        "aliases": [
+          "shortparis",
+          "шортпарис"
+        ]
       }
     }
   },
@@ -262,6 +782,616 @@
         "aliases": [
           "pharaoh",
           "фараон"
+        ]
+      },
+      "Macan": {
+        "rarity": 1,
+        "aliases": [
+          "macan",
+          "макан"
+        ]
+      },
+      "Клава Кока": {
+        "rarity": 1,
+        "aliases": [
+          "клава кока"
+        ]
+      },
+      "Niletto": {
+        "rarity": 1,
+        "aliases": [
+          "niletto",
+          "нилетто",
+          "нилето"
+        ]
+      },
+      "Jony": {
+        "rarity": 1,
+        "aliases": [
+          "jony",
+          "джони"
+        ]
+      },
+      "Мот": {
+        "rarity": 1,
+        "aliases": [
+          "мот",
+          "mot"
+        ]
+      },
+      "Тимати": {
+        "rarity": 1,
+        "aliases": [
+          "тимати"
+        ]
+      },
+      "L'One": {
+        "rarity": 1,
+        "aliases": [
+          "l'one",
+          "лван",
+          "л ван",
+          "леван горозия"
+        ]
+      },
+      "Джиган": {
+        "rarity": 1,
+        "aliases": [
+          "джиган"
+        ]
+      },
+      "Гуф": {
+        "rarity": 1,
+        "aliases": [
+          "гуф",
+          "guf"
+        ]
+      },
+      "Каста": {
+        "rarity": 1,
+        "aliases": [
+          "каста"
+        ]
+      },
+      "АК-47": {
+        "rarity": 1,
+        "aliases": [
+          "ак-47",
+          "ак47",
+          "витя ак"
+        ]
+      },
+      "Смоки Мо": {
+        "rarity": 2,
+        "aliases": [
+          "смоки мо"
+        ]
+      },
+      "Рем Дигга": {
+        "rarity": 2,
+        "aliases": [
+          "рем дигга"
+        ]
+      },
+      "25/17": {
+        "rarity": 1,
+        "aliases": [
+          "25/17",
+          "двадцать пять семнадцать"
+        ]
+      },
+      "Грот": {
+        "rarity": 2,
+        "aliases": [
+          "грот"
+        ]
+      },
+      "Хаски": {
+        "rarity": 1,
+        "aliases": [
+          "хаски"
+        ]
+      },
+      "ATL": {
+        "rarity": 1,
+        "aliases": [
+          "atl",
+          "атл"
+        ]
+      },
+      "Markul": {
+        "rarity": 1,
+        "aliases": [
+          "markul",
+          "маркул"
+        ]
+      },
+      "Obladaet": {
+        "rarity": 1,
+        "aliases": [
+          "obladaet",
+          "обладает"
+        ]
+      },
+      "Big Baby Tape": {
+        "rarity": 1,
+        "aliases": [
+          "big baby tape",
+          "биг бейби тейп",
+          "тейп"
+        ]
+      },
+      "Kizaru": {
+        "rarity": 1,
+        "aliases": [
+          "kizaru",
+          "кизару"
+        ]
+      },
+      "Friendly Thug 52 NGG": {
+        "rarity": 1,
+        "aliases": [
+          "friendly thug 52 ngg",
+          "френдли таг",
+          "52",
+          "friendly thug"
+        ]
+      },
+      "Alblak 52": {
+        "rarity": 1,
+        "aliases": [
+          "alblak 52",
+          "алблак"
+        ]
+      },
+      "Soda Luv": {
+        "rarity": 1,
+        "aliases": [
+          "soda luv",
+          "сода лав"
+        ]
+      },
+      "OG Buda": {
+        "rarity": 1,
+        "aliases": [
+          "og buda",
+          "ог буда",
+          "оуджи буда"
+        ]
+      },
+      "Mayot": {
+        "rarity": 1,
+        "aliases": [
+          "mayot",
+          "майот"
+        ]
+      },
+      "Платина": {
+        "rarity": 1,
+        "aliases": [
+          "платина"
+        ]
+      },
+      "Yanix": {
+        "rarity": 2,
+        "aliases": [
+          "yanix",
+          "яникс"
+        ]
+      },
+      "Lizer": {
+        "rarity": 2,
+        "aliases": [
+          "lizer",
+          "лайзер"
+        ]
+      },
+      "Face": {
+        "rarity": 1,
+        "aliases": [
+          "face",
+          "фейс"
+        ]
+      },
+      "Gone.Fludd": {
+        "rarity": 1,
+        "aliases": [
+          "gone.fludd",
+          "гон флад",
+          "гонфлад"
+        ]
+      },
+      "ЛСП": {
+        "rarity": 1,
+        "aliases": [
+          "лсп",
+          "lsp"
+        ]
+      },
+      "Элджей": {
+        "rarity": 1,
+        "aliases": [
+          "элджей",
+          "eldzhey"
+        ]
+      },
+      "Слава КПСС": {
+        "rarity": 1,
+        "aliases": [
+          "слава кпсс",
+          "гнойный"
+        ]
+      },
+      "Замай": {
+        "rarity": 3,
+        "aliases": [
+          "замай"
+        ]
+      },
+      "Noize MC": {
+        "rarity": 1,
+        "aliases": [
+          "noize mc",
+          "нойз",
+          "нойз мс"
+        ]
+      },
+      "Anacondaz": {
+        "rarity": 2,
+        "aliases": [
+          "anacondaz",
+          "анакондаз"
+        ]
+      },
+      "Каспийский Груз": {
+        "rarity": 1,
+        "aliases": [
+          "каспийский груз"
+        ]
+      },
+      "Гио Пика": {
+        "rarity": 1,
+        "aliases": [
+          "гио пика"
+        ]
+      },
+      "Эндшпиль": {
+        "rarity": 1,
+        "aliases": [
+          "эндшпиль",
+          "andy panda"
+        ]
+      },
+      "Jah Khalib": {
+        "rarity": 1,
+        "aliases": [
+          "jah khalib",
+          "джа халиб"
+        ]
+      },
+      "Макс Корж": {
+        "rarity": 1,
+        "aliases": [
+          "макс корж",
+          "корж"
+        ]
+      },
+      "Тима Белорусских": {
+        "rarity": 1,
+        "aliases": [
+          "тима белорусских"
+        ]
+      },
+      "Instasamka": {
+        "rarity": 1,
+        "aliases": [
+          "instasamka",
+          "инстасамка"
+        ]
+      },
+      "Мэйби Бэйби": {
+        "rarity": 1,
+        "aliases": [
+          "мэйби бэйби",
+          "maybe baby"
+        ]
+      },
+      "Дора": {
+        "rarity": 1,
+        "aliases": [
+          "дора"
+        ]
+      },
+      "Монеточка": {
+        "rarity": 1,
+        "aliases": [
+          "монеточка"
+        ]
+      },
+      "Гречка": {
+        "rarity": 2,
+        "aliases": [
+          "гречка"
+        ]
+      },
+      "Алёна Швец": {
+        "rarity": 2,
+        "aliases": [
+          "алёна швец"
+        ]
+      },
+      "Мари Краймбрери": {
+        "rarity": 1,
+        "aliases": [
+          "мари краймбрери"
+        ]
+      },
+      "Ханна": {
+        "rarity": 2,
+        "aliases": [
+          "ханна"
+        ]
+      },
+      "Ольга Бузова": {
+        "rarity": 1,
+        "aliases": [
+          "ольга бузова",
+          "бузова"
+        ]
+      },
+      "Люся Чеботина": {
+        "rarity": 1,
+        "aliases": [
+          "люся чеботина",
+          "чеботина"
+        ]
+      },
+      "Миа Бойка": {
+        "rarity": 2,
+        "aliases": [
+          "миа бойка",
+          "mia boyka"
+        ]
+      },
+      "Ваня Дмитриенко": {
+        "rarity": 1,
+        "aliases": [
+          "ваня дмитриенко"
+        ]
+      },
+      "Хабиб": {
+        "rarity": 1,
+        "aliases": [
+          "хабиб"
+        ]
+      },
+      "Shaman": {
+        "rarity": 1,
+        "aliases": [
+          "shaman",
+          "шаман"
+        ]
+      },
+      "Басков": {
+        "rarity": 1,
+        "aliases": [
+          "басков",
+          "николай басков"
+        ]
+      },
+      "Стас Михайлов": {
+        "rarity": 1,
+        "aliases": [
+          "стас михайлов"
+        ]
+      },
+      "Олег Газманов": {
+        "rarity": 1,
+        "aliases": [
+          "олег газманов",
+          "газманов"
+        ]
+      },
+      "Леонид Агутин": {
+        "rarity": 1,
+        "aliases": [
+          "леонид агутин",
+          "агутин"
+        ]
+      },
+      "Валерий Леонтьев": {
+        "rarity": 1,
+        "aliases": [
+          "валерий леонтьев",
+          "леонтьев"
+        ]
+      },
+      "Игорь Николаев": {
+        "rarity": 1,
+        "aliases": [
+          "игорь николаев"
+        ]
+      },
+      "Лолита": {
+        "rarity": 1,
+        "aliases": [
+          "лолита",
+          "лолита милявская"
+        ]
+      },
+      "Ирина Аллегрова": {
+        "rarity": 1,
+        "aliases": [
+          "ирина аллегрова",
+          "аллегрова"
+        ]
+      },
+      "Лариса Долина": {
+        "rarity": 2,
+        "aliases": [
+          "лариса долина",
+          "долина"
+        ]
+      },
+      "Валерия": {
+        "rarity": 1,
+        "aliases": [
+          "валерия"
+        ]
+      },
+      "Ёлка": {
+        "rarity": 1,
+        "aliases": [
+          "ёлка"
+        ]
+      },
+      "Юлия Савичева": {
+        "rarity": 2,
+        "aliases": [
+          "юлия савичева",
+          "савичева"
+        ]
+      },
+      "Светлана Лобода": {
+        "rarity": 1,
+        "aliases": [
+          "светлана лобода",
+          "лобода",
+          "loboda"
+        ]
+      },
+      "Ани Лорак": {
+        "rarity": 1,
+        "aliases": [
+          "ани лорак"
+        ]
+      },
+      "Вера Брежнева": {
+        "rarity": 1,
+        "aliases": [
+          "вера брежнева"
+        ]
+      },
+      "Димаш Кудайберген": {
+        "rarity": 1,
+        "aliases": [
+          "димаш кудайберген",
+          "димаш"
+        ]
+      },
+      "HammAli & Navai": {
+        "rarity": 1,
+        "aliases": [
+          "hammali & navai",
+          "хамали и наваи"
+        ]
+      },
+      "Rauf & Faik": {
+        "rarity": 1,
+        "aliases": [
+          "rauf & faik",
+          "рауф и фаик"
+        ]
+      },
+      "Artik & Asti": {
+        "rarity": 1,
+        "aliases": [
+          "artik & asti",
+          "артик и асти"
+        ]
+      },
+      "GAYAZOV$ BROTHER$": {
+        "rarity": 1,
+        "aliases": [
+          "gayazov$ brother$",
+          "гаязов бразерс",
+          "gayazovs brothers"
+        ]
+      },
+      "Dabro": {
+        "rarity": 1,
+        "aliases": [
+          "dabro",
+          "дабро"
+        ]
+      },
+      "Тринадцать карат": {
+        "rarity": 2,
+        "aliases": [
+          "тринадцать карат",
+          "13 карат"
+        ]
+      },
+      "Toxi$": {
+        "rarity": 2,
+        "aliases": [
+          "toxi$",
+          "токсис",
+          "toxis"
+        ]
+      },
+      "Aarne": {
+        "rarity": 2,
+        "aliases": [
+          "aarne",
+          "арни"
+        ]
+      },
+      "Bushido Zho": {
+        "rarity": 2,
+        "aliases": [
+          "bushido zho",
+          "бушидо жо"
+        ]
+      },
+      "163onmyneck": {
+        "rarity": 3,
+        "aliases": [
+          "163onmyneck",
+          "163онмайнек"
+        ]
+      },
+      "Saluki": {
+        "rarity": 2,
+        "aliases": [
+          "saluki",
+          "салуки"
+        ]
+      },
+      "Lovv66": {
+        "rarity": 2,
+        "aliases": [
+          "lovv66",
+          "ловв66",
+          "лов66"
+        ]
+      },
+      "Scally Milano": {
+        "rarity": 2,
+        "aliases": [
+          "scally milano",
+          "скалли милано"
+        ]
+      },
+      "Heronwater": {
+        "rarity": 2,
+        "aliases": [
+          "heronwater",
+          "херонвотер"
+        ]
+      },
+      "Баста и Гуф": {
+        "rarity": 3,
+        "aliases": [
+          "баста и гуф",
+          "баста гуф"
+        ]
+      },
+      "Децл": {
+        "rarity": 1,
+        "aliases": [
+          "децл",
+          "кирилл толмацкий"
         ]
       }
     }
@@ -472,6 +1602,565 @@
           "gorillaz",
           "гориллаз"
         ]
+      },
+      "Мадонна": {
+        "rarity": 1,
+        "aliases": [
+          "мадонна",
+          "madonna"
+        ]
+      },
+      "Элвис Пресли": {
+        "rarity": 1,
+        "aliases": [
+          "элвис пресли",
+          "elvis presley",
+          "элвис"
+        ]
+      },
+      "Элтон Джон": {
+        "rarity": 1,
+        "aliases": [
+          "элтон джон",
+          "elton john"
+        ]
+      },
+      "Дэвид Боуи": {
+        "rarity": 1,
+        "aliases": [
+          "дэвид боуи",
+          "david bowie",
+          "боуи"
+        ]
+      },
+      "Боб Марли": {
+        "rarity": 1,
+        "aliases": [
+          "боб марли",
+          "bob marley"
+        ]
+      },
+      "Фрэнк Синатра": {
+        "rarity": 1,
+        "aliases": [
+          "фрэнк синатра",
+          "frank sinatra",
+          "синатра"
+        ]
+      },
+      "Уитни Хьюстон": {
+        "rarity": 1,
+        "aliases": [
+          "уитни хьюстон",
+          "whitney houston"
+        ]
+      },
+      "Селин Дион": {
+        "rarity": 1,
+        "aliases": [
+          "селин дион",
+          "celine dion"
+        ]
+      },
+      "Мэрайя Кэри": {
+        "rarity": 1,
+        "aliases": [
+          "мэрайя кэри",
+          "mariah carey"
+        ]
+      },
+      "Бейонсе": {
+        "rarity": 1,
+        "aliases": [
+          "бейонсе",
+          "beyonce"
+        ]
+      },
+      "Адель": {
+        "rarity": 1,
+        "aliases": [
+          "адель",
+          "adele"
+        ]
+      },
+      "Бритни Спирс": {
+        "rarity": 1,
+        "aliases": [
+          "бритни спирс",
+          "britney spears"
+        ]
+      },
+      "Шакира": {
+        "rarity": 1,
+        "aliases": [
+          "шакира",
+          "shakira"
+        ]
+      },
+      "Кэти Перри": {
+        "rarity": 1,
+        "aliases": [
+          "кэти перри",
+          "katy perry"
+        ]
+      },
+      "Джастин Бибер": {
+        "rarity": 1,
+        "aliases": [
+          "джастин бибер",
+          "justin bieber",
+          "бибер"
+        ]
+      },
+      "Эд Ширан": {
+        "rarity": 1,
+        "aliases": [
+          "эд ширан",
+          "ed sheeran"
+        ]
+      },
+      "Бруно Марс": {
+        "rarity": 1,
+        "aliases": [
+          "бруно марс",
+          "bruno mars"
+        ]
+      },
+      "Ариана Гранде": {
+        "rarity": 1,
+        "aliases": [
+          "ариана гранде",
+          "ariana grande"
+        ]
+      },
+      "Дуа Липа": {
+        "rarity": 1,
+        "aliases": [
+          "дуа липа",
+          "dua lipa"
+        ]
+      },
+      "Лана Дель Рей": {
+        "rarity": 1,
+        "aliases": [
+          "лана дель рей",
+          "lana del rey"
+        ]
+      },
+      "Майли Сайрус": {
+        "rarity": 1,
+        "aliases": [
+          "майли сайрус",
+          "miley cyrus"
+        ]
+      },
+      "Гарри Стайлс": {
+        "rarity": 1,
+        "aliases": [
+          "гарри стайлс",
+          "harry styles"
+        ]
+      },
+      "Джастин Тимберлейк": {
+        "rarity": 1,
+        "aliases": [
+          "джастин тимберлейк",
+          "justin timberlake",
+          "тимберлейк"
+        ]
+      },
+      "Энрике Иглесиас": {
+        "rarity": 1,
+        "aliases": [
+          "энрике иглесиас",
+          "enrique iglesias",
+          "иглесиас"
+        ]
+      },
+      "Рики Мартин": {
+        "rarity": 1,
+        "aliases": [
+          "рики мартин",
+          "ricky martin"
+        ]
+      },
+      "Modern Talking": {
+        "rarity": 1,
+        "aliases": [
+          "modern talking",
+          "модерн токинг"
+        ]
+      },
+      "Boney M.": {
+        "rarity": 1,
+        "aliases": [
+          "boney m.",
+          "бони м"
+        ]
+      },
+      "Ace of Base": {
+        "rarity": 1,
+        "aliases": [
+          "ace of base",
+          "эйс оф бэйс"
+        ]
+      },
+      "Backstreet Boys": {
+        "rarity": 1,
+        "aliases": [
+          "backstreet boys",
+          "бэкстрит бойз"
+        ]
+      },
+      "Spice Girls": {
+        "rarity": 1,
+        "aliases": [
+          "spice girls",
+          "спайс герлз"
+        ]
+      },
+      "One Direction": {
+        "rarity": 1,
+        "aliases": [
+          "one direction",
+          "ван дирекшн"
+        ]
+      },
+      "BLACKPINK": {
+        "rarity": 1,
+        "aliases": [
+          "blackpink",
+          "блэкпинк"
+        ]
+      },
+      "Maroon 5": {
+        "rarity": 1,
+        "aliases": [
+          "maroon 5",
+          "марун 5"
+        ]
+      },
+      "OneRepublic": {
+        "rarity": 1,
+        "aliases": [
+          "onerepublic",
+          "ван репаблик"
+        ]
+      },
+      "Twenty One Pilots": {
+        "rarity": 1,
+        "aliases": [
+          "twenty one pilots",
+          "21 pilots",
+          "твенти ван пайлотс"
+        ]
+      },
+      "Arctic Monkeys": {
+        "rarity": 1,
+        "aliases": [
+          "arctic monkeys",
+          "арктик манкис"
+        ]
+      },
+      "Muse": {
+        "rarity": 1,
+        "aliases": [
+          "muse",
+          "мьюз"
+        ]
+      },
+      "Green Day": {
+        "rarity": 1,
+        "aliases": [
+          "green day",
+          "грин дэй"
+        ]
+      },
+      "Bon Jovi": {
+        "rarity": 1,
+        "aliases": [
+          "bon jovi",
+          "бон джови"
+        ]
+      },
+      "Guns N' Roses": {
+        "rarity": 1,
+        "aliases": [
+          "guns n' roses",
+          "ганз н роузес"
+        ]
+      },
+      "Deep Purple": {
+        "rarity": 1,
+        "aliases": [
+          "deep purple",
+          "дип перпл"
+        ]
+      },
+      "Black Sabbath": {
+        "rarity": 1,
+        "aliases": [
+          "black sabbath",
+          "блэк саббат"
+        ]
+      },
+      "Iron Maiden": {
+        "rarity": 1,
+        "aliases": [
+          "iron maiden",
+          "айрон мейден"
+        ]
+      },
+      "Aerosmith": {
+        "rarity": 1,
+        "aliases": [
+          "aerosmith",
+          "аэросмит"
+        ]
+      },
+      "KISS": {
+        "rarity": 1,
+        "aliases": [
+          "kiss",
+          "кисс"
+        ]
+      },
+      "U2": {
+        "rarity": 1,
+        "aliases": [
+          "u2",
+          "ю2"
+        ]
+      },
+      "Oasis": {
+        "rarity": 1,
+        "aliases": [
+          "oasis",
+          "оазис"
+        ]
+      },
+      "Blur": {
+        "rarity": 2,
+        "aliases": [
+          "blur",
+          "блюр"
+        ]
+      },
+      "The Doors": {
+        "rarity": 1,
+        "aliases": [
+          "the doors",
+          "дорз"
+        ]
+      },
+      "The Who": {
+        "rarity": 2,
+        "aliases": [
+          "the who",
+          "зе ху"
+        ]
+      },
+      "Fleetwood Mac": {
+        "rarity": 2,
+        "aliases": [
+          "fleetwood mac",
+          "флитвуд мак"
+        ]
+      },
+      "Eagles": {
+        "rarity": 2,
+        "aliases": [
+          "eagles",
+          "иглз"
+        ]
+      },
+      "Dire Straits": {
+        "rarity": 2,
+        "aliases": [
+          "dire straits",
+          "дайр стрейтс"
+        ]
+      },
+      "The Cure": {
+        "rarity": 2,
+        "aliases": [
+          "the cure",
+          "зе кьюр"
+        ]
+      },
+      "The Smiths": {
+        "rarity": 2,
+        "aliases": [
+          "the smiths",
+          "зе смитс"
+        ]
+      },
+      "Joy Division": {
+        "rarity": 2,
+        "aliases": [
+          "joy division",
+          "джой дивижн"
+        ]
+      },
+      "The Cranberries": {
+        "rarity": 1,
+        "aliases": [
+          "the cranberries",
+          "крэнберрис",
+          "cranberries"
+        ]
+      },
+      "Evanescence": {
+        "rarity": 1,
+        "aliases": [
+          "evanescence",
+          "эванесенс"
+        ]
+      },
+      "Nickelback": {
+        "rarity": 1,
+        "aliases": [
+          "nickelback",
+          "никельбэк"
+        ]
+      },
+      "Foo Fighters": {
+        "rarity": 1,
+        "aliases": [
+          "foo fighters",
+          "фу файтерс"
+        ]
+      },
+      "Pearl Jam": {
+        "rarity": 2,
+        "aliases": [
+          "pearl jam",
+          "перл джем"
+        ]
+      },
+      "R.E.M.": {
+        "rarity": 2,
+        "aliases": [
+          "r.e.m.",
+          "рем",
+          "rem"
+        ]
+      },
+      "The Killers": {
+        "rarity": 1,
+        "aliases": [
+          "the killers",
+          "киллерс"
+        ]
+      },
+      "The Neighbourhood": {
+        "rarity": 1,
+        "aliases": [
+          "the neighbourhood",
+          "нейборхуд"
+        ]
+      },
+      "Tame Impala": {
+        "rarity": 2,
+        "aliases": [
+          "tame impala",
+          "тейм импала"
+        ]
+      },
+      "Måneskin": {
+        "rarity": 1,
+        "aliases": [
+          "måneskin",
+          "манескин",
+          "maneskin"
+        ]
+      },
+      "The Prodigy": {
+        "rarity": 1,
+        "aliases": [
+          "the prodigy",
+          "продиджи",
+          "prodigy"
+        ]
+      },
+      "Kanye West": {
+        "rarity": 1,
+        "aliases": [
+          "kanye west",
+          "канье уэст"
+        ]
+      },
+      "Drake": {
+        "rarity": 1,
+        "aliases": [
+          "drake",
+          "дрейк"
+        ]
+      },
+      "Snoop Dogg": {
+        "rarity": 1,
+        "aliases": [
+          "snoop dogg",
+          "снуп дог"
+        ]
+      },
+      "50 Cent": {
+        "rarity": 1,
+        "aliases": [
+          "50 cent",
+          "фифти сент"
+        ]
+      },
+      "Sting": {
+        "rarity": 1,
+        "aliases": [
+          "sting",
+          "стинг"
+        ]
+      },
+      "Джордж Майкл": {
+        "rarity": 1,
+        "aliases": [
+          "джордж майкл",
+          "george michael"
+        ]
+      },
+      "Принс": {
+        "rarity": 2,
+        "aliases": [
+          "принс",
+          "prince"
+        ]
+      },
+      "Стиви Уандер": {
+        "rarity": 1,
+        "aliases": [
+          "стиви уандер",
+          "stevie wonder"
+        ]
+      },
+      "Боб Дилан": {
+        "rarity": 1,
+        "aliases": [
+          "боб дилан",
+          "bob dylan"
+        ]
+      },
+      "Пол Маккартни": {
+        "rarity": 1,
+        "aliases": [
+          "пол маккартни",
+          "paul mccartney",
+          "маккартни"
+        ]
+      },
+      "Джон Леннон": {
+        "rarity": 1,
+        "aliases": [
+          "джон леннон",
+          "john lennon",
+          "леннон"
+        ]
       }
     }
   },
@@ -643,6 +2332,379 @@
         "rarity": 3,
         "aliases": [
           "домра"
+        ]
+      },
+      "Бас-гитара": {
+        "rarity": 1,
+        "aliases": [
+          "бас-гитара",
+          "бас"
+        ]
+      },
+      "Клавесин": {
+        "rarity": 2,
+        "aliases": [
+          "клавесин"
+        ]
+      },
+      "Альт": {
+        "rarity": 1,
+        "aliases": [
+          "альт"
+        ]
+      },
+      "Банджо": {
+        "rarity": 1,
+        "aliases": [
+          "банджо"
+        ]
+      },
+      "Мандолина": {
+        "rarity": 1,
+        "aliases": [
+          "мандолина"
+        ]
+      },
+      "Лютня": {
+        "rarity": 2,
+        "aliases": [
+          "лютня"
+        ]
+      },
+      "Ситар": {
+        "rarity": 2,
+        "aliases": [
+          "ситар"
+        ]
+      },
+      "Кото": {
+        "rarity": 3,
+        "aliases": [
+          "кото"
+        ]
+      },
+      "Сямисэн": {
+        "rarity": 3,
+        "aliases": [
+          "сямисэн",
+          "сямисен"
+        ]
+      },
+      "Эрху": {
+        "rarity": 3,
+        "aliases": [
+          "эрху"
+        ]
+      },
+      "Кантеле": {
+        "rarity": 3,
+        "aliases": [
+          "кантеле"
+        ]
+      },
+      "Бандура": {
+        "rarity": 2,
+        "aliases": [
+          "бандура"
+        ]
+      },
+      "Кобза": {
+        "rarity": 3,
+        "aliases": [
+          "кобза"
+        ]
+      },
+      "Домбра": {
+        "rarity": 2,
+        "aliases": [
+          "домбра"
+        ]
+      },
+      "Комуз": {
+        "rarity": 3,
+        "aliases": [
+          "комуз"
+        ]
+      },
+      "Дудук": {
+        "rarity": 1,
+        "aliases": [
+          "дудук"
+        ]
+      },
+      "Зурна": {
+        "rarity": 3,
+        "aliases": [
+          "зурна"
+        ]
+      },
+      "Свирель": {
+        "rarity": 1,
+        "aliases": [
+          "свирель"
+        ]
+      },
+      "Жалейка": {
+        "rarity": 3,
+        "aliases": [
+          "жалейка"
+        ]
+      },
+      "Окарина": {
+        "rarity": 2,
+        "aliases": [
+          "окарина"
+        ]
+      },
+      "Блокфлейта": {
+        "rarity": 2,
+        "aliases": [
+          "блокфлейта"
+        ]
+      },
+      "Флейта Пана": {
+        "rarity": 2,
+        "aliases": [
+          "флейта пана",
+          "панфлейта"
+        ]
+      },
+      "Пикколо": {
+        "rarity": 2,
+        "aliases": [
+          "пикколо",
+          "флейта пикколо"
+        ]
+      },
+      "Фагот": {
+        "rarity": 2,
+        "aliases": [
+          "фагот"
+        ]
+      },
+      "Туба": {
+        "rarity": 1,
+        "aliases": [
+          "туба"
+        ]
+      },
+      "Корнет": {
+        "rarity": 3,
+        "aliases": [
+          "корнет"
+        ]
+      },
+      "Горн": {
+        "rarity": 1,
+        "aliases": [
+          "горн"
+        ]
+      },
+      "Флюгельгорн": {
+        "rarity": 3,
+        "aliases": [
+          "флюгельгорн"
+        ]
+      },
+      "Мелодика": {
+        "rarity": 3,
+        "aliases": [
+          "мелодика"
+        ]
+      },
+      "Варган": {
+        "rarity": 2,
+        "aliases": [
+          "варган",
+          "хомус"
+        ]
+      },
+      "Диджериду": {
+        "rarity": 2,
+        "aliases": [
+          "диджериду"
+        ]
+      },
+      "Литавры": {
+        "rarity": 2,
+        "aliases": [
+          "литавры"
+        ]
+      },
+      "Тарелки": {
+        "rarity": 1,
+        "aliases": [
+          "тарелки",
+          "ударные тарелки"
+        ]
+      },
+      "Треугольник": {
+        "rarity": 1,
+        "aliases": [
+          "треугольник"
+        ]
+      },
+      "Маракасы": {
+        "rarity": 1,
+        "aliases": [
+          "маракасы",
+          "маракас"
+        ]
+      },
+      "Кастаньеты": {
+        "rarity": 1,
+        "aliases": [
+          "кастаньеты"
+        ]
+      },
+      "Трещотка": {
+        "rarity": 2,
+        "aliases": [
+          "трещотка"
+        ]
+      },
+      "Деревянные ложки": {
+        "rarity": 1,
+        "aliases": [
+          "деревянные ложки",
+          "ложки"
+        ]
+      },
+      "Кахон": {
+        "rarity": 2,
+        "aliases": [
+          "кахон"
+        ]
+      },
+      "Джембе": {
+        "rarity": 2,
+        "aliases": [
+          "джембе"
+        ]
+      },
+      "Бонго": {
+        "rarity": 2,
+        "aliases": [
+          "бонго",
+          "бонги"
+        ]
+      },
+      "Конга": {
+        "rarity": 3,
+        "aliases": [
+          "конга"
+        ]
+      },
+      "Дарбука": {
+        "rarity": 3,
+        "aliases": [
+          "дарбука"
+        ]
+      },
+      "Гонг": {
+        "rarity": 1,
+        "aliases": [
+          "гонг"
+        ]
+      },
+      "Колокола": {
+        "rarity": 1,
+        "aliases": [
+          "колокола",
+          "колокол",
+          "колокольчик"
+        ]
+      },
+      "Маримба": {
+        "rarity": 2,
+        "aliases": [
+          "маримба"
+        ]
+      },
+      "Вибрафон": {
+        "rarity": 2,
+        "aliases": [
+          "вибрафон"
+        ]
+      },
+      "Металлофон": {
+        "rarity": 1,
+        "aliases": [
+          "металлофон"
+        ]
+      },
+      "Глюкофон": {
+        "rarity": 2,
+        "aliases": [
+          "глюкофон",
+          "ханг"
+        ]
+      },
+      "Калимба": {
+        "rarity": 1,
+        "aliases": [
+          "калимба"
+        ]
+      },
+      "Терменвокс": {
+        "rarity": 2,
+        "aliases": [
+          "терменвокс"
+        ]
+      },
+      "Драм-машина": {
+        "rarity": 2,
+        "aliases": [
+          "драм-машина"
+        ]
+      },
+      "Сэмплер": {
+        "rarity": 2,
+        "aliases": [
+          "сэмплер",
+          "семплер"
+        ]
+      },
+      "Бандонеон": {
+        "rarity": 3,
+        "aliases": [
+          "бандонеон"
+        ]
+      },
+      "Шарманка": {
+        "rarity": 2,
+        "aliases": [
+          "шарманка"
+        ]
+      },
+      "Колёсная лира": {
+        "rarity": 3,
+        "aliases": [
+          "колёсная лира"
+        ]
+      },
+      "Цимбалы": {
+        "rarity": 2,
+        "aliases": [
+          "цимбалы"
+        ]
+      },
+      "Клавикорд": {
+        "rarity": 3,
+        "aliases": [
+          "клавикорд"
+        ]
+      },
+      "Челеста": {
+        "rarity": 3,
+        "aliases": [
+          "челеста"
+        ]
+      },
+      "Вувузела": {
+        "rarity": 2,
+        "aliases": [
+          "вувузела"
         ]
       }
     }
@@ -844,6 +2906,549 @@
           "гранж",
           "grunge"
         ]
+      },
+      "Поп-рок": {
+        "rarity": 1,
+        "aliases": [
+          "поп-рок"
+        ]
+      },
+      "Хард-рок": {
+        "rarity": 1,
+        "aliases": [
+          "хард-рок",
+          "hard rock"
+        ]
+      },
+      "Трэш-метал": {
+        "rarity": 2,
+        "aliases": [
+          "трэш-метал",
+          "thrash metal"
+        ]
+      },
+      "Дэт-метал": {
+        "rarity": 2,
+        "aliases": [
+          "дэт-метал",
+          "death metal"
+        ]
+      },
+      "Блэк-метал": {
+        "rarity": 2,
+        "aliases": [
+          "блэк-метал",
+          "black metal"
+        ]
+      },
+      "Пауэр-метал": {
+        "rarity": 2,
+        "aliases": [
+          "пауэр-метал",
+          "power metal"
+        ]
+      },
+      "Ню-метал": {
+        "rarity": 1,
+        "aliases": [
+          "ню-метал",
+          "nu metal"
+        ]
+      },
+      "Металкор": {
+        "rarity": 1,
+        "aliases": [
+          "металкор",
+          "metalcore"
+        ]
+      },
+      "Дэткор": {
+        "rarity": 2,
+        "aliases": [
+          "дэткор",
+          "deathcore"
+        ]
+      },
+      "Симфоник-метал": {
+        "rarity": 2,
+        "aliases": [
+          "симфоник-метал"
+        ]
+      },
+      "Дум-метал": {
+        "rarity": 3,
+        "aliases": [
+          "дум-метал",
+          "doom metal"
+        ]
+      },
+      "Фолк-рок": {
+        "rarity": 1,
+        "aliases": [
+          "фолк-рок"
+        ]
+      },
+      "Фолк-метал": {
+        "rarity": 2,
+        "aliases": [
+          "фолк-метал"
+        ]
+      },
+      "Поп-панк": {
+        "rarity": 1,
+        "aliases": [
+          "поп-панк",
+          "pop punk"
+        ]
+      },
+      "Хардкор": {
+        "rarity": 1,
+        "aliases": [
+          "хардкор",
+          "hardcore"
+        ]
+      },
+      "Пост-панк": {
+        "rarity": 1,
+        "aliases": [
+          "пост-панк",
+          "постпанк",
+          "post punk"
+        ]
+      },
+      "Пост-рок": {
+        "rarity": 2,
+        "aliases": [
+          "пост-рок",
+          "post rock"
+        ]
+      },
+      "Прогрессив-рок": {
+        "rarity": 2,
+        "aliases": [
+          "прогрессив-рок",
+          "прог рок",
+          "progressive rock"
+        ]
+      },
+      "Психоделический рок": {
+        "rarity": 2,
+        "aliases": [
+          "психоделический рок",
+          "психоделик рок"
+        ]
+      },
+      "Глэм-рок": {
+        "rarity": 2,
+        "aliases": [
+          "глэм-рок",
+          "glam rock"
+        ]
+      },
+      "Стоунер-рок": {
+        "rarity": 3,
+        "aliases": [
+          "стоунер-рок",
+          "стоунер",
+          "stoner rock"
+        ]
+      },
+      "Шугейз": {
+        "rarity": 2,
+        "aliases": [
+          "шугейз",
+          "shoegaze"
+        ]
+      },
+      "Брит-поп": {
+        "rarity": 2,
+        "aliases": [
+          "брит-поп",
+          "бритпоп",
+          "britpop"
+        ]
+      },
+      "Эмо": {
+        "rarity": 1,
+        "aliases": [
+          "эмо",
+          "emo"
+        ]
+      },
+      "Альтернативный рок": {
+        "rarity": 1,
+        "aliases": [
+          "альтернативный рок",
+          "альтернатива",
+          "alt rock"
+        ]
+      },
+      "Инди-рок": {
+        "rarity": 1,
+        "aliases": [
+          "инди-рок",
+          "indie rock"
+        ]
+      },
+      "Инди-поп": {
+        "rarity": 1,
+        "aliases": [
+          "инди-поп"
+        ]
+      },
+      "Синти-поп": {
+        "rarity": 1,
+        "aliases": [
+          "синти-поп",
+          "синтипоп",
+          "synthpop"
+        ]
+      },
+      "Синтвейв": {
+        "rarity": 1,
+        "aliases": [
+          "синтвейв",
+          "synthwave",
+          "ретровейв"
+        ]
+      },
+      "Лоу-фай": {
+        "rarity": 1,
+        "aliases": [
+          "лоу-фай",
+          "лоуфай",
+          "lo-fi",
+          "lofi"
+        ]
+      },
+      "Эмбиент": {
+        "rarity": 1,
+        "aliases": [
+          "эмбиент",
+          "ambient"
+        ]
+      },
+      "Чиллаут": {
+        "rarity": 2,
+        "aliases": [
+          "чиллаут",
+          "chillout"
+        ]
+      },
+      "Транс": {
+        "rarity": 1,
+        "aliases": [
+          "транс",
+          "trance"
+        ]
+      },
+      "Псайтранс": {
+        "rarity": 2,
+        "aliases": [
+          "псайтранс",
+          "psytrance"
+        ]
+      },
+      "Дип-хаус": {
+        "rarity": 1,
+        "aliases": [
+          "дип-хаус",
+          "deep house"
+        ]
+      },
+      "Тек-хаус": {
+        "rarity": 2,
+        "aliases": [
+          "тек-хаус",
+          "tech house"
+        ]
+      },
+      "Электро-хаус": {
+        "rarity": 2,
+        "aliases": [
+          "электро-хаус"
+        ]
+      },
+      "Евродэнс": {
+        "rarity": 1,
+        "aliases": [
+          "евродэнс",
+          "eurodance"
+        ]
+      },
+      "Хардбасс": {
+        "rarity": 1,
+        "aliases": [
+          "хардбасс",
+          "hardbass"
+        ]
+      },
+      "Хардстайл": {
+        "rarity": 2,
+        "aliases": [
+          "хардстайл",
+          "hardstyle"
+        ]
+      },
+      "Брейкбит": {
+        "rarity": 2,
+        "aliases": [
+          "брейкбит",
+          "breakbeat"
+        ]
+      },
+      "Трип-хоп": {
+        "rarity": 2,
+        "aliases": [
+          "трип-хоп",
+          "trip hop"
+        ]
+      },
+      "Глитч": {
+        "rarity": 3,
+        "aliases": [
+          "глитч",
+          "glitch"
+        ]
+      },
+      "IDM": {
+        "rarity": 3,
+        "aliases": [
+          "idm",
+          "идм"
+        ]
+      },
+      "Гиперпоп": {
+        "rarity": 1,
+        "aliases": [
+          "гиперпоп",
+          "hyperpop"
+        ]
+      },
+      "Трэп": {
+        "rarity": 1,
+        "aliases": [
+          "трэп",
+          "треп",
+          "trap"
+        ]
+      },
+      "Дрилл": {
+        "rarity": 1,
+        "aliases": [
+          "дрилл",
+          "drill"
+        ]
+      },
+      "Олдскул-рэп": {
+        "rarity": 2,
+        "aliases": [
+          "олдскул-рэп",
+          "бум бэп",
+          "boom bap"
+        ]
+      },
+      "Клауд-рэп": {
+        "rarity": 1,
+        "aliases": [
+          "клауд-рэп",
+          "cloud rap"
+        ]
+      },
+      "Грайм": {
+        "rarity": 2,
+        "aliases": [
+          "грайм",
+          "grime"
+        ]
+      },
+      "Кальянный рэп": {
+        "rarity": 2,
+        "aliases": [
+          "кальянный рэп"
+        ]
+      },
+      "Рок-н-ролл": {
+        "rarity": 1,
+        "aliases": [
+          "рок-н-ролл",
+          "rock and roll"
+        ]
+      },
+      "Рокабилли": {
+        "rarity": 2,
+        "aliases": [
+          "рокабилли"
+        ]
+      },
+      "Ска": {
+        "rarity": 1,
+        "aliases": [
+          "ска",
+          "ska"
+        ]
+      },
+      "Даб": {
+        "rarity": 2,
+        "aliases": [
+          "даб",
+          "dub"
+        ]
+      },
+      "Дэнсхолл": {
+        "rarity": 2,
+        "aliases": [
+          "дэнсхолл",
+          "dancehall"
+        ]
+      },
+      "Реггетон": {
+        "rarity": 1,
+        "aliases": [
+          "реггетон",
+          "reggaeton"
+        ]
+      },
+      "Латина": {
+        "rarity": 1,
+        "aliases": [
+          "латина",
+          "latin"
+        ]
+      },
+      "Сальса": {
+        "rarity": 1,
+        "aliases": [
+          "сальса",
+          "salsa"
+        ]
+      },
+      "Бачата": {
+        "rarity": 1,
+        "aliases": [
+          "бачата"
+        ]
+      },
+      "Босса-нова": {
+        "rarity": 2,
+        "aliases": [
+          "босса-нова",
+          "bossa nova"
+        ]
+      },
+      "Танго": {
+        "rarity": 1,
+        "aliases": [
+          "танго"
+        ]
+      },
+      "Фламенко": {
+        "rarity": 1,
+        "aliases": [
+          "фламенко"
+        ]
+      },
+      "Госпел": {
+        "rarity": 2,
+        "aliases": [
+          "госпел",
+          "gospel"
+        ]
+      },
+      "Свинг": {
+        "rarity": 2,
+        "aliases": [
+          "свинг",
+          "swing"
+        ]
+      },
+      "Бибоп": {
+        "rarity": 3,
+        "aliases": [
+          "бибоп"
+        ]
+      },
+      "Опера": {
+        "rarity": 1,
+        "aliases": [
+          "опера"
+        ]
+      },
+      "Оперетта": {
+        "rarity": 2,
+        "aliases": [
+          "оперетта"
+        ]
+      },
+      "Мюзикл": {
+        "rarity": 1,
+        "aliases": [
+          "мюзикл"
+        ]
+      },
+      "Романс": {
+        "rarity": 1,
+        "aliases": [
+          "романс"
+        ]
+      },
+      "Бардовская песня": {
+        "rarity": 1,
+        "aliases": [
+          "бардовская песня",
+          "авторская песня",
+          "барды"
+        ]
+      },
+      "Эстрада": {
+        "rarity": 1,
+        "aliases": [
+          "эстрада"
+        ]
+      },
+      "Джей-поп": {
+        "rarity": 1,
+        "aliases": [
+          "джей-поп",
+          "j-pop",
+          "jpop"
+        ]
+      },
+      "Сити-поп": {
+        "rarity": 2,
+        "aliases": [
+          "сити-поп",
+          "city pop"
+        ]
+      },
+      "Чиптюн": {
+        "rarity": 2,
+        "aliases": [
+          "чиптюн",
+          "8-bit",
+          "8 бит"
+        ]
+      },
+      "Нью-эйдж": {
+        "rarity": 3,
+        "aliases": [
+          "нью-эйдж",
+          "new age"
+        ]
+      },
+      "Шансон французский": {
+        "rarity": 3,
+        "aliases": [
+          "шансон французский",
+          "французский шансон"
+        ]
+      },
+      "Афробит": {
+        "rarity": 2,
+        "aliases": [
+          "афробит",
+          "afrobeat"
+        ]
       }
     }
   },
@@ -1007,6 +3612,426 @@
         "aliases": [
           "игорь стравинский",
           "стравинский"
+        ]
+      },
+      "Йозеф Гайдн": {
+        "rarity": 1,
+        "aliases": [
+          "йозеф гайдн",
+          "гайдн",
+          "haydn"
+        ]
+      },
+      "Георг Фридрих Гендель": {
+        "rarity": 1,
+        "aliases": [
+          "георг фридрих гендель",
+          "гендель",
+          "handel"
+        ]
+      },
+      "Роберт Шуман": {
+        "rarity": 1,
+        "aliases": [
+          "роберт шуман",
+          "шуман",
+          "schumann"
+        ]
+      },
+      "Феликс Мендельсон": {
+        "rarity": 1,
+        "aliases": [
+          "феликс мендельсон",
+          "мендельсон",
+          "mendelssohn"
+        ]
+      },
+      "Джоаккино Россини": {
+        "rarity": 1,
+        "aliases": [
+          "джоаккино россини",
+          "россини",
+          "rossini"
+        ]
+      },
+      "Жорж Бизе": {
+        "rarity": 1,
+        "aliases": [
+          "жорж бизе",
+          "бизе",
+          "bizet"
+        ]
+      },
+      "Морис Равель": {
+        "rarity": 1,
+        "aliases": [
+          "морис равель",
+          "равель",
+          "ravel"
+        ]
+      },
+      "Камиль Сен-Санс": {
+        "rarity": 1,
+        "aliases": [
+          "камиль сен-санс",
+          "сен санс",
+          "saint saens"
+        ]
+      },
+      "Гектор Берлиоз": {
+        "rarity": 2,
+        "aliases": [
+          "гектор берлиоз",
+          "берлиоз",
+          "berlioz"
+        ]
+      },
+      "Джакомо Пуччини": {
+        "rarity": 1,
+        "aliases": [
+          "джакомо пуччини",
+          "пуччини",
+          "puccini"
+        ]
+      },
+      "Густав Малер": {
+        "rarity": 1,
+        "aliases": [
+          "густав малер",
+          "малер",
+          "mahler"
+        ]
+      },
+      "Антонин Дворжак": {
+        "rarity": 1,
+        "aliases": [
+          "антонин дворжак",
+          "дворжак",
+          "dvorak"
+        ]
+      },
+      "Бедржих Сметана": {
+        "rarity": 2,
+        "aliases": [
+          "бедржих сметана",
+          "сметана"
+        ]
+      },
+      "Рихард Штраус": {
+        "rarity": 2,
+        "aliases": [
+          "рихард штраус"
+        ]
+      },
+      "Ян Сибелиус": {
+        "rarity": 2,
+        "aliases": [
+          "ян сибелиус",
+          "сибелиус",
+          "sibelius"
+        ]
+      },
+      "Эрик Сати": {
+        "rarity": 2,
+        "aliases": [
+          "эрик сати",
+          "сати",
+          "erik satie"
+        ]
+      },
+      "Жак Оффенбах": {
+        "rarity": 2,
+        "aliases": [
+          "жак оффенбах",
+          "оффенбах",
+          "offenbach"
+        ]
+      },
+      "Александр Бородин": {
+        "rarity": 1,
+        "aliases": [
+          "александр бородин",
+          "бородин"
+        ]
+      },
+      "Александр Скрябин": {
+        "rarity": 2,
+        "aliases": [
+          "александр скрябин",
+          "скрябин"
+        ]
+      },
+      "Арам Хачатурян": {
+        "rarity": 1,
+        "aliases": [
+          "арам хачатурян",
+          "хачатурян"
+        ]
+      },
+      "Георгий Свиридов": {
+        "rarity": 1,
+        "aliases": [
+          "георгий свиридов",
+          "свиридов"
+        ]
+      },
+      "Альфред Шнитке": {
+        "rarity": 2,
+        "aliases": [
+          "альфред шнитке",
+          "шнитке"
+        ]
+      },
+      "Родион Щедрин": {
+        "rarity": 2,
+        "aliases": [
+          "родион щедрин",
+          "щедрин"
+        ]
+      },
+      "Дмитрий Кабалевский": {
+        "rarity": 2,
+        "aliases": [
+          "дмитрий кабалевский",
+          "кабалевский"
+        ]
+      },
+      "Александр Глазунов": {
+        "rarity": 2,
+        "aliases": [
+          "александр глазунов",
+          "глазунов"
+        ]
+      },
+      "Милий Балакирев": {
+        "rarity": 3,
+        "aliases": [
+          "милий балакирев",
+          "балакирев"
+        ]
+      },
+      "Цезарь Кюи": {
+        "rarity": 3,
+        "aliases": [
+          "цезарь кюи",
+          "кюи"
+        ]
+      },
+      "Александр Даргомыжский": {
+        "rarity": 2,
+        "aliases": [
+          "александр даргомыжский",
+          "даргомыжский"
+        ]
+      },
+      "Александр Алябьев": {
+        "rarity": 3,
+        "aliases": [
+          "александр алябьев",
+          "алябьев"
+        ]
+      },
+      "Карл Орф": {
+        "rarity": 1,
+        "aliases": [
+          "карл орф",
+          "орф",
+          "carl orff"
+        ]
+      },
+      "Бела Барток": {
+        "rarity": 2,
+        "aliases": [
+          "бела барток",
+          "барток",
+          "bartok"
+        ]
+      },
+      "Арнольд Шёнберг": {
+        "rarity": 2,
+        "aliases": [
+          "арнольд шёнберг",
+          "шенберг"
+        ]
+      },
+      "Антон Брукнер": {
+        "rarity": 2,
+        "aliases": [
+          "антон брукнер",
+          "брукнер",
+          "bruckner"
+        ]
+      },
+      "Кристоф Виллибальд Глюк": {
+        "rarity": 2,
+        "aliases": [
+          "кристоф виллибальд глюк",
+          "глюк"
+        ]
+      },
+      "Доменико Скарлатти": {
+        "rarity": 2,
+        "aliases": [
+          "доменико скарлатти",
+          "скарлатти"
+        ]
+      },
+      "Клаудио Монтеверди": {
+        "rarity": 2,
+        "aliases": [
+          "клаудио монтеверди",
+          "монтеверди"
+        ]
+      },
+      "Генри Пёрселл": {
+        "rarity": 2,
+        "aliases": [
+          "генри пёрселл",
+          "перселл"
+        ]
+      },
+      "Томазо Альбинони": {
+        "rarity": 2,
+        "aliases": [
+          "томазо альбинони",
+          "альбинони"
+        ]
+      },
+      "Иоганн Пахельбель": {
+        "rarity": 2,
+        "aliases": [
+          "иоганн пахельбель",
+          "пахельбель"
+        ]
+      },
+      "Гаэтано Доницетти": {
+        "rarity": 3,
+        "aliases": [
+          "гаэтано доницетти",
+          "доницетти"
+        ]
+      },
+      "Винченцо Беллини": {
+        "rarity": 3,
+        "aliases": [
+          "винченцо беллини",
+          "беллини"
+        ]
+      },
+      "Эдвард Элгар": {
+        "rarity": 2,
+        "aliases": [
+          "эдвард элгар",
+          "элгар",
+          "elgar"
+        ]
+      },
+      "Густав Холст": {
+        "rarity": 2,
+        "aliases": [
+          "густав холст",
+          "холст",
+          "holst"
+        ]
+      },
+      "Бенджамин Бриттен": {
+        "rarity": 3,
+        "aliases": [
+          "бенджамин бриттен",
+          "бриттен"
+        ]
+      },
+      "Джордж Гершвин": {
+        "rarity": 1,
+        "aliases": [
+          "джордж гершвин",
+          "гершвин",
+          "gershwin"
+        ]
+      },
+      "Астор Пьяццолла": {
+        "rarity": 2,
+        "aliases": [
+          "астор пьяццолла",
+          "пьяццолла",
+          "piazzolla"
+        ]
+      },
+      "Филип Гласс": {
+        "rarity": 2,
+        "aliases": [
+          "филип гласс",
+          "philip glass"
+        ]
+      },
+      "Арво Пярт": {
+        "rarity": 3,
+        "aliases": [
+          "арво пярт"
+        ]
+      },
+      "Карл Мария фон Вебер": {
+        "rarity": 3,
+        "aliases": [
+          "карл мария фон вебер",
+          "вебер"
+        ]
+      },
+      "Габриэль Форе": {
+        "rarity": 2,
+        "aliases": [
+          "габриэль форе",
+          "форе",
+          "faure"
+        ]
+      },
+      "Лео Делиб": {
+        "rarity": 3,
+        "aliases": [
+          "лео делиб",
+          "делиб"
+        ]
+      },
+      "Шарль Гуно": {
+        "rarity": 2,
+        "aliases": [
+          "шарль гуно",
+          "гуно"
+        ]
+      },
+      "Жюль Массне": {
+        "rarity": 3,
+        "aliases": [
+          "жюль массне",
+          "массне"
+        ]
+      },
+      "Отторино Респиги": {
+        "rarity": 3,
+        "aliases": [
+          "отторино респиги",
+          "респиги"
+        ]
+      },
+      "Станислав Монюшко": {
+        "rarity": 3,
+        "aliases": [
+          "станислав монюшко",
+          "монюшко"
+        ]
+      },
+      "Исаак Альбенис": {
+        "rarity": 3,
+        "aliases": [
+          "исаак альбенис",
+          "альбенис"
+        ]
+      },
+      "Хоакин Родриго": {
+        "rarity": 3,
+        "aliases": [
+          "хоакин родриго",
+          "родриго"
         ]
       }
     }
@@ -1195,6 +4220,479 @@
         "rarity": 3,
         "aliases": [
           "гости из будущего"
+        ]
+      },
+      "Звери": {
+        "rarity": 1,
+        "aliases": [
+          "звери"
+        ]
+      },
+      "МакSим": {
+        "rarity": 1,
+        "aliases": [
+          "макsим",
+          "максим",
+          "maksim"
+        ]
+      },
+      "Дима Билан": {
+        "rarity": 1,
+        "aliases": [
+          "дима билан",
+          "билан"
+        ]
+      },
+      "Сергей Лазарев": {
+        "rarity": 1,
+        "aliases": [
+          "сергей лазарев",
+          "лазарев"
+        ]
+      },
+      "Smash!!": {
+        "rarity": 1,
+        "aliases": [
+          "smash!!",
+          "смэш"
+        ]
+      },
+      "Hi-Fi": {
+        "rarity": 1,
+        "aliases": [
+          "hi-fi",
+          "хай фай",
+          "hifi"
+        ]
+      },
+      "Рефлекс": {
+        "rarity": 1,
+        "aliases": [
+          "рефлекс",
+          "reflex"
+        ]
+      },
+      "Сливки": {
+        "rarity": 2,
+        "aliases": [
+          "сливки"
+        ]
+      },
+      "Стрелки": {
+        "rarity": 1,
+        "aliases": [
+          "стрелки"
+        ]
+      },
+      "Лицей": {
+        "rarity": 1,
+        "aliases": [
+          "лицей"
+        ]
+      },
+      "Чай вдвоём": {
+        "rarity": 1,
+        "aliases": [
+          "чай вдвоём"
+        ]
+      },
+      "Динамит": {
+        "rarity": 2,
+        "aliases": [
+          "динамит"
+        ]
+      },
+      "Премьер-министр": {
+        "rarity": 2,
+        "aliases": [
+          "премьер-министр"
+        ]
+      },
+      "Турбомода": {
+        "rarity": 2,
+        "aliases": [
+          "турбомода"
+        ]
+      },
+      "140 ударов в минуту": {
+        "rarity": 2,
+        "aliases": [
+          "140 ударов в минуту"
+        ]
+      },
+      "Фактор-2": {
+        "rarity": 1,
+        "aliases": [
+          "фактор-2",
+          "фактор2"
+        ]
+      },
+      "Многоточие": {
+        "rarity": 1,
+        "aliases": [
+          "многоточие"
+        ]
+      },
+      "Потап и Настя": {
+        "rarity": 1,
+        "aliases": [
+          "потап и настя"
+        ]
+      },
+      "Время и Стекло": {
+        "rarity": 1,
+        "aliases": [
+          "время и стекло"
+        ]
+      },
+      "Бумбокс": {
+        "rarity": 1,
+        "aliases": [
+          "бумбокс"
+        ]
+      },
+      "Океан Ельзи": {
+        "rarity": 2,
+        "aliases": [
+          "океан ельзи",
+          "океан эльзы"
+        ]
+      },
+      "А-Студио": {
+        "rarity": 1,
+        "aliases": [
+          "а-студио",
+          "astudio",
+          "a studio"
+        ]
+      },
+      "Город 312": {
+        "rarity": 1,
+        "aliases": [
+          "город 312"
+        ]
+      },
+      "Уматурман": {
+        "rarity": 1,
+        "aliases": [
+          "уматурман",
+          "uma2rman"
+        ]
+      },
+      "Братья Грим": {
+        "rarity": 1,
+        "aliases": [
+          "братья грим"
+        ]
+      },
+      "Корнелия Манго": {
+        "rarity": 3,
+        "aliases": [
+          "корнелия манго"
+        ]
+      },
+      "Иракли": {
+        "rarity": 1,
+        "aliases": [
+          "иракли",
+          "ираклий"
+        ]
+      },
+      "Данко": {
+        "rarity": 2,
+        "aliases": [
+          "данко"
+        ]
+      },
+      "Андрей Губин": {
+        "rarity": 1,
+        "aliases": [
+          "андрей губин",
+          "губин"
+        ]
+      },
+      "Влад Сташевский": {
+        "rarity": 2,
+        "aliases": [
+          "влад сташевский",
+          "сташевский"
+        ]
+      },
+      "Дмитрий Маликов": {
+        "rarity": 1,
+        "aliases": [
+          "дмитрий маликов",
+          "маликов"
+        ]
+      },
+      "Натали": {
+        "rarity": 1,
+        "aliases": [
+          "натали"
+        ]
+      },
+      "Татьяна Буланова": {
+        "rarity": 1,
+        "aliases": [
+          "татьяна буланова",
+          "буланова"
+        ]
+      },
+      "Наташа Королёва": {
+        "rarity": 1,
+        "aliases": [
+          "наташа королёва"
+        ]
+      },
+      "Анжелика Варум": {
+        "rarity": 1,
+        "aliases": [
+          "анжелика варум",
+          "варум"
+        ]
+      },
+      "Алсу": {
+        "rarity": 1,
+        "aliases": [
+          "алсу"
+        ]
+      },
+      "Жанна Фриске": {
+        "rarity": 1,
+        "aliases": [
+          "жанна фриске",
+          "фриске"
+        ]
+      },
+      "Юлия Савичева": {
+        "rarity": 1,
+        "aliases": [
+          "юлия савичева",
+          "савичева"
+        ]
+      },
+      "Глюк’oZa": {
+        "rarity": 1,
+        "aliases": [
+          "глюк’oza",
+          "глюкоза",
+          "glukoza"
+        ]
+      },
+      "Линда": {
+        "rarity": 1,
+        "aliases": [
+          "линда"
+        ]
+      },
+      "Акула": {
+        "rarity": 1,
+        "aliases": [
+          "акула",
+          "оксана почепа"
+        ]
+      },
+      "Света": {
+        "rarity": 1,
+        "aliases": [
+          "света",
+          "певица света"
+        ]
+      },
+      "Слава": {
+        "rarity": 2,
+        "aliases": [
+          "слава",
+          "певица слава"
+        ]
+      },
+      "Жасмин": {
+        "rarity": 2,
+        "aliases": [
+          "жасмин"
+        ]
+      },
+      "Катя Лель": {
+        "rarity": 1,
+        "aliases": [
+          "катя лель"
+        ]
+      },
+      "Зара": {
+        "rarity": 2,
+        "aliases": [
+          "зара"
+        ]
+      },
+      "Юля Волкова": {
+        "rarity": 3,
+        "aliases": [
+          "юля волкова"
+        ]
+      },
+      "Богдан Титомир": {
+        "rarity": 2,
+        "aliases": [
+          "богдан титомир",
+          "титомир"
+        ]
+      },
+      "Мальчишник": {
+        "rarity": 2,
+        "aliases": [
+          "мальчишник"
+        ]
+      },
+      "Технология": {
+        "rarity": 2,
+        "aliases": [
+          "технология"
+        ]
+      },
+      "Фристайл": {
+        "rarity": 2,
+        "aliases": [
+          "фристайл"
+        ]
+      },
+      "Нэнси": {
+        "rarity": 1,
+        "aliases": [
+          "нэнси",
+          "дым сигарет с ментолом"
+        ]
+      },
+      "Комиссар": {
+        "rarity": 2,
+        "aliases": [
+          "комиссар"
+        ]
+      },
+      "Русский Размер": {
+        "rarity": 2,
+        "aliases": [
+          "русский размер"
+        ]
+      },
+      "Агата Кристи": {
+        "rarity": 2,
+        "aliases": [
+          "агата кристи"
+        ]
+      },
+      "Мумий Тролль": {
+        "rarity": 2,
+        "aliases": [
+          "мумий тролль"
+        ]
+      },
+      "Земфира": {
+        "rarity": 1,
+        "aliases": [
+          "земфира"
+        ]
+      },
+      "Танцы Минус": {
+        "rarity": 2,
+        "aliases": [
+          "танцы минус"
+        ]
+      },
+      "Жуки": {
+        "rarity": 1,
+        "aliases": [
+          "жуки",
+          "батарейка"
+        ]
+      },
+      "Ляпис Трубецкой": {
+        "rarity": 2,
+        "aliases": [
+          "ляпис трубецкой"
+        ]
+      },
+      "Чичерина": {
+        "rarity": 2,
+        "aliases": [
+          "чичерина"
+        ]
+      },
+      "Тотал": {
+        "rarity": 3,
+        "aliases": [
+          "тотал",
+          "total"
+        ]
+      },
+      "Челси": {
+        "rarity": 2,
+        "aliases": [
+          "челси",
+          "группа челси"
+        ]
+      },
+      "Инь-Ян": {
+        "rarity": 2,
+        "aliases": [
+          "инь-ян"
+        ]
+      },
+      "Бис": {
+        "rarity": 2,
+        "aliases": [
+          "бис",
+          "группа бис"
+        ]
+      },
+      "Ранетки": {
+        "rarity": 1,
+        "aliases": [
+          "ранетки"
+        ]
+      },
+      "Инфинити": {
+        "rarity": 2,
+        "aliases": [
+          "инфинити"
+        ]
+      },
+      "Бьянка": {
+        "rarity": 1,
+        "aliases": [
+          "бьянка"
+        ]
+      },
+      "Серёга": {
+        "rarity": 1,
+        "aliases": [
+          "серёга",
+          "черный бумер"
+        ]
+      },
+      "Борис Моисеев": {
+        "rarity": 2,
+        "aliases": [
+          "борис моисеев"
+        ]
+      },
+      "Кай Метов": {
+        "rarity": 2,
+        "aliases": [
+          "кай метов"
+        ]
+      },
+      "Влад Соколовский": {
+        "rarity": 3,
+        "aliases": [
+          "влад соколовский",
+          "соколовский"
+        ]
+      },
+      "Оскар": {
+        "rarity": 3,
+        "aliases": [
+          "оскар",
+          "оскар между мной и тобой"
         ]
       }
     }
@@ -1395,6 +4893,548 @@
           "nas",
           "нас"
         ]
+      },
+      "Yeat": {
+        "rarity": 1,
+        "aliases": [
+          "yeat",
+          "йит"
+        ]
+      },
+      "Central Cee": {
+        "rarity": 1,
+        "aliases": [
+          "central cee",
+          "централ си"
+        ]
+      },
+      "Stormzy": {
+        "rarity": 2,
+        "aliases": [
+          "stormzy",
+          "стормзи"
+        ]
+      },
+      "Skepta": {
+        "rarity": 2,
+        "aliases": [
+          "skepta",
+          "скепта"
+        ]
+      },
+      "J. Cole": {
+        "rarity": 1,
+        "aliases": [
+          "j. cole",
+          "джей коул"
+        ]
+      },
+      "Kid Cudi": {
+        "rarity": 1,
+        "aliases": [
+          "kid cudi",
+          "кид кади"
+        ]
+      },
+      "Mac Miller": {
+        "rarity": 1,
+        "aliases": [
+          "mac miller",
+          "мак миллер"
+        ]
+      },
+      "Lil Uzi Vert": {
+        "rarity": 1,
+        "aliases": [
+          "lil uzi vert",
+          "лил узи верт",
+          "узи"
+        ]
+      },
+      "Lil Yachty": {
+        "rarity": 2,
+        "aliases": [
+          "lil yachty",
+          "лил яти"
+        ]
+      },
+      "Lil Baby": {
+        "rarity": 1,
+        "aliases": [
+          "lil baby",
+          "лил бейби"
+        ]
+      },
+      "DaBaby": {
+        "rarity": 1,
+        "aliases": [
+          "dababy",
+          "дабейби"
+        ]
+      },
+      "Roddy Ricch": {
+        "rarity": 2,
+        "aliases": [
+          "roddy ricch",
+          "родди рич"
+        ]
+      },
+      "Gunna": {
+        "rarity": 2,
+        "aliases": [
+          "gunna",
+          "ганна"
+        ]
+      },
+      "Young Thug": {
+        "rarity": 1,
+        "aliases": [
+          "young thug",
+          "янг таг"
+        ]
+      },
+      "Migos": {
+        "rarity": 1,
+        "aliases": [
+          "migos",
+          "мигос"
+        ]
+      },
+      "Offset": {
+        "rarity": 2,
+        "aliases": [
+          "offset",
+          "оффсет"
+        ]
+      },
+      "Quavo": {
+        "rarity": 2,
+        "aliases": [
+          "quavo",
+          "квейво"
+        ]
+      },
+      "Metro Boomin": {
+        "rarity": 1,
+        "aliases": [
+          "metro boomin",
+          "метро бумин"
+        ]
+      },
+      "Pop Smoke": {
+        "rarity": 1,
+        "aliases": [
+          "pop smoke",
+          "поп смоук"
+        ]
+      },
+      "King Von": {
+        "rarity": 2,
+        "aliases": [
+          "king von",
+          "кинг вон"
+        ]
+      },
+      "Chief Keef": {
+        "rarity": 1,
+        "aliases": [
+          "chief keef",
+          "чиф киф"
+        ]
+      },
+      "Lil Durk": {
+        "rarity": 2,
+        "aliases": [
+          "lil durk",
+          "лил дерк"
+        ]
+      },
+      "NBA YoungBoy": {
+        "rarity": 2,
+        "aliases": [
+          "nba youngboy",
+          "нба янгбой",
+          "youngboy"
+        ]
+      },
+      "Kodak Black": {
+        "rarity": 2,
+        "aliases": [
+          "kodak black",
+          "кодак блэк"
+        ]
+      },
+      "Ski Mask the Slump God": {
+        "rarity": 2,
+        "aliases": [
+          "ski mask the slump god",
+          "ски маск",
+          "ski mask"
+        ]
+      },
+      "Trippie Redd": {
+        "rarity": 2,
+        "aliases": [
+          "trippie redd",
+          "триппи редд"
+        ]
+      },
+      "6ix9ine": {
+        "rarity": 1,
+        "aliases": [
+          "6ix9ine",
+          "сикснайн",
+          "tekashi"
+        ]
+      },
+      "Lil Pump": {
+        "rarity": 1,
+        "aliases": [
+          "lil pump",
+          "лил памп"
+        ]
+      },
+      "Lil Nas X": {
+        "rarity": 1,
+        "aliases": [
+          "lil nas x",
+          "лил нас икс"
+        ]
+      },
+      "Jack Harlow": {
+        "rarity": 1,
+        "aliases": [
+          "jack harlow",
+          "джек харлоу"
+        ]
+      },
+      "Doja Cat": {
+        "rarity": 1,
+        "aliases": [
+          "doja cat",
+          "доджа кэт"
+        ]
+      },
+      "Megan Thee Stallion": {
+        "rarity": 1,
+        "aliases": [
+          "megan thee stallion",
+          "меган зи сталлион"
+        ]
+      },
+      "Ice Spice": {
+        "rarity": 1,
+        "aliases": [
+          "ice spice",
+          "айс спайс"
+        ]
+      },
+      "Missy Elliott": {
+        "rarity": 2,
+        "aliases": [
+          "missy elliott",
+          "мисси эллиотт"
+        ]
+      },
+      "Lauryn Hill": {
+        "rarity": 2,
+        "aliases": [
+          "lauryn hill",
+          "лорин хилл"
+        ]
+      },
+      "DMX": {
+        "rarity": 1,
+        "aliases": [
+          "dmx",
+          "дмикс"
+        ]
+      },
+      "Eazy-E": {
+        "rarity": 1,
+        "aliases": [
+          "eazy-e",
+          "изи и"
+        ]
+      },
+      "N.W.A": {
+        "rarity": 1,
+        "aliases": [
+          "n.w.a",
+          "нва",
+          "nwa"
+        ]
+      },
+      "Wu-Tang Clan": {
+        "rarity": 1,
+        "aliases": [
+          "wu-tang clan",
+          "ву танг клан"
+        ]
+      },
+      "Cypress Hill": {
+        "rarity": 1,
+        "aliases": [
+          "cypress hill",
+          "сайпресс хилл"
+        ]
+      },
+      "OutKast": {
+        "rarity": 1,
+        "aliases": [
+          "outkast",
+          "ауткаст"
+        ]
+      },
+      "Andre 3000": {
+        "rarity": 2,
+        "aliases": [
+          "andre 3000",
+          "андре 3000"
+        ]
+      },
+      "MF DOOM": {
+        "rarity": 1,
+        "aliases": [
+          "mf doom",
+          "мф дум"
+        ]
+      },
+      "A$AP Ferg": {
+        "rarity": 2,
+        "aliases": [
+          "a$ap ferg",
+          "асап ферг",
+          "asap ferg"
+        ]
+      },
+      "Denzel Curry": {
+        "rarity": 2,
+        "aliases": [
+          "denzel curry",
+          "дензел карри"
+        ]
+      },
+      "JID": {
+        "rarity": 2,
+        "aliases": [
+          "jid",
+          "джид"
+        ]
+      },
+      "Baby Keem": {
+        "rarity": 2,
+        "aliases": [
+          "baby keem",
+          "бейби ким"
+        ]
+      },
+      "Don Toliver": {
+        "rarity": 1,
+        "aliases": [
+          "don toliver",
+          "дон толивер"
+        ]
+      },
+      "Ken Carson": {
+        "rarity": 2,
+        "aliases": [
+          "ken carson",
+          "кен карсон"
+        ]
+      },
+      "Destroy Lonely": {
+        "rarity": 2,
+        "aliases": [
+          "destroy lonely",
+          "дестрой лонли"
+        ]
+      },
+      "Ghostemane": {
+        "rarity": 1,
+        "aliases": [
+          "ghostemane",
+          "гостмейн"
+        ]
+      },
+      "$uicideboy$": {
+        "rarity": 1,
+        "aliases": [
+          "$uicideboy$",
+          "суисайдбойс",
+          "suicideboys"
+        ]
+      },
+      "Bones": {
+        "rarity": 1,
+        "aliases": [
+          "bones",
+          "боунс"
+        ]
+      },
+      "Scarlxrd": {
+        "rarity": 2,
+        "aliases": [
+          "scarlxrd",
+          "скарлорд"
+        ]
+      },
+      "NF": {
+        "rarity": 1,
+        "aliases": [
+          "nf",
+          "нф"
+        ]
+      },
+      "Logic": {
+        "rarity": 2,
+        "aliases": [
+          "logic",
+          "лоджик"
+        ]
+      },
+      "Machine Gun Kelly": {
+        "rarity": 1,
+        "aliases": [
+          "machine gun kelly",
+          "мгк",
+          "mgk"
+        ]
+      },
+      "G-Eazy": {
+        "rarity": 2,
+        "aliases": [
+          "g-eazy",
+          "джи изи"
+        ]
+      },
+      "Tyga": {
+        "rarity": 1,
+        "aliases": [
+          "tyga",
+          "тайга"
+        ]
+      },
+      "Chris Brown": {
+        "rarity": 1,
+        "aliases": [
+          "chris brown",
+          "крис браун"
+        ]
+      },
+      "Pitbull": {
+        "rarity": 1,
+        "aliases": [
+          "pitbull",
+          "питбуль"
+        ]
+      },
+      "Flo Rida": {
+        "rarity": 1,
+        "aliases": [
+          "flo rida",
+          "флоу райда"
+        ]
+      },
+      "Akon": {
+        "rarity": 1,
+        "aliases": [
+          "akon",
+          "эйкон"
+        ]
+      },
+      "Pharrell Williams": {
+        "rarity": 1,
+        "aliases": [
+          "pharrell williams",
+          "фаррелл уильямс",
+          "pharrell"
+        ]
+      },
+      "Timbaland": {
+        "rarity": 1,
+        "aliases": [
+          "timbaland",
+          "тимбалэнд"
+        ]
+      },
+      "Xzibit": {
+        "rarity": 1,
+        "aliases": [
+          "xzibit",
+          "икзибит"
+        ]
+      },
+      "Busta Rhymes": {
+        "rarity": 1,
+        "aliases": [
+          "busta rhymes",
+          "баста раймс"
+        ]
+      },
+      "Ludacris": {
+        "rarity": 1,
+        "aliases": [
+          "ludacris",
+          "лудакрис"
+        ]
+      },
+      "T.I.": {
+        "rarity": 2,
+        "aliases": [
+          "t.i.",
+          "ти ай",
+          "ti"
+        ]
+      },
+      "Rick Ross": {
+        "rarity": 2,
+        "aliases": [
+          "rick ross",
+          "рик росс"
+        ]
+      },
+      "Gucci Mane": {
+        "rarity": 2,
+        "aliases": [
+          "gucci mane",
+          "гуччи мейн"
+        ]
+      },
+      "Meek Mill": {
+        "rarity": 2,
+        "aliases": [
+          "meek mill",
+          "мик милл"
+        ]
+      },
+      "Pusha T": {
+        "rarity": 2,
+        "aliases": [
+          "pusha t",
+          "пуша ти"
+        ]
+      },
+      "Snoop Lion": {
+        "rarity": 3,
+        "aliases": [
+          "snoop lion",
+          "снуп лайон"
+        ]
+      },
+      "Macklemore": {
+        "rarity": 1,
+        "aliases": [
+          "macklemore",
+          "маклмор"
+        ]
+      },
+      "BBNO$": {
+        "rarity": 2,
+        "aliases": [
+          "bbno$",
+          "ббнос"
+        ]
       }
     }
   },
@@ -1575,6 +5615,502 @@
         "aliases": [
           "flume",
           "флюм"
+        ]
+      },
+      "Fred again..": {
+        "rarity": 1,
+        "aliases": [
+          "fred again..",
+          "фред эгейн"
+        ]
+      },
+      "Peggy Gou": {
+        "rarity": 1,
+        "aliases": [
+          "peggy gou",
+          "пегги гу"
+        ]
+      },
+      "Fisher": {
+        "rarity": 1,
+        "aliases": [
+          "fisher",
+          "фишер"
+        ]
+      },
+      "Boris Brejcha": {
+        "rarity": 1,
+        "aliases": [
+          "boris brejcha",
+          "борис брейча"
+        ]
+      },
+      "Charlotte de Witte": {
+        "rarity": 1,
+        "aliases": [
+          "charlotte de witte",
+          "шарлотта де витте"
+        ]
+      },
+      "Amelie Lens": {
+        "rarity": 2,
+        "aliases": [
+          "amelie lens",
+          "амели ленс"
+        ]
+      },
+      "Nina Kraviz": {
+        "rarity": 1,
+        "aliases": [
+          "nina kraviz",
+          "нина кравиц"
+        ]
+      },
+      "Anyma": {
+        "rarity": 2,
+        "aliases": [
+          "anyma",
+          "анима"
+        ]
+      },
+      "Tale Of Us": {
+        "rarity": 2,
+        "aliases": [
+          "tale of us",
+          "тейл оф ас"
+        ]
+      },
+      "Solomun": {
+        "rarity": 1,
+        "aliases": [
+          "solomun",
+          "соломун"
+        ]
+      },
+      "Black Coffee": {
+        "rarity": 2,
+        "aliases": [
+          "black coffee",
+          "блэк кофе"
+        ]
+      },
+      "Carl Cox": {
+        "rarity": 1,
+        "aliases": [
+          "carl cox",
+          "карл кокс"
+        ]
+      },
+      "Paul van Dyk": {
+        "rarity": 1,
+        "aliases": [
+          "paul van dyk",
+          "пол ван дайк"
+        ]
+      },
+      "Above & Beyond": {
+        "rarity": 2,
+        "aliases": [
+          "above & beyond",
+          "эбав энд бейонд",
+          "above and beyond"
+        ]
+      },
+      "Hardwell": {
+        "rarity": 1,
+        "aliases": [
+          "hardwell",
+          "хардвелл"
+        ]
+      },
+      "Afrojack": {
+        "rarity": 1,
+        "aliases": [
+          "afrojack",
+          "афроджек"
+        ]
+      },
+      "Steve Aoki": {
+        "rarity": 1,
+        "aliases": [
+          "steve aoki",
+          "стив аоки"
+        ]
+      },
+      "Dimitri Vegas & Like Mike": {
+        "rarity": 2,
+        "aliases": [
+          "dimitri vegas & like mike",
+          "димитри вегас",
+          "dimitri vegas"
+        ]
+      },
+      "Alesso": {
+        "rarity": 1,
+        "aliases": [
+          "alesso",
+          "алессо"
+        ]
+      },
+      "Don Diablo": {
+        "rarity": 2,
+        "aliases": [
+          "don diablo",
+          "дон дьябло"
+        ]
+      },
+      "Oliver Heldens": {
+        "rarity": 2,
+        "aliases": [
+          "oliver heldens",
+          "оливер хелденс"
+        ]
+      },
+      "KSHMR": {
+        "rarity": 2,
+        "aliases": [
+          "kshmr",
+          "кашмир"
+        ]
+      },
+      "R3HAB": {
+        "rarity": 2,
+        "aliases": [
+          "r3hab",
+          "рехаб"
+        ]
+      },
+      "Robin Schulz": {
+        "rarity": 1,
+        "aliases": [
+          "robin schulz",
+          "робин шульц"
+        ]
+      },
+      "Lost Frequencies": {
+        "rarity": 1,
+        "aliases": [
+          "lost frequencies",
+          "лост фриквенсис"
+        ]
+      },
+      "Felix Jaehn": {
+        "rarity": 2,
+        "aliases": [
+          "felix jaehn",
+          "феликс йен"
+        ]
+      },
+      "Diplo": {
+        "rarity": 1,
+        "aliases": [
+          "diplo",
+          "дипло"
+        ]
+      },
+      "Disclosure": {
+        "rarity": 1,
+        "aliases": [
+          "disclosure",
+          "дискложер"
+        ]
+      },
+      "Kaytranada": {
+        "rarity": 2,
+        "aliases": [
+          "kaytranada",
+          "кейтранада"
+        ]
+      },
+      "Jamie xx": {
+        "rarity": 2,
+        "aliases": [
+          "jamie xx",
+          "джейми икс икс"
+        ]
+      },
+      "Four Tet": {
+        "rarity": 2,
+        "aliases": [
+          "four tet",
+          "фор тет"
+        ]
+      },
+      "Bicep": {
+        "rarity": 2,
+        "aliases": [
+          "bicep",
+          "бицепс"
+        ]
+      },
+      "RÜFÜS DU SOL": {
+        "rarity": 2,
+        "aliases": [
+          "rüfüs du sol",
+          "рюфюс дю соль",
+          "rufus du sol"
+        ]
+      },
+      "ODESZA": {
+        "rarity": 2,
+        "aliases": [
+          "odesza",
+          "одесса"
+        ]
+      },
+      "Porter Robinson": {
+        "rarity": 2,
+        "aliases": [
+          "porter robinson",
+          "портер робинсон"
+        ]
+      },
+      "Madeon": {
+        "rarity": 2,
+        "aliases": [
+          "madeon",
+          "мадеон"
+        ]
+      },
+      "Illenium": {
+        "rarity": 2,
+        "aliases": [
+          "illenium",
+          "иллениум"
+        ]
+      },
+      "Seven Lions": {
+        "rarity": 3,
+        "aliases": [
+          "seven lions",
+          "севен лайонс"
+        ]
+      },
+      "Excision": {
+        "rarity": 2,
+        "aliases": [
+          "excision",
+          "эксижн"
+        ]
+      },
+      "Subtronics": {
+        "rarity": 3,
+        "aliases": [
+          "subtronics",
+          "сабтроникс"
+        ]
+      },
+      "Pendulum": {
+        "rarity": 1,
+        "aliases": [
+          "pendulum",
+          "пендулум"
+        ]
+      },
+      "Noisia": {
+        "rarity": 2,
+        "aliases": [
+          "noisia",
+          "нойзия"
+        ]
+      },
+      "Chase & Status": {
+        "rarity": 1,
+        "aliases": [
+          "chase & status",
+          "чейз энд статус",
+          "chase and status"
+        ]
+      },
+      "Sub Focus": {
+        "rarity": 2,
+        "aliases": [
+          "sub focus",
+          "саб фокус"
+        ]
+      },
+      "Netsky": {
+        "rarity": 2,
+        "aliases": [
+          "netsky",
+          "нетски"
+        ]
+      },
+      "Rudimental": {
+        "rarity": 2,
+        "aliases": [
+          "rudimental",
+          "рудиментал"
+        ]
+      },
+      "The Chemical Brothers": {
+        "rarity": 1,
+        "aliases": [
+          "the chemical brothers",
+          "кемикал бразерс",
+          "chemical brothers"
+        ]
+      },
+      "Justice": {
+        "rarity": 1,
+        "aliases": [
+          "justice",
+          "джастис"
+        ]
+      },
+      "Kavinsky": {
+        "rarity": 1,
+        "aliases": [
+          "kavinsky",
+          "кавински"
+        ]
+      },
+      "Carpenter Brut": {
+        "rarity": 2,
+        "aliases": [
+          "carpenter brut",
+          "карпентер брют"
+        ]
+      },
+      "Perturbator": {
+        "rarity": 2,
+        "aliases": [
+          "perturbator",
+          "пертурбатор"
+        ]
+      },
+      "Crystal Castles": {
+        "rarity": 1,
+        "aliases": [
+          "crystal castles",
+          "кристал каслс"
+        ]
+      },
+      "Boards of Canada": {
+        "rarity": 3,
+        "aliases": [
+          "boards of canada",
+          "бордс оф канада"
+        ]
+      },
+      "Kraftwerk": {
+        "rarity": 1,
+        "aliases": [
+          "kraftwerk",
+          "крафтверк"
+        ]
+      },
+      "Жан-Мишель Жарр": {
+        "rarity": 1,
+        "aliases": [
+          "жан-мишель жарр",
+          "jean michel jarre"
+        ]
+      },
+      "Эдуард Артемьев": {
+        "rarity": 2,
+        "aliases": [
+          "эдуард артемьев",
+          "артемьев"
+        ]
+      },
+      "Benny Benassi": {
+        "rarity": 1,
+        "aliases": [
+          "benny benassi",
+          "бенни бенасси"
+        ]
+      },
+      "Bob Sinclar": {
+        "rarity": 1,
+        "aliases": [
+          "bob sinclar",
+          "боб синклер"
+        ]
+      },
+      "Eric Prydz": {
+        "rarity": 1,
+        "aliases": [
+          "eric prydz",
+          "эрик приц"
+        ]
+      },
+      "ATB": {
+        "rarity": 1,
+        "aliases": [
+          "atb",
+          "атб"
+        ]
+      },
+      "Darude": {
+        "rarity": 1,
+        "aliases": [
+          "darude",
+          "даруд"
+        ]
+      },
+      "Gigi D'Agostino": {
+        "rarity": 1,
+        "aliases": [
+          "gigi d'agostino",
+          "джиджи дагостино",
+          "gigi dagostino"
+        ]
+      },
+      "Basshunter": {
+        "rarity": 1,
+        "aliases": [
+          "basshunter",
+          "басхантер"
+        ]
+      },
+      "DJ Smash": {
+        "rarity": 1,
+        "aliases": [
+          "dj smash",
+          "диджей смэш"
+        ]
+      },
+      "Filatov & Karas": {
+        "rarity": 1,
+        "aliases": [
+          "filatov & karas",
+          "филатов и карас"
+        ]
+      },
+      "Swanky Tunes": {
+        "rarity": 2,
+        "aliases": [
+          "swanky tunes",
+          "свэнки тюнс"
+        ]
+      },
+      "Matisse & Sadko": {
+        "rarity": 2,
+        "aliases": [
+          "matisse & sadko",
+          "матисс и садко"
+        ]
+      },
+      "Kordhell": {
+        "rarity": 1,
+        "aliases": [
+          "kordhell",
+          "кордхелл"
+        ]
+      },
+      "DVRST": {
+        "rarity": 1,
+        "aliases": [
+          "dvrst",
+          "дврст"
+        ]
+      },
+      "Interworld": {
+        "rarity": 2,
+        "aliases": [
+          "interworld",
+          "интерворлд"
         ]
       }
     }
@@ -1767,6 +6303,560 @@
           "tool",
           "тул"
         ]
+      },
+      "Judas Priest": {
+        "rarity": 1,
+        "aliases": [
+          "judas priest",
+          "джудас прист"
+        ]
+      },
+      "Motörhead": {
+        "rarity": 1,
+        "aliases": [
+          "motörhead",
+          "моторхед",
+          "motorhead"
+        ]
+      },
+      "Anthrax": {
+        "rarity": 2,
+        "aliases": [
+          "anthrax",
+          "антракс"
+        ]
+      },
+      "Sepultura": {
+        "rarity": 1,
+        "aliases": [
+          "sepultura",
+          "сепультура"
+        ]
+      },
+      "Deftones": {
+        "rarity": 1,
+        "aliases": [
+          "deftones",
+          "дефтонс"
+        ]
+      },
+      "Disturbed": {
+        "rarity": 1,
+        "aliases": [
+          "disturbed",
+          "дистербд"
+        ]
+      },
+      "Avenged Sevenfold": {
+        "rarity": 1,
+        "aliases": [
+          "avenged sevenfold",
+          "авенджед севенфолд",
+          "a7x"
+        ]
+      },
+      "Bullet for My Valentine": {
+        "rarity": 1,
+        "aliases": [
+          "bullet for my valentine",
+          "буллет фор май валентайн",
+          "bfmv"
+        ]
+      },
+      "Breaking Benjamin": {
+        "rarity": 1,
+        "aliases": [
+          "breaking benjamin",
+          "брейкинг бенджамин"
+        ]
+      },
+      "Papa Roach": {
+        "rarity": 1,
+        "aliases": [
+          "papa roach",
+          "папа роуч"
+        ]
+      },
+      "Five Finger Death Punch": {
+        "rarity": 1,
+        "aliases": [
+          "five finger death punch",
+          "5fdp",
+          "ффдп"
+        ]
+      },
+      "Godsmack": {
+        "rarity": 2,
+        "aliases": [
+          "godsmack",
+          "годсмэк"
+        ]
+      },
+      "Static-X": {
+        "rarity": 2,
+        "aliases": [
+          "static-x",
+          "статик икс"
+        ]
+      },
+      "Marilyn Manson": {
+        "rarity": 1,
+        "aliases": [
+          "marilyn manson",
+          "мэрилин мэнсон"
+        ]
+      },
+      "Rob Zombie": {
+        "rarity": 1,
+        "aliases": [
+          "rob zombie",
+          "роб зомби"
+        ]
+      },
+      "Nine Inch Nails": {
+        "rarity": 1,
+        "aliases": [
+          "nine inch nails",
+          "найн инч нейлс",
+          "nin"
+        ]
+      },
+      "Alice in Chains": {
+        "rarity": 1,
+        "aliases": [
+          "alice in chains",
+          "элис ин чейнс"
+        ]
+      },
+      "Soundgarden": {
+        "rarity": 1,
+        "aliases": [
+          "soundgarden",
+          "саундгарден"
+        ]
+      },
+      "Rage Against the Machine": {
+        "rarity": 1,
+        "aliases": [
+          "rage against the machine",
+          "ratm",
+          "рейдж эгейнст зе машин"
+        ]
+      },
+      "Audioslave": {
+        "rarity": 2,
+        "aliases": [
+          "audioslave",
+          "аудиослейв"
+        ]
+      },
+      "Evanescence": {
+        "rarity": 1,
+        "aliases": [
+          "evanescence",
+          "эванесенс"
+        ]
+      },
+      "Within Temptation": {
+        "rarity": 1,
+        "aliases": [
+          "within temptation",
+          "визин темптейшн"
+        ]
+      },
+      "Epica": {
+        "rarity": 2,
+        "aliases": [
+          "epica",
+          "эпика"
+        ]
+      },
+      "Powerwolf": {
+        "rarity": 1,
+        "aliases": [
+          "powerwolf",
+          "пауэрвульф"
+        ]
+      },
+      "Helloween": {
+        "rarity": 2,
+        "aliases": [
+          "helloween",
+          "хэллоуин"
+        ]
+      },
+      "Blind Guardian": {
+        "rarity": 2,
+        "aliases": [
+          "blind guardian",
+          "блайнд гардиан"
+        ]
+      },
+      "DragonForce": {
+        "rarity": 1,
+        "aliases": [
+          "dragonforce",
+          "драгонфорс"
+        ]
+      },
+      "Manowar": {
+        "rarity": 1,
+        "aliases": [
+          "manowar",
+          "мановар"
+        ]
+      },
+      "Dio": {
+        "rarity": 1,
+        "aliases": [
+          "dio",
+          "дио"
+        ]
+      },
+      "Ozzy Osbourne": {
+        "rarity": 1,
+        "aliases": [
+          "ozzy osbourne"
+        ]
+      },
+      "Ghost": {
+        "rarity": 1,
+        "aliases": [
+          "ghost",
+          "гост"
+        ]
+      },
+      "Gojira": {
+        "rarity": 1,
+        "aliases": [
+          "gojira",
+          "годжира"
+        ]
+      },
+      "Mastodon": {
+        "rarity": 2,
+        "aliases": [
+          "mastodon",
+          "мастодон"
+        ]
+      },
+      "Opeth": {
+        "rarity": 2,
+        "aliases": [
+          "opeth",
+          "опет"
+        ]
+      },
+      "Meshuggah": {
+        "rarity": 2,
+        "aliases": [
+          "meshuggah",
+          "мешуга"
+        ]
+      },
+      "Lamb of God": {
+        "rarity": 2,
+        "aliases": [
+          "lamb of god",
+          "лэмб оф год"
+        ]
+      },
+      "Trivium": {
+        "rarity": 2,
+        "aliases": [
+          "trivium",
+          "тривиум"
+        ]
+      },
+      "Architects": {
+        "rarity": 2,
+        "aliases": [
+          "architects",
+          "архитектс"
+        ]
+      },
+      "Bad Omens": {
+        "rarity": 1,
+        "aliases": [
+          "bad omens",
+          "бэд оменс"
+        ]
+      },
+      "Sleep Token": {
+        "rarity": 1,
+        "aliases": [
+          "sleep token",
+          "слип токен"
+        ]
+      },
+      "Spiritbox": {
+        "rarity": 2,
+        "aliases": [
+          "spiritbox",
+          "спиритбокс"
+        ]
+      },
+      "Falling in Reverse": {
+        "rarity": 1,
+        "aliases": [
+          "falling in reverse",
+          "фоллинг ин реверс"
+        ]
+      },
+      "Motionless in White": {
+        "rarity": 2,
+        "aliases": [
+          "motionless in white",
+          "моушнлесс ин вайт"
+        ]
+      },
+      "Ice Nine Kills": {
+        "rarity": 2,
+        "aliases": [
+          "ice nine kills",
+          "айс найн киллс"
+        ]
+      },
+      "Lorna Shore": {
+        "rarity": 2,
+        "aliases": [
+          "lorna shore",
+          "лорна шор"
+        ]
+      },
+      "Slaughter to Prevail": {
+        "rarity": 1,
+        "aliases": [
+          "slaughter to prevail",
+          "слотер ту превейл",
+          "алекс террибл"
+        ]
+      },
+      "Cannibal Corpse": {
+        "rarity": 1,
+        "aliases": [
+          "cannibal corpse",
+          "каннибал корпс"
+        ]
+      },
+      "Death": {
+        "rarity": 2,
+        "aliases": [
+          "death",
+          "группа death"
+        ]
+      },
+      "Mayhem": {
+        "rarity": 1,
+        "aliases": [
+          "mayhem",
+          "мэйхем"
+        ]
+      },
+      "Burzum": {
+        "rarity": 1,
+        "aliases": [
+          "burzum",
+          "бурзум"
+        ]
+      },
+      "Darkthrone": {
+        "rarity": 2,
+        "aliases": [
+          "darkthrone",
+          "дарктрон"
+        ]
+      },
+      "Behemoth": {
+        "rarity": 2,
+        "aliases": [
+          "behemoth",
+          "бегемот"
+        ]
+      },
+      "Dimmu Borgir": {
+        "rarity": 2,
+        "aliases": [
+          "dimmu borgir",
+          "димму боргир"
+        ]
+      },
+      "Cradle of Filth": {
+        "rarity": 2,
+        "aliases": [
+          "cradle of filth",
+          "крэдл оф филз"
+        ]
+      },
+      "In Flames": {
+        "rarity": 2,
+        "aliases": [
+          "in flames",
+          "ин флеймс"
+        ]
+      },
+      "Children of Bodom": {
+        "rarity": 2,
+        "aliases": [
+          "children of bodom",
+          "чилдрен оф бодом"
+        ]
+      },
+      "Amon Amarth": {
+        "rarity": 2,
+        "aliases": [
+          "amon amarth",
+          "амон амарт"
+        ]
+      },
+      "Arch Enemy": {
+        "rarity": 2,
+        "aliases": [
+          "arch enemy",
+          "арч энеми"
+        ]
+      },
+      "The Clash": {
+        "rarity": 1,
+        "aliases": [
+          "the clash",
+          "клэш"
+        ]
+      },
+      "The Misfits": {
+        "rarity": 1,
+        "aliases": [
+          "the misfits",
+          "мисфитс",
+          "misfits"
+        ]
+      },
+      "Dead Kennedys": {
+        "rarity": 2,
+        "aliases": [
+          "dead kennedys",
+          "дэд кеннедис"
+        ]
+      },
+      "Black Flag": {
+        "rarity": 2,
+        "aliases": [
+          "black flag",
+          "блэк флэг"
+        ]
+      },
+      "Bad Religion": {
+        "rarity": 2,
+        "aliases": [
+          "bad religion",
+          "бэд релиджн"
+        ]
+      },
+      "NOFX": {
+        "rarity": 2,
+        "aliases": [
+          "nofx",
+          "нофх"
+        ]
+      },
+      "Rise Against": {
+        "rarity": 1,
+        "aliases": [
+          "rise against",
+          "райз эгейнст"
+        ]
+      },
+      "Billy Talent": {
+        "rarity": 1,
+        "aliases": [
+          "billy talent",
+          "билли талент"
+        ]
+      },
+      "Fall Out Boy": {
+        "rarity": 1,
+        "aliases": [
+          "fall out boy",
+          "фолл аут бой"
+        ]
+      },
+      "Panic! at the Disco": {
+        "rarity": 1,
+        "aliases": [
+          "panic! at the disco",
+          "паник эт зе диско"
+        ]
+      },
+      "Paramore": {
+        "rarity": 1,
+        "aliases": [
+          "paramore",
+          "парамор"
+        ]
+      },
+      "Good Charlotte": {
+        "rarity": 2,
+        "aliases": [
+          "good charlotte",
+          "гуд шарлотт"
+        ]
+      },
+      "Simple Plan": {
+        "rarity": 1,
+        "aliases": [
+          "simple plan",
+          "симпл плэн"
+        ]
+      },
+      "Avril Lavigne": {
+        "rarity": 1,
+        "aliases": [
+          "avril lavigne",
+          "аврил лавин"
+        ]
+      },
+      "Babymetal": {
+        "rarity": 1,
+        "aliases": [
+          "babymetal",
+          "бейбиметал"
+        ]
+      },
+      "Dream Theater": {
+        "rarity": 2,
+        "aliases": [
+          "dream theater",
+          "дрим театр"
+        ]
+      },
+      "HIM": {
+        "rarity": 1,
+        "aliases": [
+          "him",
+          "хим"
+        ]
+      },
+      "The Rasmus": {
+        "rarity": 1,
+        "aliases": [
+          "the rasmus",
+          "расмус"
+        ]
+      },
+      "Apocalyptica": {
+        "rarity": 1,
+        "aliases": [
+          "apocalyptica",
+          "апокалиптика"
+        ]
+      },
+      "Lindemann": {
+        "rarity": 1,
+        "aliases": [
+          "lindemann",
+          "линдеманн",
+          "тилль линдеманн"
+        ]
       }
     }
   },
@@ -1940,6 +7030,433 @@
         "aliases": [
           "дункан лоуренс",
           "duncan laurence"
+        ]
+      },
+      "Джамала": {
+        "rarity": 1,
+        "aliases": [
+          "джамала",
+          "jamala"
+        ]
+      },
+      "Kalush Orchestra": {
+        "rarity": 1,
+        "aliases": [
+          "kalush orchestra",
+          "калуш",
+          "kalush"
+        ]
+      },
+      "Netta": {
+        "rarity": 1,
+        "aliases": [
+          "netta",
+          "нетта",
+          "toy"
+        ]
+      },
+      "Монс Сельмерлёв": {
+        "rarity": 2,
+        "aliases": [
+          "монс сельмерлёв",
+          "монс",
+          "mans zelmerlow"
+        ]
+      },
+      "Сальвадор Собрал": {
+        "rarity": 2,
+        "aliases": [
+          "сальвадор собрал",
+          "salvador sobral"
+        ]
+      },
+      "Эммили де Форест": {
+        "rarity": 2,
+        "aliases": [
+          "эммили де форест"
+        ]
+      },
+      "Лена Майер-Ландрут": {
+        "rarity": 1,
+        "aliases": [
+          "лена майер-ландрут",
+          "лена",
+          "lena",
+          "satellite"
+        ]
+      },
+      "Элла и Никки": {
+        "rarity": 2,
+        "aliases": [
+          "элла и никки",
+          "ell nikki",
+          "элл и никки"
+        ]
+      },
+      "Мария Шерифович": {
+        "rarity": 2,
+        "aliases": [
+          "мария шерифович"
+        ]
+      },
+      "Елена Папаризу": {
+        "rarity": 2,
+        "aliases": [
+          "елена папаризу"
+        ]
+      },
+      "Сертаб Эренер": {
+        "rarity": 2,
+        "aliases": [
+          "сертаб эренер"
+        ]
+      },
+      "Дана Интернэшнл": {
+        "rarity": 1,
+        "aliases": [
+          "дана интернэшнл",
+          "дана интернешнл",
+          "dana international"
+        ]
+      },
+      "Джонни Логан": {
+        "rarity": 2,
+        "aliases": [
+          "джонни логан",
+          "johnny logan"
+        ]
+      },
+      "Тото Кутуньо": {
+        "rarity": 1,
+        "aliases": [
+          "тото кутуньо",
+          "toto cutugno"
+        ]
+      },
+      "Хулио Иглесиас": {
+        "rarity": 2,
+        "aliases": [
+          "хулио иглесиас"
+        ]
+      },
+      "Бонни Тайлер": {
+        "rarity": 2,
+        "aliases": [
+          "бонни тайлер"
+        ]
+      },
+      "Энгельберт Хампердинк": {
+        "rarity": 3,
+        "aliases": [
+          "энгельберт хампердинк",
+          "хампердинк"
+        ]
+      },
+      "Катрина и The Waves": {
+        "rarity": 2,
+        "aliases": [
+          "катрина и the waves",
+          "katrina and the waves"
+        ]
+      },
+      "Юлия Савичева": {
+        "rarity": 1,
+        "aliases": [
+          "юлия савичева",
+          "савичева"
+        ]
+      },
+      "Наталья Подольская": {
+        "rarity": 2,
+        "aliases": [
+          "наталья подольская",
+          "подольская"
+        ]
+      },
+      "Пётр Налич": {
+        "rarity": 1,
+        "aliases": [
+          "пётр налич",
+          "налич"
+        ]
+      },
+      "Алексей Воробьёв": {
+        "rarity": 1,
+        "aliases": [
+          "алексей воробьёв"
+        ]
+      },
+      "Дина Гарипова": {
+        "rarity": 2,
+        "aliases": [
+          "дина гарипова"
+        ]
+      },
+      "Сёстры Толмачёвы": {
+        "rarity": 2,
+        "aliases": [
+          "сёстры толмачёвы"
+        ]
+      },
+      "Юлия Самойлова": {
+        "rarity": 2,
+        "aliases": [
+          "юлия самойлова",
+          "самойлова"
+        ]
+      },
+      "Премьер-министр": {
+        "rarity": 2,
+        "aliases": [
+          "премьер-министр"
+        ]
+      },
+      "Мария Кац": {
+        "rarity": 3,
+        "aliases": [
+          "мария кац",
+          "юдифь"
+        ]
+      },
+      "Ани Лорак": {
+        "rarity": 1,
+        "aliases": [
+          "ани лорак"
+        ]
+      },
+      "Светлана Лобода": {
+        "rarity": 1,
+        "aliases": [
+          "светлана лобода",
+          "лобода"
+        ]
+      },
+      "Тина Кароль": {
+        "rarity": 2,
+        "aliases": [
+          "тина кароль"
+        ]
+      },
+      "Злата Огневич": {
+        "rarity": 2,
+        "aliases": [
+          "злата огневич"
+        ]
+      },
+      "Go_A": {
+        "rarity": 1,
+        "aliases": [
+          "go_a",
+          "гоу эй"
+        ]
+      },
+      "Дмитрий Колдун": {
+        "rarity": 1,
+        "aliases": [
+          "дмитрий колдун",
+          "колдун",
+          "дима колдун"
+        ]
+      },
+      "Анжелика Агурбаш": {
+        "rarity": 2,
+        "aliases": [
+          "анжелика агурбаш",
+          "агурбаш"
+        ]
+      },
+      "Zdob și Zdub": {
+        "rarity": 1,
+        "aliases": [
+          "zdob și zdub",
+          "здоб ши здуб",
+          "zdob si zdub"
+        ]
+      },
+      "SunStroke Project": {
+        "rarity": 1,
+        "aliases": [
+          "sunstroke project",
+          "epic sax guy",
+          "санстроук",
+          "эпик сакс гай"
+        ]
+      },
+      "Араш": {
+        "rarity": 1,
+        "aliases": [
+          "араш",
+          "arash"
+        ]
+      },
+      "Элени Фурейра": {
+        "rarity": 2,
+        "aliases": [
+          "элени фурейра",
+          "фурейра",
+          "eleni foureira"
+        ]
+      },
+      "Махмуд": {
+        "rarity": 2,
+        "aliases": [
+          "махмуд",
+          "mahmood"
+        ]
+      },
+      "Сэм Райдер": {
+        "rarity": 2,
+        "aliases": [
+          "сэм райдер",
+          "sam ryder"
+        ]
+      },
+      "Chanel": {
+        "rarity": 2,
+        "aliases": [
+          "chanel",
+          "шанель евровидение"
+        ]
+      },
+      "Роза Линн": {
+        "rarity": 2,
+        "aliases": [
+          "роза линн",
+          "rosa linn",
+          "snap"
+        ]
+      },
+      "Baby Lasagna": {
+        "rarity": 1,
+        "aliases": [
+          "baby lasagna",
+          "бэйби лазанья"
+        ]
+      },
+      "Joost Klein": {
+        "rarity": 1,
+        "aliases": [
+          "joost klein",
+          "йост кляйн",
+          "joost",
+          "europapa"
+        ]
+      },
+      "Bambie Thug": {
+        "rarity": 2,
+        "aliases": [
+          "bambie thug",
+          "бэмби таг"
+        ]
+      },
+      "Slimane": {
+        "rarity": 2,
+        "aliases": [
+          "slimane",
+          "слиман"
+        ]
+      },
+      "Barbara Pravi": {
+        "rarity": 2,
+        "aliases": [
+          "barbara pravi",
+          "барбара прави",
+          "voila"
+        ]
+      },
+      "Daði Freyr": {
+        "rarity": 2,
+        "aliases": [
+          "daði freyr",
+          "дади фрейр",
+          "dadi freyr"
+        ]
+      },
+      "The Rasmus": {
+        "rarity": 1,
+        "aliases": [
+          "the rasmus",
+          "расмус"
+        ]
+      },
+      "Blind Channel": {
+        "rarity": 2,
+        "aliases": [
+          "blind channel",
+          "блайнд ченнел"
+        ]
+      },
+      "Hatari": {
+        "rarity": 2,
+        "aliases": [
+          "hatari",
+          "хатари"
+        ]
+      },
+      "Il Volo": {
+        "rarity": 2,
+        "aliases": [
+          "il volo",
+          "иль воло"
+        ]
+      },
+      "Франческо Габбани": {
+        "rarity": 2,
+        "aliases": [
+          "франческо габбани",
+          "габбани"
+        ]
+      },
+      "Эрик Сааде": {
+        "rarity": 2,
+        "aliases": [
+          "эрик сааде"
+        ]
+      },
+      "Дарюд": {
+        "rarity": 2,
+        "aliases": [
+          "дарюд",
+          "darude",
+          "даруд"
+        ]
+      },
+      "Диана Гурцкая": {
+        "rarity": 2,
+        "aliases": [
+          "диана гурцкая"
+        ]
+      },
+      "Алёна Алёна и Джерри Хейл": {
+        "rarity": 2,
+        "aliases": [
+          "алёна алёна и джерри хейл",
+          "alyona alyona",
+          "jerry heil"
+        ]
+      },
+      "JJ (Йоханнес Питч)": {
+        "rarity": 2,
+        "aliases": [
+          "jj (йоханнес питч)",
+          "jj",
+          "джей джей"
+        ]
+      },
+      "Tommy Cash": {
+        "rarity": 1,
+        "aliases": [
+          "tommy cash",
+          "томми кэш",
+          "espresso macchiato"
+        ]
+      },
+      "KAJ": {
+        "rarity": 2,
+        "aliases": [
+          "kaj",
+          "кай евровидение",
+          "bara bada bastu"
         ]
       }
     }
@@ -2115,6 +7632,504 @@
           "рамин джавади",
           "джавади",
           "игра престолов"
+        ]
+      },
+      "Говард Шор": {
+        "rarity": 1,
+        "aliases": [
+          "говард шор",
+          "howard shore"
+        ]
+      },
+      "Дэнни Эльфман": {
+        "rarity": 1,
+        "aliases": [
+          "дэнни эльфман",
+          "danny elfman"
+        ]
+      },
+      "Джеймс Хорнер": {
+        "rarity": 1,
+        "aliases": [
+          "джеймс хорнер",
+          "james horner"
+        ]
+      },
+      "Алан Сильвестри": {
+        "rarity": 1,
+        "aliases": [
+          "алан сильвестри",
+          "сильвестри",
+          "alan silvestri"
+        ]
+      },
+      "Александр Деспла": {
+        "rarity": 2,
+        "aliases": [
+          "александр деспла",
+          "деспла",
+          "alexandre desplat"
+        ]
+      },
+      "Людвиг Йоранссон": {
+        "rarity": 1,
+        "aliases": [
+          "людвиг йоранссон",
+          "йоранссон",
+          "горанссон",
+          "ludwig goransson"
+        ]
+      },
+      "Томас Ньюман": {
+        "rarity": 2,
+        "aliases": [
+          "томас ньюман"
+        ]
+      },
+      "Джеймс Ньютон Ховард": {
+        "rarity": 2,
+        "aliases": [
+          "джеймс ньютон ховард"
+        ]
+      },
+      "Майкл Джаккино": {
+        "rarity": 2,
+        "aliases": [
+          "майкл джаккино",
+          "джаккино",
+          "michael giacchino"
+        ]
+      },
+      "Макс Рихтер": {
+        "rarity": 2,
+        "aliases": [
+          "макс рихтер",
+          "max richter"
+        ]
+      },
+      "Ян Тирсен": {
+        "rarity": 1,
+        "aliases": [
+          "ян тирсен",
+          "амели",
+          "yann tiersen"
+        ]
+      },
+      "Нино Рота": {
+        "rarity": 1,
+        "aliases": [
+          "нино рота",
+          "nino rota"
+        ]
+      },
+      "Вангелис": {
+        "rarity": 1,
+        "aliases": [
+          "вангелис",
+          "vangelis"
+        ]
+      },
+      "Клинт Мэнселл": {
+        "rarity": 2,
+        "aliases": [
+          "клинт мэнселл",
+          "реквием по мечте"
+        ]
+      },
+      "Трент Резнор": {
+        "rarity": 2,
+        "aliases": [
+          "трент резнор",
+          "trent reznor"
+        ]
+      },
+      "Джастин Гурвиц": {
+        "rarity": 2,
+        "aliases": [
+          "джастин гурвиц",
+          "гурвиц",
+          "justin hurwitz"
+        ]
+      },
+      "Эдуард Артемьев": {
+        "rarity": 1,
+        "aliases": [
+          "эдуард артемьев",
+          "артемьев"
+        ]
+      },
+      "Евгений Дога": {
+        "rarity": 1,
+        "aliases": [
+          "евгений дога",
+          "дога"
+        ]
+      },
+      "Микаэл Таривердиев": {
+        "rarity": 1,
+        "aliases": [
+          "микаэл таривердиев",
+          "таривердиев"
+        ]
+      },
+      "Александр Зацепин": {
+        "rarity": 1,
+        "aliases": [
+          "александр зацепин",
+          "зацепин"
+        ]
+      },
+      "Алексей Рыбников": {
+        "rarity": 1,
+        "aliases": [
+          "алексей рыбников",
+          "рыбников"
+        ]
+      },
+      "Геннадий Гладков": {
+        "rarity": 1,
+        "aliases": [
+          "геннадий гладков",
+          "гладков"
+        ]
+      },
+      "Максим Дунаевский": {
+        "rarity": 1,
+        "aliases": [
+          "максим дунаевский",
+          "дунаевский"
+        ]
+      },
+      "Андрей Петров": {
+        "rarity": 2,
+        "aliases": [
+          "андрей петров"
+        ]
+      },
+      "Владимир Дашкевич": {
+        "rarity": 2,
+        "aliases": [
+          "владимир дашкевич",
+          "дашкевич"
+        ]
+      },
+      "Акира Ямаока": {
+        "rarity": 1,
+        "aliases": [
+          "акира ямаока",
+          "ямаока",
+          "akira yamaoka",
+          "сайлент хилл"
+        ]
+      },
+      "Джереми Соул": {
+        "rarity": 1,
+        "aliases": [
+          "джереми соул",
+          "jeremy soule"
+        ]
+      },
+      "Марцин Пшибылович": {
+        "rarity": 2,
+        "aliases": [
+          "марцин пшибылович",
+          "пшибылович"
+        ]
+      },
+      "Нобуо Уэмацу": {
+        "rarity": 2,
+        "aliases": [
+          "нобуо уэмацу",
+          "уэмацу",
+          "final fantasy"
+        ]
+      },
+      "Кодзи Кондо": {
+        "rarity": 2,
+        "aliases": [
+          "кодзи кондо",
+          "марио"
+        ]
+      },
+      "Йеспер Кюд": {
+        "rarity": 2,
+        "aliases": [
+          "йеспер кюд",
+          "jesper kyd"
+        ]
+      },
+      "Густаво Сантаолалья": {
+        "rarity": 1,
+        "aliases": [
+          "густаво сантаолалья",
+          "сантаолалья",
+          "the last of us"
+        ]
+      },
+      "Кристофер Ларкин": {
+        "rarity": 2,
+        "aliases": [
+          "кристофер ларкин",
+          "ларкин",
+          "hollow knight"
+        ]
+      },
+      "Даррен Корб": {
+        "rarity": 2,
+        "aliases": [
+          "даррен корб",
+          "hades"
+        ]
+      },
+      "Гарри Грегсон-Уильямс": {
+        "rarity": 2,
+        "aliases": [
+          "гарри грегсон-уильямс",
+          "грегсон уильямс"
+        ]
+      },
+      "Стив Яблонски": {
+        "rarity": 2,
+        "aliases": [
+          "стив яблонски",
+          "яблонски",
+          "трансформеры"
+        ]
+      },
+      "Начало": {
+        "rarity": 1,
+        "aliases": [
+          "начало",
+          "inception"
+        ]
+      },
+      "Тёмный рыцарь": {
+        "rarity": 1,
+        "aliases": [
+          "тёмный рыцарь",
+          "dark knight"
+        ]
+      },
+      "Гладиатор": {
+        "rarity": 1,
+        "aliases": [
+          "гладиатор",
+          "gladiator"
+        ]
+      },
+      "Матрица": {
+        "rarity": 1,
+        "aliases": [
+          "матрица",
+          "the matrix"
+        ]
+      },
+      "Дюна": {
+        "rarity": 1,
+        "aliases": [
+          "дюна",
+          "dune"
+        ]
+      },
+      "Оппенгеймер": {
+        "rarity": 1,
+        "aliases": [
+          "оппенгеймер",
+          "oppenheimer"
+        ]
+      },
+      "Крёстный отец": {
+        "rarity": 1,
+        "aliases": [
+          "крёстный отец",
+          "godfather"
+        ]
+      },
+      "Терминатор": {
+        "rarity": 1,
+        "aliases": [
+          "терминатор",
+          "terminator"
+        ]
+      },
+      "Назад в будущее": {
+        "rarity": 1,
+        "aliases": [
+          "назад в будущее",
+          "back to the future"
+        ]
+      },
+      "Парк юрского периода": {
+        "rarity": 1,
+        "aliases": [
+          "парк юрского периода",
+          "jurassic park"
+        ]
+      },
+      "Индиана Джонс": {
+        "rarity": 1,
+        "aliases": [
+          "индиана джонс",
+          "indiana jones"
+        ]
+      },
+      "Джеймс Бонд": {
+        "rarity": 1,
+        "aliases": [
+          "джеймс бонд",
+          "james bond",
+          "007"
+        ]
+      },
+      "Миссия невыполнима": {
+        "rarity": 1,
+        "aliases": [
+          "миссия невыполнима",
+          "mission impossible"
+        ]
+      },
+      "1+1": {
+        "rarity": 1,
+        "aliases": [
+          "1+1",
+          "неприкасаемые"
+        ]
+      },
+      "Унесённые призраками": {
+        "rarity": 1,
+        "aliases": [
+          "унесённые призраками"
+        ]
+      },
+      "Ходячий замок": {
+        "rarity": 1,
+        "aliases": [
+          "ходячий замок"
+        ]
+      },
+      "Очень странные дела": {
+        "rarity": 1,
+        "aliases": [
+          "очень странные дела",
+          "stranger things"
+        ]
+      },
+      "Аркейн": {
+        "rarity": 1,
+        "aliases": [
+          "аркейн",
+          "arcane"
+        ]
+      },
+      "Киберпанк 2077": {
+        "rarity": 1,
+        "aliases": [
+          "киберпанк 2077",
+          "cyberpunk 2077"
+        ]
+      },
+      "GTA San Andreas": {
+        "rarity": 1,
+        "aliases": [
+          "gta san andreas",
+          "gta",
+          "гта"
+        ]
+      },
+      "Need for Speed: Underground": {
+        "rarity": 1,
+        "aliases": [
+          "need for speed: underground",
+          "nfs",
+          "нфс"
+        ]
+      },
+      "Hotline Miami": {
+        "rarity": 1,
+        "aliases": [
+          "hotline miami",
+          "хотлайн майами"
+        ]
+      },
+      "Atomic Heart": {
+        "rarity": 1,
+        "aliases": [
+          "atomic heart",
+          "атомик харт"
+        ]
+      },
+      "NieR: Automata": {
+        "rarity": 2,
+        "aliases": [
+          "nier: automata",
+          "нир автомата"
+        ]
+      },
+      "Persona 5": {
+        "rarity": 2,
+        "aliases": [
+          "persona 5",
+          "персона 5"
+        ]
+      },
+      "Dark Souls": {
+        "rarity": 1,
+        "aliases": [
+          "dark souls",
+          "дарк соулс"
+        ]
+      },
+      "Elden Ring": {
+        "rarity": 1,
+        "aliases": [
+          "elden ring",
+          "элден ринг"
+        ]
+      },
+      "Metal Gear Rising": {
+        "rarity": 1,
+        "aliases": [
+          "metal gear rising",
+          "mgr",
+          "метал гир"
+        ]
+      },
+      "Devil May Cry 5": {
+        "rarity": 1,
+        "aliases": [
+          "devil may cry 5",
+          "dmc 5",
+          "bury the light"
+        ]
+      },
+      "Red Dead Redemption 2": {
+        "rarity": 1,
+        "aliases": [
+          "red dead redemption 2",
+          "rdr 2",
+          "рдр 2"
+        ]
+      },
+      "God of War": {
+        "rarity": 1,
+        "aliases": [
+          "god of war",
+          "год оф вар"
+        ]
+      },
+      "Halo": {
+        "rarity": 1,
+        "aliases": [
+          "halo",
+          "хейло"
+        ]
+      },
+      "Тетрис": {
+        "rarity": 1,
+        "aliases": [
+          "тетрис",
+          "tetris",
+          "коробейники"
         ]
       }
     }
